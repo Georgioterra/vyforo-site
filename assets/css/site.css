@@ -143,7 +143,7 @@ blockquote.quote footer { margin-top: 14px; font-size: 13px; letter-spacing: .14
 .cards { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
 .card { background: var(--night); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
 .band:not(.alt) .card { background: var(--slate); }
-.card img { width: 100%; aspect-ratio: 21 / 17; object-fit: cover; }
+.card img { width: 100%; height: auto; aspect-ratio: 21 / 17; object-fit: cover; }
 .card .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 6px; }
 .card h3 { font-size: 28px; }
 .card p { color: var(--mist); font-size: 15px; }
@@ -230,3 +230,16 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
   .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
   .chip { flex: none; }
 }
+
+/* panorama band */
+.pano { position: relative; overflow: hidden; min-height: clamp(320px, 42vw, 620px); display: flex; align-items: flex-end; background: var(--deep); }
+.pano > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pano::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19, 22, 26, .35) 0%, rgba(19, 22, 26, 0) 40%, rgba(19, 22, 26, .75) 100%); }
+.pano .wrap { position: relative; z-index: 1; width: 100%; padding-block: 48px; }
+.pano p { font-size: clamp(44px, 8vw, 112px); font-weight: 700; line-height: .95; text-shadow: 0 4px 30px rgba(8, 10, 12, .5); }
+
+/* photos inside the story */
+.article .photo { margin-block: 48px; }
+.article .photo img { width: 100%; height: auto; border-radius: 12px; }
+.article .photo.tall img { max-width: 460px; aspect-ratio: 3 / 4; object-fit: cover; }
+.article .photo figcaption { margin-top: 12px; font-size: 14px; color: var(--mist); }
