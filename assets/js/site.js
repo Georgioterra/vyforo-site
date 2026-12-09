@@ -66,7 +66,7 @@ if (gate) {
 }
 
 /* ---- arriving through the gate: finish the zoom on the next page ---- */
-const hero = document.querySelector('.page-hero[data-arrive]');
+const hero = document.querySelector('[data-arrive]');
 if (hero) {
   let came = false;
   try { came = sessionStorage.getItem('vyforo-gate') === '1'; sessionStorage.removeItem('vyforo-gate'); } catch (err) { /* storage blocked */ }
