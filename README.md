@@ -13,6 +13,17 @@ English pages are at the root, Romanian pages in `ro/` with the same file names.
 - `backpack.html`: the first product, the 20-liter backpack
 - `story.html`, `journal.html`, `contact.html`, `404.html`
 
+## Edit text and images
+
+- **Text, in both languages:** everything is in `build/site_gen.py`, in the `T` dictionary (English block first, then Romanian). Change it there, then run `python build/site_gen.py` from this folder. It rewrites every `.html` page. Do not edit the `.html` files by hand: the next build overwrites them.
+- **Shop panel texts:** `assets/js/shop.js` (`PRODUCTS_EN` and `PRODUCTS_RO`).
+- **Images:** `assets/img/`. To swap a photo, replace the file with one of the same name, or point to a new file name in `build/site_gen.py`.
+- **Colors and layout:** `assets/css/site.css`. The brand colors are at the top.
+
+## Preview on your computer
+
+Run `python -m http.server 8000` in this folder and open http://localhost:8000. Or install the Live Server extension in VS Code and click **Go Live**.
+
 ## Turn on email sign-up
 
 1. Create a free form at [formspree.io](https://formspree.io).
