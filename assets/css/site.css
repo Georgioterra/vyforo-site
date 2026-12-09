@@ -55,9 +55,14 @@ section.band { padding-block: clamp(72px, 10vw, 120px); }
 .nav a { padding: 10px 0; font-size: 15px; font-weight: 500; text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 7px; text-decoration-color: var(--ember); text-decoration-thickness: 2px; }
 .nav .btn { min-height: 44px; padding: 10px 18px; font-size: 15px; }
+.head-right { order: 3; display: flex; align-items: center; gap: 10px; }
+.nav { order: 2; }
+.lang { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 6px; border: 1.5px solid rgba(169, 176, 182, .6); font: 600 14px var(--body); letter-spacing: .08em; text-decoration: none; }
+.lang:hover { border-color: var(--snow); }
 .menu-btn { display: none; min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1.5px solid var(--mist); background: transparent; color: var(--snow); font: 600 15px var(--body); cursor: pointer; }
 @media (max-width: 760px) {
   .menu-btn { display: inline-flex; align-items: center; }
+  .head-right { order: 2; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter-r) 20px var(--gutter); background: var(--night); border-bottom: 1px solid var(--ridge); }
   .nav.open { display: flex; }
   .nav a { padding: 14px 0; font-size: 18px; }
@@ -194,7 +199,7 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 .shop.arrive > img.bg { animation: arrive 1.6s var(--ease-gate) both; }
 .shop .wrap { position: relative; z-index: 1; max-width: 1320px; }
 .shop-grid { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(320px, 1.35fr) minmax(260px, 1fr); gap: 40px; align-items: center; }
-.shop h1 { margin-top: 18px; font-size: clamp(44px, 5vw, 72px); line-height: .95; font-weight: 700; }
+.shop h1 { margin-top: 18px; font-size: clamp(36px, 3.8vw, 60px); line-height: .95; font-weight: 700; overflow-wrap: break-word; hyphens: auto; }
 .seg { margin-top: 28px; display: inline-flex; padding: 4px; gap: 4px; border-radius: 10px; background: var(--slate); }
 .seg button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 7px; background: transparent; color: var(--mist); font: 600 16px var(--body); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--snow); color: var(--night); }

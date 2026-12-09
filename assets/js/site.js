@@ -5,6 +5,23 @@
    the forms say that sign-up is not open yet and send nothing. */
 const FORM_ENDPOINT = '';
 
+const RO = document.documentElement.lang === 'ro';
+const MSG = RO ? {
+  email: 'Introdu o adresă de email completă, de exemplu nume@exemplu.ro.',
+  closed: 'Înscrierile se deschid în curând. Încă nu s-a trimis nimic.',
+  sending: 'Se trimite…',
+  sentContact: 'Mulțumim. Mesajul a fost trimis.',
+  sentLaunch: 'Ești pe listă. Îți scriem când primul rucsac e gata.',
+  failed: 'Nu s-a putut trimite. Verifică conexiunea și încearcă din nou.',
+} : {
+  email: 'Enter a full email address, for example name@example.com.',
+  closed: 'Sign-up opens soon. Nothing was sent yet.',
+  sending: 'Sending…',
+  sentContact: 'Thanks. Your message was sent.',
+  sentLaunch: 'You are on the list. We will write when the first backpack is ready.',
+  failed: 'That did not go through. Check your connection and try again.',
+};
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- mobile menu ---- */
@@ -81,24 +98,24 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
     e.preventDefault();
     const email = form.querySelector('input[type=email]');
     if (!email.value.trim() || !email.checkValidity()) {
-      say('Enter a full email address, for example name@example.com.');
+      say(MSG.email);
       email.focus();
       return;
     }
     if (!FORM_ENDPOINT) {
-      say('Sign-up opens soon. Nothing was sent yet.');
+      say(MSG.closed);
       return;
     }
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
-    say('Sending…');
+    say(MSG.sending);
     try {
       const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      say(form.dataset.form === 'contact' ? 'Thanks. Your message was sent.' : 'You are on the list. We will write when the first backpack is ready.', true);
+      say(form.dataset.form === 'contact' ? MSG.sentContact : MSG.sentLaunch, true);
     } catch (err) {
-      say('That did not go through. Check your connection and try again.');
+      say(MSG.failed);
     } finally {
       btn.disabled = false;
     }

@@ -7,8 +7,10 @@
 <meta name="description" content="The first VYFORO product: a practical, medium-sized 20-liter hiking backpack. In development.">
 <meta property="og:title" content="The 20-liter backpack · VYFORO">
 <meta property="og:description" content="The first VYFORO product: a practical, medium-sized 20-liter hiking backpack. In development.">
-<meta property="og:image" content="assets/img/peaks-sky.jpg">
+<meta property="og:image" content="assets/img/summit-light.jpg">
 <meta name="theme-color" content="#13161A">
+<link rel="alternate" hreflang="en" href="backpack.html">
+<link rel="alternate" hreflang="ro" href="ro/backpack.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -17,12 +19,12 @@
 <header class="site-header">
 <div class="wrap">
 <a class="brand" href="index.html"><img src="assets/img/vyforo-wordmark-white.svg" alt="VYFORO home" width="119" height="32"></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<div class="head-right"><a class="lang" href="ro/backpack.html" hreflang="ro" lang="ro" data-lang="ro" aria-label="Română">RO</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 <nav class="nav" id="nav" aria-label="Main"><a href="shop.html">Shop</a><a href="story.html">Story</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a><a class="btn" href="index.html#join">Join the launch</a></nav>
 </div>
 </header>
 <main>
-<section class="page-hero" data-arrive>
+<section class="page-hero">
 <img src="assets/img/summit-light.jpg" alt="A mountain cirque lit by the sun under storm clouds" width="1600" height="1000">
 <div class="wrap">
 <p class="eyebrow">First product · In development</p>
@@ -38,12 +40,7 @@
 <div class="tx">
 <h2 style="font-size:clamp(36px,4.6vw,54px)">Made to keep moving</h2>
 <p>The first VYFORO pack is still being designed. It will be practical first: enough room for a day in the mountains, in a medium size that stays close to the body.</p>
-<dl class="specs">
-<div><dt>Volume</dt><dd>20 L</dd></div>
-<div><dt>Weight</dt><dd>To be announced</dd></div>
-<div><dt>Material</dt><dd>To be announced</dd></div>
-<div><dt>Price</dt><dd>To be announced</dd></div>
-</dl>
+<dl class="specs"><div><dt>Volume</dt><dd>20 L</dd></div><div><dt>Weight</dt><dd>To be announced</dd></div><div><dt>Material</dt><dd>To be announced</dd></div><div><dt>Price</dt><dd>To be announced</dd></div></dl>
 <p style="font-size:15px">Specifications and price will be published once the manufacturer is confirmed.</p>
 </div>
 </div>
@@ -58,6 +55,7 @@
 <label class="sr-only" for="email-backpack">Email address</label>
 <input id="email-backpack" name="email" type="email" placeholder="Your email" autocomplete="email" required>
 <input type="hidden" name="list" value="backpack">
+<input type="hidden" name="language" value="en">
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit">Notify me</button>
 </form>

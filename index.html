@@ -9,6 +9,8 @@
 <meta property="og:description" content="VYFORO is an outdoor gear brand born in the Romanian mountains. The first product, a 20-liter backpack, is in development.">
 <meta property="og:image" content="assets/img/peaks-sky.jpg">
 <meta name="theme-color" content="#13161A">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ro" href="ro/index.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -17,12 +19,12 @@
 <header class="site-header">
 <div class="wrap">
 <a class="brand" href="index.html"><img src="assets/img/vyforo-wordmark-white.svg" alt="VYFORO home" width="119" height="32"></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<div class="head-right"><a class="lang" href="ro/index.html" hreflang="ro" lang="ro" data-lang="ro" aria-label="Română">RO</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 <nav class="nav" id="nav" aria-label="Main"><a href="shop.html">Shop</a><a href="story.html">Story</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a><a class="btn" href="index.html#join">Join the launch</a></nav>
 </div>
 </header>
 <main>
-<section class="gate" aria-label="Welcome">
+<section class="gate" aria-label="VYFORO">
 <img class="dest" src="assets/img/lake-scene.jpg" alt="" width="1440" height="900">
 <img class="sky" src="assets/img/peaks-sky.jpg" alt="" width="1440" height="900">
 <img class="half l" src="assets/img/peaks-left.webp" alt="" width="720" height="900">
@@ -47,17 +49,13 @@
 <p class="eyebrow">The idea</p>
 <h2 style="margin-top:24px; max-width:900px">The elements are the weather. And the limits inside you.</h2>
 <p class="lead" style="margin-top:28px">Blizzard, wind and ice are the first elements. Doubt and the comfort zone are the second. VYFORO is for the people who go beyond both, and keep moving.</p>
-<ul class="principles">
-<li><h3>Practical first</h3><p>Gear that works on a real trail comes before any look.</p></li>
-<li><h3>Strong and independent</h3><p>Built to stand on its own in bad weather, like the people who wear it.</p></li>
-<li><h3>Good looking</h3><p>Minimal, modern lines. Nothing added for show.</p></li>
-</ul>
+<ul class="principles"><li><h3>Practical first</h3><p>Gear that works on a real trail comes before any look.</p></li><li><h3>Strong and independent</h3><p>Built to stand on its own in bad weather, like the people who wear it.</p></li><li><h3>Good looking</h3><p>Minimal, modern lines. Nothing added for show.</p></li></ul>
 </div>
 </section>
 
 <section class="pano" aria-label="Beyond the elements">
 <img src="assets/img/panorama-bw.jpg" alt="Black and white view over mountain ridges and lakes under a low cloud ceiling" width="1920" height="820" loading="lazy">
-<div class="wrap"><p class="display">Beyond the elements.</p></div>
+<div class="wrap"><p class="display" lang="en">Beyond the elements.</p></div>
 </section>
 
 <section class="band alt" id="range">
@@ -70,13 +68,8 @@
 <p class="tag">First product · In development</p>
 <h3>The 20-liter backpack</h3>
 <p>A medium-sized, practical pack with plenty of space. Materials, weight and price will be shared before launch.</p>
-<dl class="specs">
-<div><dt>Volume</dt><dd>20 L</dd></div>
-<div><dt>Weight</dt><dd>To be announced</dd></div>
-<div><dt>Material</dt><dd>To be announced</dd></div>
-<div><dt>Price</dt><dd>To be announced</dd></div>
-</dl>
-<a class="btn" href="backpack.html" data-gate style="align-self:flex-start">See the backpack <span class="arrow" aria-hidden="true"></span></a>
+<dl class="specs"><div><dt>Volume</dt><dd>20 L</dd></div><div><dt>Weight</dt><dd>To be announced</dd></div><div><dt>Material</dt><dd>To be announced</dd></div><div><dt>Price</dt><dd>To be announced</dd></div></dl>
+<a class="btn" href="backpack.html" style="align-self:flex-start">See the backpack <span class="arrow" aria-hidden="true"></span></a>
 </div>
 </div>
 <h3 style="margin-top:56px; font-size:22px; letter-spacing:.08em; color:var(--mist)">Planned next</h3>
@@ -112,6 +105,7 @@
 <label class="sr-only" for="email-launch">Email address</label>
 <input id="email-launch" name="email" type="email" placeholder="Your email" autocomplete="email" required>
 <input type="hidden" name="list" value="launch">
+<input type="hidden" name="language" value="en">
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit">Join the launch list</button>
 </form>

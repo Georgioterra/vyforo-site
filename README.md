@@ -2,9 +2,14 @@
 
 Static site for VYFORO, an outdoor gear brand born in the Romanian mountains. Plain HTML, CSS and JavaScript: no build step.
 
+## Languages
+
+English pages are at the root, Romanian pages in `ro/` with the same file names. The EN/RO button in the header switches between them.
+
 ## Pages
 
 - `index.html`: home, with the mountain gate that opens into the shop
+- `shop.html`: the mannequin viewer
 - `backpack.html`: the first product, the 20-liter backpack
 - `story.html`, `journal.html`, `contact.html`, `404.html`
 

@@ -7,8 +7,8 @@ const BOXES = {
   m: { bala: [96, 12, 108, 132], jacket: [28, 104, 244, 248], gloves: [18, 312, 264, 64], pants: [92, 310, 116, 350], boots: [76, 636, 148, 98], pack: [74, 120, 152, 226] },
 };
 
-const PRODUCTS = {
-  '': { status: 'Collection', name: 'The full kit', text: 'Pick a piece to look closer. Switch between the women’s and men’s mannequin at any time.' },
+const PRODUCTS_EN = {
+  '': { status: 'Collection', name: 'The full kit', text: 'Pick a piece to look closer. Switch between the women\u2019s and men\u2019s mannequin at any time.' },
   jacket: { status: 'Planned', name: 'Rain and wind jacket', text: 'A shell for wind and rain on exposed ridges. Details will follow.' },
   pants: { status: 'Planned', name: 'Trekking pants', text: 'Made for long days on the trail. Details will follow.' },
   boots: { status: 'Planned', name: 'Boots: low, mid and high', text: 'Three heights for different terrain. Details will follow.' },
@@ -16,6 +16,18 @@ const PRODUCTS = {
   bala: { status: 'Planned', name: 'Balaclava', text: 'Face protection for cold wind and snow. Details will follow.' },
   pack: { status: 'In development', name: 'The 20-liter backpack', text: 'The first VYFORO product: practical, plenty of space, medium-sized.', link: ['backpack.html', 'See the backpack'] },
 };
+const PRODUCTS_RO = {
+  '': { status: 'Colecție', name: 'Tot echipamentul', text: 'Alege o piesă ca s-o vezi de aproape. Poți schimba oricând între manechinul de femeie și cel de bărbat.' },
+  jacket: { status: 'Planificat', name: 'Geacă de ploaie și vânt', text: 'O geacă pentru vânt și ploaie pe crestele expuse. Detaliile vor urma.' },
+  pants: { status: 'Planificat', name: 'Pantaloni de trekking', text: 'Pentru zile lungi pe traseu. Detaliile vor urma.' },
+  boots: { status: 'Planificat', name: 'Bocanci: joși, medii și înalți', text: 'Trei înălțimi pentru terenuri diferite. Detaliile vor urma.' },
+  gloves: { status: 'În analiză', name: 'Mănuși', text: 'Luate în calcul pentru gamă.' },
+  bala: { status: 'Planificat', name: 'Cagulă', text: 'Protecție pentru față în vânt rece și zăpadă. Detaliile vor urma.' },
+  pack: { status: 'În dezvoltare', name: 'Rucsacul de 20 de litri', text: 'Primul produs VYFORO: practic, cu mult spațiu, de mărime medie.', link: ['backpack.html', 'Vezi rucsacul'] },
+};
+const IS_RO = document.documentElement.lang === 'ro';
+const PRODUCTS = IS_RO ? PRODUCTS_RO : PRODUCTS_EN;
+const DEFAULT_LINK = IS_RO ? ['index.html#join', 'Urmărește lansarea'] : ['index.html#join', 'Follow the launch'];
 
 const viewer = document.getElementById('viewer');
 const cam = document.getElementById('cam');
@@ -55,7 +67,7 @@ function render() {
   a.innerHTML = '';
   const link = document.createElement('a');
   link.className = 'btn';
-  [link.href, link.textContent] = p.link || ['index.html#join', 'Follow the launch'];
+  [link.href, link.textContent] = p.link || DEFAULT_LINK;
   a.appendChild(link);
   layout();
 }
