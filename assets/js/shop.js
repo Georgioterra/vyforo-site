@@ -3,8 +3,8 @@
 /* Where each piece sits on the mannequin, in the figure's own 300 x 760 space:
    [x, y, width, height]. When real photos replace the placeholders, update these boxes. */
 const BOXES = {
-  f: { bala: [96, 12, 108, 132], jacket: [40, 104, 220, 248], gloves: [30, 312, 240, 64], pants: [92, 310, 116, 350], boots: [70, 636, 160, 98], pack: [86, 120, 128, 226] },
-  m: { bala: [96, 12, 108, 132], jacket: [28, 104, 244, 248], gloves: [18, 312, 264, 64], pants: [92, 310, 116, 350], boots: [76, 636, 148, 98], pack: [74, 120, 152, 226] },
+  f: { bala: [100, 12, 100, 138], jacket: [62, 112, 176, 282], gloves: [47, 380, 206, 66], pants: [86, 362, 128, 324], boots: [98, 660, 104, 64], pack: [88, 138, 124, 226] },
+  m: { bala: [97, 12, 106, 138], jacket: [52, 112, 196, 282], gloves: [40, 380, 220, 66], pants: [87, 362, 126, 324], boots: [93, 660, 114, 64], pack: [80, 138, 140, 226] },
 };
 
 const PRODUCTS_EN = {
