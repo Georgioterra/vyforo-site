@@ -385,6 +385,12 @@ class Page:
 ''' + self.foot()
         self.write('index.html', html)
 
+    def loop(self, video, poster, cls='loop'):
+        """A muted background loop over a still photo, only when the clip exists."""
+        if not has(video):
+            return ''
+        return f'<video class="{cls}" src="{self.a(video)}" poster="{self.a(poster)}" muted loop playsinline autoplay preload="metadata" data-ambient aria-hidden="true"></video>'
+
     def winter_video(self):
         if not has('assets/video/winter.mp4'):
             return ''
@@ -403,6 +409,7 @@ class Page:
         html = self.head('backpack.html', t['bp_title'], t['bp_desc'], 'assets/img/summit-light.jpg') + self.header('backpack.html', solid=False) + f'''<main>
 <section class="page-hero">
 <img src="{a('assets/img/summit-light.jpg')}" alt="{t['bp_alt']}" width="1600" height="1000">
+{self.loop('assets/video/hero-backpack.mp4', 'assets/img/summit-light.jpg')}
 <div class="wrap">
 <p class="eyebrow">{t['tag_first']}</p>
 <h1>{t['pack_name']}</h1>
@@ -452,6 +459,7 @@ class Page:
         html = self.head('story.html', t['st_title'], t['st_desc'], 'assets/img/story-cairn.jpg') + self.header('story.html', 'story.html', solid=False) + f'''<main>
 <section class="page-hero">
 <img src="{a('assets/img/story-cairn.jpg')}" alt="{t['st_alt']}" width="1440" height="900">
+{self.loop('assets/video/hero-story.mp4', 'assets/img/story-cairn.jpg')}
 <div class="wrap">
 <p class="eyebrow">{t['story']}</p>
 <h1>{t['story_h']}</h1>
@@ -529,6 +537,7 @@ class Page:
         html = self.head('shop.html', t['sh_title'], t['sh_desc']) + self.header('shop.html', 'shop.html') + f'''<main>
 <section class="shop" data-arrive>
 <img class="bg" src="{a('assets/img/lake-mirror.jpg')}" alt="" width="1920" height="1200">
+{self.loop('assets/video/shop-bg.mp4', 'assets/img/lake-mirror.jpg', 'bg')}
 <div class="wrap shop-grid">
 <div class="shop-controls">
 <p class="eyebrow">{t['sh_eyebrow']}</p>

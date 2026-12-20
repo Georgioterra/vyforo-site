@@ -104,6 +104,30 @@
    "pick": true,
    "label": "Men, turn front to back",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222351_11c9edaa-6d46-4bc7-8f64-d790bf1aea58.mp4"
+  },
+  {
+   "job": "0ca7a391-3899-42dc-bede-a3a594719251",
+   "kind": "video",
+   "use": "assets/video/hero-story.mp4",
+   "pick": true,
+   "label": "Story hero: fog over the lake behind the cairn",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_223559_0ca7a391-3899-42dc-bede-a3a594719251.mp4"
+  },
+  {
+   "job": "4c2c81e9-4eea-4060-a784-ecdc04b6477f",
+   "kind": "video",
+   "use": "assets/video/shop-bg.mp4",
+   "pick": true,
+   "label": "Shop background: ripples on the mirrored lake",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_223559_4c2c81e9-4eea-4060-a784-ecdc04b6477f.mp4"
+  },
+  {
+   "job": "2e9043de-9bf6-4813-a1bc-adc7847605a0",
+   "kind": "video",
+   "use": "assets/video/hero-backpack.mp4",
+   "pick": true,
+   "label": "Backpack hero: clouds over the sunlit cirque",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_223604_2e9043de-9bf6-4813-a1bc-adc7847605a0.mp4"
   }
  ]
 }

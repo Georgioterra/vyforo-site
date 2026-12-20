@@ -311,3 +311,7 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
   .gate .intro { display: none; }
   .gate.has-intro .sky, .gate.has-intro .half { display: block; }
 }
+.page-hero > video.loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shop > video.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; }
+.shop.arrive > video.bg { animation: arrive 1.6s var(--ease-gate) both; }
+@media (prefers-reduced-motion: reduce) { .page-hero > video.loop, .shop > video.bg { display: none; } }

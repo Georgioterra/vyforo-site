@@ -26,6 +26,9 @@ VIDEO = {
     'assets/video/mist.mp4': dict(w=1280, crf=28),
     'assets/video/turn-f.mp4': dict(w=900, crf=24),
     'assets/video/turn-m.mp4': dict(w=900, crf=24),
+    'assets/video/hero-story.mp4': dict(w=1600, crf=25),
+    'assets/video/hero-backpack.mp4': dict(w=1600, crf=25),
+    'assets/video/shop-bg.mp4': dict(w=1280, crf=28),
 }
 POSTER = {
     'assets/video/intro.mp4': 'assets/img/intro-poster.jpg',
