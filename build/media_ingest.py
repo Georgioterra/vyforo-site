@@ -28,7 +28,8 @@ VIDEO = {
     'assets/video/turn-m.mp4': dict(w=900, crf=24),
     'assets/video/hero-story.mp4': dict(w=1600, crf=25),
     'assets/video/hero-backpack.mp4': dict(w=1600, crf=25),
-    'assets/video/shop-bg.mp4': dict(w=1280, crf=28),
+    # crop = (scale, left, top): zoom in so the shop's lake lines up with the last frame of pass.mp4
+    'assets/video/shop-bg.mp4': dict(w=1280, crf=28, crop=(1.06, 0.0295, 0.0314)),
 }
 POSTER = {
     'assets/video/intro.mp4': 'assets/img/intro-poster.jpg',
@@ -61,7 +62,11 @@ def duration(src):
 
 
 def video_filter(use, src):
-    scale = f"scale='min({VIDEO[use]['w']},iw)':-2"
+    cfg = VIDEO[use]
+    scale = f"scale='min({cfg['w']},iw)':-2"
+    if 'crop' in cfg:
+        z, x, y = cfg['crop']
+        scale = f"crop=iw/{z}:ih/{z}:iw*{x}:ih*{y}," + scale
     if use not in LOOP:
         return ['-vf', scale]
     f, d = LOOP[use], duration(src)
