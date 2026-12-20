@@ -65,6 +65,20 @@ if (gate) {
       const href = link.getAttribute('href');
       if (reduceMotion) { window.location.href = href; return; }
       try { sessionStorage.setItem('vyforo-gate', '1'); } catch (err) { /* storage blocked */ }
+      const pass = gate.querySelector('video.pass');
+      if (pass && !gate.classList.contains('is-passing')) {
+        // play the valley clip once; a second click skips it
+        let done = false;
+        const leave = () => { if (done) return; done = true; window.location.href = href; };
+        gate.classList.add('is-passing');
+        document.body.classList.add('gate-opening');
+        pass.currentTime = 0;
+        pass.play().catch(leave);
+        pass.addEventListener('ended', leave, { once: true });
+        window.setTimeout(leave, ((pass.duration || 6) + 1) * 1000);
+        link.addEventListener('click', leave, { once: true });
+        return;
+      }
       const go = () => {
         halves.forEach((el) => { el.style.translate = ''; });
         document.body.classList.add('gate-opening');
@@ -78,7 +92,7 @@ if (gate) {
 
   // coming back with the browser's Back button: close the gate again
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) { gate.classList.remove('is-opening'); document.body.classList.remove('gate-opening'); }
+    if (e.persisted) { gate.classList.remove('is-opening', 'is-passing'); document.body.classList.remove('gate-opening'); }
   });
 }
 
@@ -139,4 +153,32 @@ document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = Stri
       }).observe(v);
     }
   });
+})();
+
+/* ---- between pages: a veil of mist crosses the screen ---- */
+(function () {
+  const veil = document.querySelector('.mist-veil');
+  if (!veil || reduceMotion) return;
+  const vid = veil.querySelector('video');
+  let came = false;
+  try { came = sessionStorage.getItem('vyforo-mist') === '1'; sessionStorage.removeItem('vyforo-mist'); } catch (err) { /* storage blocked */ }
+  if (came) {
+    veil.classList.add('arriving');
+    requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.add('go')));
+    window.setTimeout(() => veil.classList.remove('arriving', 'go'), 1000);
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.hasAttribute('data-gate') || e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || a.target === '_blank') return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+    if (url.pathname === location.pathname) return;  // same page (anchors) stays instant
+    e.preventDefault();
+    try { sessionStorage.setItem('vyforo-mist', '1'); } catch (err) { /* storage blocked */ }
+    if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
+    veil.classList.add('leaving');
+    window.setTimeout(() => { location.href = url.href; }, 600);
+  });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) veil.classList.remove('leaving', 'arriving', 'go'); });
 })();

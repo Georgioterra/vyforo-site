@@ -32,9 +32,13 @@ const DEFAULT_LINK = IS_RO ? ['index.html#join', 'Urmărește lansarea'] : ['ind
 const viewer = document.getElementById('viewer');
 const cam = document.getElementById('cam');
 const state = { gender: 'f', cat: '' };
-const FW = 300, FH = 760;
+const PHOTO = window.SHOP_PHOTO || null;  // photographed mannequins, when present
+if (PHOTO) { BOXES.f = PHOTO.f.boxes; BOXES.m = PHOTO.m.boxes; }
+let FW = 300, FH = 760;
+function frame() { if (PHOTO) { [FW, FH] = PHOTO[state.gender].size; } }
 
 function layout() {
+  frame();
   const vw = viewer.clientWidth, vh = viewer.clientHeight;
   let s, tx, ty;
   const box = state.cat ? BOXES[state.gender][state.cat] : null;
@@ -55,7 +59,25 @@ function render() {
   viewer.dataset.gender = state.gender;
   viewer.dataset.cat = state.cat;
   viewer.classList.toggle('focus', !!state.cat);
-  viewer.classList.toggle('show-back', state.cat === 'pack');
+  const wasBack = viewer.classList.contains('show-back');
+  const toBack = state.cat === 'pack';
+  const fig = viewer.querySelector(`.pfig[data-g="${state.gender}"]`);
+  const turn = fig && fig.querySelector('video.turn');
+  if (turn && toBack && !wasBack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // play the turn clip, then rest on the back photo
+    fig.classList.add('turning');
+    turn.currentTime = 0;
+    turn.play().catch(() => {});
+    turn.onended = () => { viewer.classList.add('show-back'); fig.classList.remove('turning'); };
+    window.setTimeout(() => turn.onended && turn.onended(), 4500);
+  } else {
+    viewer.classList.toggle('show-back', toBack);
+  }
+  if (fig) {
+    const spot = fig.querySelector('.spot');
+    const b = BOXES[state.gender][state.cat];
+    if (spot && b) { const pad = 18; Object.assign(spot.style, { left: `${b[0] - pad}px`, top: `${b[1] - pad}px`, width: `${b[2] + pad * 2}px`, height: `${b[3] + pad * 2}px` }); }
+  }
   viewer.querySelectorAll('.layer').forEach((el) => el.classList.toggle('on', el.dataset.part === state.cat));
   document.querySelectorAll('[data-gender]').forEach((b) => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.gender === state.gender)); });
   document.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
@@ -74,7 +96,7 @@ function render() {
 
 document.querySelectorAll('button[data-gender]').forEach((b) => b.addEventListener('click', () => { state.gender = b.dataset.gender; render(); }));
 document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; render(); }));
-viewer.querySelectorAll('.layer').forEach((el) => el.addEventListener('click', () => {
+viewer.querySelectorAll('.layer, .hit').forEach((el) => el.addEventListener('click', () => {
   state.cat = state.cat === el.dataset.part ? '' : el.dataset.part;
   render();
 }));

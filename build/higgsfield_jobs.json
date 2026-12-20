@@ -1,0 +1,109 @@
+{
+ "note": "Higgsfield results for site v2.0. pick=true goes into the site at 'use'. Run python build/media_ingest.py.",
+ "jobs": [
+  {
+   "job": "8742fc1a-c997-44da-b008-846ded4c0d71",
+   "kind": "image",
+   "use": "assets/img/mannequin-f-front.jpg",
+   "pick": true,
+   "label": "Women, front",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_221957_8742fc1a-c997-44da-b008-846ded4c0d71.png"
+  },
+  {
+   "job": "bca1f220-20da-443e-932d-71190752c64d",
+   "kind": "image",
+   "use": "assets/img/mannequin-f-back.jpg",
+   "pick": true,
+   "label": "Women, back",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222107_bca1f220-20da-443e-932d-71190752c64d.png"
+  },
+  {
+   "job": "2f202a3a-5ded-4011-9877-098684f465be",
+   "kind": "image",
+   "use": "assets/img/mannequin-m-front.jpg",
+   "pick": true,
+   "label": "Men, front",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222108_2f202a3a-5ded-4011-9877-098684f465be.png"
+  },
+  {
+   "job": "5d5dcb5a-1de8-4ce5-b547-0af2d06f1a2b",
+   "kind": "image",
+   "use": "assets/img/mannequin-m-back.jpg",
+   "pick": true,
+   "label": "Men, back",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222241_5d5dcb5a-1de8-4ce5-b547-0af2d06f1a2b.png"
+  },
+  {
+   "job": "6ac4fb74-ef61-49e4-8f87-15ab9ab52c76",
+   "kind": "video",
+   "use": "assets/video/intro.mp4",
+   "pick": true,
+   "label": "Intro A: very slow push-in",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222244_6ac4fb74-ef61-49e4-8f87-15ab9ab52c76.mp4"
+  },
+  {
+   "job": "2d38bf92-2e7d-4dd6-83ec-234e4c5e99fe",
+   "kind": "video",
+   "use": "assets/video/intro.mp4",
+   "pick": false,
+   "label": "Intro B: locked-off camera, clouds rolling",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222021_2d38bf92-2e7d-4dd6-83ec-234e4c5e99fe.mp4"
+  },
+  {
+   "job": "7510e012-900a-439e-bf17-9e5adde46291",
+   "kind": "video",
+   "use": "assets/video/pass.mp4",
+   "pick": true,
+   "label": "Into the shop A: low glide through the gap",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222024_7510e012-900a-439e-bf17-9e5adde46291.mp4"
+  },
+  {
+   "job": "3679192c-0540-444d-8136-aca6a638acb4",
+   "kind": "video",
+   "use": "assets/video/pass.mp4",
+   "pick": false,
+   "label": "Into the shop B: aerial glide over the ridge",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222355_3679192c-0540-444d-8136-aca6a638acb4.mp4"
+  },
+  {
+   "job": "f9723767-6b9e-4db0-b0d4-92654e4acb63",
+   "kind": "video",
+   "use": "assets/video/winter.mp4",
+   "pick": true,
+   "label": "Winter: hikers on the snowy plateau, 1080p",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222326_f9723767-6b9e-4db0-b0d4-92654e4acb63.mp4"
+  },
+  {
+   "job": "36ea7edb-37c6-4e3b-ae97-38a848688683",
+   "kind": "video",
+   "use": "assets/video/winter.mp4",
+   "pick": false,
+   "label": "Winter draft 480p (Seedance, IMG_7523 motion)",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_221222_36ea7edb-37c6-4e3b-ae97-38a848688683.mp4"
+  },
+  {
+   "job": "910cc2d0-d9c9-4235-a042-16d3d050bdc6",
+   "kind": "video",
+   "use": "assets/video/mist.mp4",
+   "pick": true,
+   "label": "Mist veil",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222321_910cc2d0-d9c9-4235-a042-16d3d050bdc6.mp4"
+  },
+  {
+   "job": "008f16cb-a50f-4860-a12a-50c7122c9f01",
+   "kind": "video",
+   "use": "assets/video/turn-f.mp4",
+   "pick": true,
+   "label": "Women, turn front to back",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222316_008f16cb-a50f-4860-a12a-50c7122c9f01.mp4"
+  },
+  {
+   "job": "11c9edaa-6d46-4bc7-8f64-d790bf1aea58",
+   "kind": "video",
+   "use": "assets/video/turn-m.mp4",
+   "pick": true,
+   "label": "Men, turn front to back",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222351_11c9edaa-6d46-4bc7-8f64-d790bf1aea58.mp4"
+  }
+ ]
+}

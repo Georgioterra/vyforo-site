@@ -160,6 +160,20 @@ T = {
  ),
 }
 
+def has(path):
+    """True when a media file exists in the repo: the page then uses it, else the fallback."""
+    return os.path.exists(os.path.join(OUT, path))
+
+
+def shop_photo():
+    """Mannequin photos for the shop, when all four exist (see build/shop_photo.json)."""
+    need = [f'assets/img/mannequin-{g}-{v}.jpg' for g in 'fm' for v in ('front', 'back')]
+    if not all(has(n) for n in need):
+        return None
+    import json
+    return json.load(open(os.path.join(OUT, 'build', 'shop_photo.json'), encoding='utf-8'))
+
+
 PACK_SVG = '<svg aria-hidden="true" viewBox="0 0 200 240" width="180" height="216" fill="none" stroke="#A9B0B6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M80 56 V40 Q80 28 92 28 H108 Q120 28 120 40 V56"/><rect x="45" y="56" width="110" height="150" rx="34"/><path d="M45 108 Q100 134 155 108"/><rect x="70" y="140" width="60" height="46" rx="14"/><path d="M45 120 H30 M155 120 H170"/></svg>'
 
 
@@ -223,10 +237,16 @@ class Page:
 <p class="fine">© <span data-year>2026</span> VYFORO · {t['foot_fine']}</p>
 </div>
 </footer>
+<div class="mist-veil" aria-hidden="true">{self.mist()}</div>
 <script src="{self.a('assets/js/site.js')}" defer></script>{extra}
 </body>
 </html>
 '''
+
+    def mist(self):
+        if has('assets/video/mist.mp4'):
+            return f'<video src="{self.a("assets/video/mist.mp4")}" muted playsinline preload="auto"></video>'
+        return '<span></span><span></span><span></span>'
 
     def signup(self, btn, tag):
         t = self.t
@@ -265,13 +285,14 @@ class Page:
     def index(self):
         t, a = self.t, self.a
         html = self.head('index.html', t['home_title'], t['home_desc']) + self.header('index.html', solid=False) + f'''<main>
-<section class="gate" aria-label="VYFORO">
+<section class="gate{' has-intro' if has('assets/video/intro.mp4') else ''}{' has-pass' if has('assets/video/pass.mp4') else ''}" aria-label="VYFORO">
 <img class="dest" src="{a('assets/img/lake-mirror.jpg')}" alt="" width="1920" height="1200">
 <img class="sky" src="{a('assets/img/peaks-sky.jpg')}" alt="" width="1440" height="900">
 <img class="half l" src="{a('assets/img/peaks-left.webp')}" alt="" width="720" height="900">
 <img class="half r" src="{a('assets/img/peaks-right.webp')}" alt="" width="720" height="900">
 <img class="near l" src="{a('assets/img/peaks-near-left.webp')}" alt="" width="720" height="330">
 <img class="near r" src="{a('assets/img/peaks-near-right.webp')}" alt="" width="720" height="330">
+{self.gate_media()}
 <div class="veil"></div>
 <div class="inner">
 <p class="kicker">{t['kicker']}</p>
@@ -310,7 +331,7 @@ class Page:
 <img class="big" src="{a('assets/img/winter-plateau.jpg')}" alt="{t['winter_alts'][0]}" width="1600" height="1200" loading="lazy">
 <img src="{a('assets/img/winter-sun.jpg')}" alt="{t['winter_alts'][1]}" width="1200" height="900" loading="lazy">
 <img src="{a('assets/img/winter-clouds.jpg')}" alt="{t['winter_alts'][2]}" width="1200" height="900" loading="lazy">
-</div>
+{self.winter_video()}</div>
 </div>
 </section>
 
@@ -363,6 +384,19 @@ class Page:
 </main>
 ''' + self.foot()
         self.write('index.html', html)
+
+    def winter_video(self):
+        if not has('assets/video/winter.mp4'):
+            return ''
+        return f'<video class="strip" src="{self.a("assets/video/winter.mp4")}" poster="{self.a("assets/img/winter-poster.jpg")}" muted loop playsinline autoplay preload="metadata" aria-label="{self.t["winter_video"]}" data-ambient></video>\n'
+
+    def gate_media(self):
+        a, out = self.a, ''
+        if has('assets/video/intro.mp4'):
+            out += f'<video class="intro" src="{a("assets/video/intro.mp4")}" poster="{a("assets/img/intro-poster.jpg")}" muted loop playsinline autoplay preload="auto" data-ambient aria-hidden="true"></video>\n'
+        if has('assets/video/pass.mp4'):
+            out += f'<video class="pass" src="{a("assets/video/pass.mp4")}" muted playsinline preload="auto" aria-hidden="true"></video>\n'
+        return out
 
     def backpack(self):
         t, a = self.t, self.a
@@ -507,7 +541,7 @@ class Page:
 <p class="note">{t['sh_note']}</p>
 </div>
 <div class="viewer" id="viewer" data-gender="f" data-cat="">
-<div class="cam" id="cam">{figure('f', self.lang)}{figure('m', self.lang)}</div>
+<div class="cam" id="cam">{self.mannequins()}</div>
 </div>
 <aside class="shop-panel" aria-live="polite">
 <p class="tag" id="pStatus">{t['sh_status']}</p>
@@ -520,6 +554,23 @@ class Page:
 </main>
 ''' + self.foot(f'\n<script src="{a("assets/js/shop.js")}" defer></script>')
         self.write('shop.html', html)
+
+    def mannequins(self):
+        sp = shop_photo()
+        if not sp:
+            return figure('f', self.lang) + figure('m', self.lang)
+        import json
+        names = dict(self.t['cats'])
+        out = ''
+        for g in 'fm':
+            w, h = sp[g]['size']
+            hits = ''.join(f'<button type="button" class="hit" data-part="{k}" aria-label="{names[k]}" style="left:{x}px;top:{y}px;width:{bw}px;height:{bh}px"></button>' for k, (x, y, bw, bh) in sp[g]['boxes'].items())
+            turn = f'<video class="turn" src="{self.a(f"assets/video/turn-{g}.mp4")}" muted playsinline preload="metadata" aria-hidden="true"></video>' if has(f'assets/video/turn-{g}.mp4') else ''
+            out += (f'<div class="pfig figure" data-g="{g}" style="width:{w}px;height:{h}px">'
+                    f'<img class="front" src="{self.a(f"assets/img/mannequin-{g}-front.jpg")}" alt="" width="{w}" height="{h}">'
+                    f'<img class="back" src="{self.a(f"assets/img/mannequin-{g}-back.jpg")}" alt="" width="{w}" height="{h}" loading="lazy">'
+                    f'{turn}<div class="spot"></div>{hits}</div>')
+        return out + f'<script>window.SHOP_PHOTO={json.dumps(sp)};</script>'
 
     def notfound(self):
         # GitHub Pages serves this one file for every missing address, so it is bilingual

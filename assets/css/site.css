@@ -266,3 +266,48 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 .trail-photo { padding-bottom: clamp(72px, 10vw, 120px); }
 .trail-photo img { width: 100%; height: auto; border-radius: 12px; }
 .trail-photo figcaption { margin-top: 12px; font-size: 14px; color: var(--mist); }
+
+/* ---------- v2.0: Higgsfield media (each part falls back to the drawn version when its file is missing) ---------- */
+/* home: the living mountains behind the logo */
+.gate > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.gate .intro { z-index: 1; }
+.gate.has-intro .sky, .gate.has-intro .half, .gate.has-intro .near { display: none; }
+.gate.has-intro .intro { transition: transform 1.6s var(--ease-gate), opacity 1s ease; }
+.gate .pass { z-index: 6; opacity: 0; transition: opacity .5s ease; }
+.gate.is-passing .pass { opacity: 1; }
+.gate.is-passing .inner, .gate.is-passing .cue, .gate.is-passing .veil { opacity: 0; }
+.gate.has-intro.is-opening .intro { transform: scale(1.12); opacity: 0; }
+
+/* between pages: a veil of mist */
+.mist-veil { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; overflow: hidden; }
+.mist-veil video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; }
+.mist-veil span { position: absolute; inset: -20%; background: radial-gradient(closest-side, rgba(243, 244, 241, .55), rgba(243, 244, 241, 0)); filter: blur(30px); transform: translateX(-30%); }
+.mist-veil span:nth-child(1) { left: -30%; top: -10%; }
+.mist-veil span:nth-child(2) { left: 10%; top: 20%; opacity: .7; }
+.mist-veil span:nth-child(3) { left: 40%; top: -20%; opacity: .5; }
+.mist-veil { background: rgba(19, 22, 26, .35); }
+.mist-veil.leaving { transition: opacity .55s var(--ease-gate); opacity: 1; }
+.mist-veil.leaving span { transition: transform .7s var(--ease-gate); transform: translateX(10%); }
+.mist-veil.arriving { opacity: 1; }
+.mist-veil.arriving.go { transition: opacity .7s ease .05s; opacity: 0; }
+.mist-veil.arriving span { transform: translateX(10%); }
+.mist-veil.arriving.go span { transition: transform .8s var(--ease-gate); transform: translateX(40%); }
+
+/* shop: photographed mannequins */
+.pfig { position: absolute; left: 0; top: 0; transition: opacity .6s ease, transform .6s ease; }
+.pfig img, .pfig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s ease; }
+.pfig .back, .pfig .turn { opacity: 0; }
+.viewer.show-back .pfig .front { opacity: 0; }
+.viewer.show-back .pfig .back { opacity: 1; }
+.pfig.turning .turn { opacity: 1; }
+.pfig .spot { position: absolute; border-radius: 24px; pointer-events: none; opacity: 0; box-shadow: 0 0 0 4000px rgba(11, 14, 18, .62), 0 0 60px 10px rgba(243, 244, 241, .08) inset; transition: opacity .6s ease, left 1s cubic-bezier(.65, 0, .25, 1), top 1s cubic-bezier(.65, 0, .25, 1), width 1s cubic-bezier(.65, 0, .25, 1), height 1s cubic-bezier(.65, 0, .25, 1); }
+.viewer.focus .pfig .spot { opacity: 1; }
+.pfig .hit { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: 16px; }
+.pfig .hit:focus-visible { outline: 3px solid var(--ember); }
+.viewer[data-gender="f"] .pfig[data-g="m"], .viewer[data-gender="m"] .pfig[data-g="f"] { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-veil { display: none; }
+  .gate .intro { display: none; }
+  .gate.has-intro .sky, .gate.has-intro .half { display: block; }
+}
