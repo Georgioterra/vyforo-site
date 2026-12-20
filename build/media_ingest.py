@@ -21,7 +21,7 @@ TMP = os.path.join(ROOT, 'build', '.downloads')
 # output size and quality per destination
 VIDEO = {
     'assets/video/intro.mp4': dict(w=1920, crf=24),
-    'assets/video/pass.mp4': dict(w=1920, crf=24),
+    'assets/video/pass.mp4': dict(w=1920, crf=26),
     'assets/video/winter.mp4': dict(w=1600, crf=25),
     'assets/video/mist.mp4': dict(w=1280, crf=28),
     'assets/video/turn-f.mp4': dict(w=900, crf=24),
@@ -44,11 +44,42 @@ def fetch(url, name):
     return path
 
 
+# loops get their end crossfaded into their start (seconds), so the repeat has no jump
+LOOP = {
+    'assets/video/intro.mp4': 1.6,
+    'assets/video/winter.mp4': 1.2,
+    'assets/video/hero-story.mp4': 1.2,
+    'assets/video/hero-backpack.mp4': 1.2,
+    'assets/video/shop-bg.mp4': 1.2,
+}
+
+
+def duration(src):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+def video_filter(use, src):
+    scale = f"scale='min({VIDEO[use]['w']},iw)':-2"
+    if use not in LOOP:
+        return ['-vf', scale]
+    f, d = LOOP[use], duration(src)
+    # tail [d-f, d] fades into head [0, f]; then the middle [f, d-f]. Output ends where the tail began.
+    g = (f"[0:v]{scale},format=yuv420p,split=3[a][b][c];"
+         f"[a]trim=0:{f},setpts=PTS-STARTPTS[head];"
+         f"[b]trim={d - f}:{d},setpts=PTS-STARTPTS[tail];"
+         f"[c]trim={f}:{d - f},setpts=PTS-STARTPTS[mid];"
+         f"[tail][head]blend=all_expr='A*(1-T/{f})+B*(T/{f})',format=yuv420p[x];"
+         f"[x][mid]concat=n=2:v=1[v]")
+    return ['-filter_complex', g, '-map', '[v]']
+
+
 def video(src, use):
     cfg = VIDEO[use]
     out = os.path.join(ROOT, use)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf', f"scale='min({cfg['w']},iw)':-2",
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-an', *video_filter(use, src),
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', str(cfg['crf']), '-pix_fmt', 'yuv420p',
                     '-movflags', '+faststart', out], check=True)
     if use in POSTER:

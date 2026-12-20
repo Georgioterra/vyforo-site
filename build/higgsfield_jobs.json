@@ -37,7 +37,7 @@
    "job": "6ac4fb74-ef61-49e4-8f87-15ab9ab52c76",
    "kind": "video",
    "use": "assets/video/intro.mp4",
-   "pick": true,
+   "pick": false,
    "label": "Intro A: very slow push-in",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222244_6ac4fb74-ef61-49e4-8f87-15ab9ab52c76.mp4"
   },
@@ -45,7 +45,7 @@
    "job": "2d38bf92-2e7d-4dd6-83ec-234e4c5e99fe",
    "kind": "video",
    "use": "assets/video/intro.mp4",
-   "pick": false,
+   "pick": true,
    "label": "Intro B: locked-off camera, clouds rolling",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222021_2d38bf92-2e7d-4dd6-83ec-234e4c5e99fe.mp4"
   },
@@ -53,7 +53,7 @@
    "job": "7510e012-900a-439e-bf17-9e5adde46291",
    "kind": "video",
    "use": "assets/video/pass.mp4",
-   "pick": true,
+   "pick": false,
    "label": "Into the shop A: low glide through the gap",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222024_7510e012-900a-439e-bf17-9e5adde46291.mp4"
   },
@@ -61,7 +61,7 @@
    "job": "3679192c-0540-444d-8136-aca6a638acb4",
    "kind": "video",
    "use": "assets/video/pass.mp4",
-   "pick": false,
+   "pick": true,
    "label": "Into the shop B: aerial glide over the ridge",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222355_3679192c-0540-444d-8136-aca6a638acb4.mp4"
   },
