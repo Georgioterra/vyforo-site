@@ -165,6 +165,20 @@ def has(path):
     return os.path.exists(os.path.join(OUT, path))
 
 
+_VERSIONS = {}
+
+
+def version(path):
+    """?v=<8 hex of the file's content> for files under assets/, so a changed file gets a new address."""
+    if not path.startswith('assets/'):
+        return ''
+    if path not in _VERSIONS:
+        import hashlib
+        full = os.path.join(OUT, path)
+        _VERSIONS[path] = ('?v=' + hashlib.sha1(open(full, 'rb').read()).hexdigest()[:8]) if os.path.isfile(full) else ''
+    return _VERSIONS[path]
+
+
 def shop_photo():
     """Mannequin photos for the shop, when all four exist (see build/shop_photo.json)."""
     need = [f'assets/img/mannequin-{g}-{v}.jpg' for g in 'fm' for v in ('front', 'back')]
@@ -183,8 +197,8 @@ class Page:
         self.t = T[lang]
         self.up = '' if lang == 'en' else '../'          # path back to the site root
 
-    def a(self, path):  # asset path
-        return self.up + path
+    def a(self, path):  # asset path, with a content version so browsers never mix old and new files
+        return self.up + path + version(path)
 
     def other(self, page):  # same page in the other language
         return ('ro/' + page) if self.lang == 'en' else ('../' + page)
@@ -594,7 +608,7 @@ class Page:
 <meta name="robots" content="noindex">
 <link rel="icon" href="/vyforo-site/favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="/vyforo-site/assets/css/site.css">
+<link rel="stylesheet" href="/vyforo-site/assets/css/site.css{version('assets/css/site.css')}">
 </head>
 <body>
 <main><section class="band center"><div class="wrap">
