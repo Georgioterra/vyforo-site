@@ -592,7 +592,12 @@ class Page:
             out += (f'<div class="pfig figure" data-g="{g}" style="width:{w}px;height:{h}px">'
                     f'<img class="front" src="{self.a(f"assets/img/mannequin-{g}-front.jpg")}" alt="" width="{w}" height="{h}">'
                     f'<img class="back" src="{self.a(f"assets/img/mannequin-{g}-back.jpg")}" alt="" width="{w}" height="{h}" loading="lazy">'
-                    f'{turn}<div class="spot"></div>{hits}</div>')
+                    f'{turn}<div class="spot"></div><div class="lit"></div><div class="lit"></div>{hits}</div>')
+        if has('assets/img/masks/f-front-jacket.png'):
+            # one grayscale mask per piece and view, for the outline highlight (?highlight=contour)
+            import glob, hashlib
+            h = hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, 'assets/img/masks/*.png'))))).hexdigest()[:8]
+            sp = dict(sp, masks=self.a('assets/img/masks/'), masks_v='?v=' + h)
         return out + f'<script>window.SHOP_PHOTO={json.dumps(sp)};</script>'
 
     def notfound(self):

@@ -55,6 +55,79 @@ function layout() {
   cam.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
 }
 
+/* Two ways to show the chosen piece. Default: zoom and dim everything outside a rounded box (.spot).
+   With ?highlight=contour: dim the whole photo and draw only the piece, through its mask, with a glow. */
+const CONTOUR = !!(PHOTO && PHOTO.masks) && new URLSearchParams(location.search).get('highlight') === 'contour';
+const PIECES = ['gloves', 'bala', 'boots', 'pack', 'jacket', 'pants'];  // order for clicks: small pieces first
+const maskURL = (g, view, part) => `${PHOTO.masks}${g}-${view}-${part}.png${PHOTO.masks_v || ''}`;
+const MASKS = {};  // 'f-front-jacket' -> { data, w, h } once loaded
+function loadMask(g, view, part) {
+  const key = `${g}-${view}-${part}`;
+  if (MASKS[key] !== undefined) return;
+  MASKS[key] = null;
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      MASKS[key] = { data: ctx.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height };
+    } catch (e) { /* the boxes still answer clicks */ }
+  };
+  img.src = maskURL(g, view, part);
+}
+function pieceAt(fig, e) {
+  const r = fig.getBoundingClientRect();
+  const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  if (fx < 0 || fy < 0 || fx > 1 || fy > 1) return null;
+  const view = viewer.classList.contains('show-back') ? 'back' : 'front';
+  for (const part of PIECES) {
+    const m = MASKS[`${fig.dataset.g}-${view}-${part}`];
+    if (!m) continue;
+    const i = (Math.min(m.h - 1, Math.floor(fy * m.h)) * m.w + Math.min(m.w - 1, Math.floor(fx * m.w))) * 4;
+    if (m.data[i + 3] > 127) return part;
+  }
+  return null;
+}
+function light(fig, view) {
+  if (!fig) return;
+  const layers = fig.querySelectorAll('.lit');
+  const key = state.cat ? `${view}-${state.cat}` : '';
+  const cur = fig.querySelector('.lit.on');
+  if ((cur ? cur.dataset.key : '') === key) return;
+  layers.forEach((l) => l.classList.remove('on'));
+  if (!key) return;
+  const next = layers[0] === cur ? layers[1] : layers[0];
+  next.dataset.key = key;
+  let cut = next.firstElementChild;
+  if (!cut) { cut = document.createElement('i'); next.appendChild(cut); }
+  const photo = fig.querySelector(`img.${view}`);
+  const m = `url("${maskURL(fig.dataset.g, view, state.cat)}")`;
+  cut.style.backgroundImage = `url("${photo.currentSrc || photo.src}")`;
+  cut.style.webkitMaskImage = m;
+  cut.style.maskImage = m;
+  next.classList.add('on');
+}
+if (CONTOUR) {
+  viewer.classList.add('contour');
+  for (const g of ['f', 'm']) for (const v of ['front', 'back']) for (const p of PIECES) loadMask(g, v, p);
+  viewer.querySelectorAll('.pfig').forEach((fig) => {
+    // a click on a piece goes by its outline; elsewhere the boxes (.hit) still answer
+    fig.addEventListener('click', (e) => {
+      const part = pieceAt(fig, e);
+      if (!part) return;
+      e.stopPropagation();
+      e.preventDefault();
+      state.cat = state.cat === part ? '' : part;
+      render();
+    }, true);
+    fig.addEventListener('pointermove', (e) => fig.classList.toggle('over', !!pieceAt(fig, e)));
+  });
+  // keep the outline version when switching language
+  document.querySelectorAll('a.lang').forEach((a) => { a.href += (a.href.includes('?') ? '&' : '?') + 'highlight=contour'; });
+}
+
 function render() {
   viewer.dataset.gender = state.gender;
   viewer.dataset.cat = state.cat;
@@ -72,6 +145,10 @@ function render() {
     window.setTimeout(() => turn.onended && turn.onended(), 4500);
   } else {
     viewer.classList.toggle('show-back', toBack);
+  }
+  if (CONTOUR) {
+    viewer.querySelectorAll('.pfig').forEach((f) => { if (f !== fig) f.querySelectorAll('.lit').forEach((l) => l.classList.remove('on')); });
+    light(fig, toBack ? 'back' : 'front');
   }
   if (fig) {
     const spot = fig.querySelector('.spot');

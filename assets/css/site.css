@@ -302,6 +302,18 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 .pfig.turning .turn { opacity: 1; }
 .pfig .spot { position: absolute; border-radius: 24px; pointer-events: none; opacity: 0; box-shadow: 0 0 0 4000px rgba(11, 14, 18, .62), 0 0 60px 10px rgba(243, 244, 241, .08) inset; transition: opacity .6s ease, left 1s cubic-bezier(.65, 0, .25, 1), top 1s cubic-bezier(.65, 0, .25, 1), width 1s cubic-bezier(.65, 0, .25, 1), height 1s cubic-bezier(.65, 0, .25, 1); }
 .viewer.focus .pfig .spot { opacity: 1; }
+/* Outline highlight (shop.html?highlight=contour): dim the whole photo, then draw the chosen
+   piece at full brightness through its mask, with a soft glow. */
+.pfig .lit { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .55s ease; filter: drop-shadow(0 0 6px rgba(243, 244, 241, .55)) drop-shadow(0 0 22px rgba(243, 244, 241, .22)); }
+.pfig .lit.on { opacity: 1; }
+.pfig .lit > i { position: absolute; inset: 0; background-size: 100% 100%; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; filter: brightness(1.12) contrast(1.04); }
+.viewer.contour { transition: background .6s ease; }
+.viewer.contour.focus { background: #0C0D10; }
+.viewer.contour .pfig .spot { display: none; }
+.viewer.contour.focus .pfig img { filter: brightness(.34) saturate(.55); }
+.pfig img { transition: opacity .6s ease, filter .6s ease; }
+.pfig.turning .lit { opacity: 0; }
+.viewer.contour .pfig.over { cursor: pointer; }
 .pfig .hit { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: 16px; }
 .pfig .hit:focus-visible { outline: 3px solid var(--ember); }
 .viewer[data-gender="f"] .pfig[data-g="m"], .viewer[data-gender="m"] .pfig[data-g="f"] { opacity: 0; pointer-events: none; }
