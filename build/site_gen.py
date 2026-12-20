@@ -25,7 +25,16 @@ T = {
   planned=['Rain and wind jackets', 'Trekking pants', 'Boots: low, mid and high', 'Trekking poles', 'Balaclava', 'Thermo socks'],
   quote=('Nothing to stop me, just nature and life itself pushing me further or breaking me down. One thing is certain: I always keep in motion.', 'Founder, VYFORO'),
   email_ph='Your email', email_label='Email address', notes_soon='Field notes coming soon', photo_soon='Product photo to come', photos_soon='Product photos to come',
-  cards=[('journal-herd.jpg', 'A flock of sheep grazing on a mountain slope under rays of light', 'The herd'),
+  cards=[('journal-cairn-dusk.jpg', 'A small stack of stones on a rock in a mountain lake at dusk', 'Dusk at the lake'),
+         ('journal-autumn-lake.jpg', 'Clear water over flat stones below a dark peak, with golden grass and morning sun', 'Autumn morning'),
+         ('journal-frozen-lake.jpg', 'A half-frozen mountain lake below a slope dusted with first snow', 'First snow'),
+         ('journal-ridge-tower.jpg', 'A rock tower on a lichen-covered ridge under big clouds', 'The rock tower'),
+         ('journal-stream.jpg', 'A mountain stream falling into a clear pool between granite boulders', 'Cold water'),
+         ('journal-meadow.jpg', 'Low sun on an alpine meadow and boulders, a valley opening under heavy clouds', 'Evening light'),
+         ('journal-fog-shore.jpg', 'Fog swallowing a rocky lake shore and a slope of dwarf pines', 'Into the fog'),
+         ('journal-dusk-lake.jpg', 'Rippled water and dark peaks against a pale evening sky', 'Last light on the water'),
+         ('journal-blue-sky.jpg', 'Dwarf pines and a grey peak under a blue sky with white clouds', 'Clear after the storm'),
+         ('journal-herd.jpg', 'A flock of sheep grazing on a mountain slope under rays of light', 'The herd'),
          ('journal-camp.jpg', 'Tents beside a mountain lake under heavy clouds', 'Camp by the lake'),
          ('journal-ridge.jpg', 'View from a summit over a small mountain lake and ridges', 'Above the lake'),
          ('journal-sunset-camp.jpg', 'Tents by a mountain lake under dark clouds at sunset', 'Last light over camp'),
@@ -45,12 +54,16 @@ T = {
   pack_p='A medium-sized, practical pack with plenty of space. Materials, weight and price will be shared before launch.', see_pack='See the backpack', planned_h='Planned next',
   story='The story', story_h='From the ridge to the brand.', story_teaser='It started on the trails of the Romanian mountains: Retezat, Moldoveanu and others. I wanted to build a concept around hiking. I never asked for anything and made everything myself.', full_story='Read the full story',
   journal='Journal', journal_h='Field notes from the mountain.', open_journal='Open the journal',
+  winter='Winter', winter_h='When the trail turns white.',
+  winter_p='The same mountains, a harder season. Wind on the ridge, deep snow and short days. The VYFORO range is made for this too: ski touring, snowboarding and winter hikes are part of the plan from the start.',
+  winter_alts=('A snow-covered plateau with fir trees under a high blue sky', 'A long snowy ridge rising above dark forested hills', 'A sea of clouds lit orange by the setting sun, above a snowy slope'),
   join_h='Follow the launch.', join_p='Be the first to know when the first backpack is ready.', join_btn='Join the launch list',
   # backpack
   bp_title='The 20-liter backpack · VYFORO', bp_desc='The first VYFORO product: a practical, medium-sized 20-liter hiking backpack. In development.',
   bp_alt='A mountain cirque lit by the sun under storm clouds', bp_lead='Practical, plenty of space, medium-sized. Built for a full day on the ridge.',
   bp_h='Made to keep moving', bp_p='The first VYFORO pack is still being designed. It will be practical first: enough room for a day in the mountains, in a medium size that stays close to the body.',
   bp_fine='Specifications and price will be published once the manufacturer is confirmed.', notify_h='Get notified at launch.', notify_p='One email when the backpack is ready. No newsletter spam.', notify_btn='Notify me', rest_h='The rest of the range.',
+  hiker_alt='A hiker with a dark daypack among granite boulders and dwarf pines, a sunlit peak ahead', hiker_cap='A day on the ridge: the kind of day the pack is made for.',
   # story
   st_title='Story · VYFORO', st_desc='How VYFORO started on the trails of Retezat and Moldoveanu, and what "beyond the elements" means.',
   st_alt='A stack of flat stones on the shore of a mountain lake in fog',
@@ -85,7 +98,16 @@ T = {
   planned=['Geci de ploaie și vânt', 'Pantaloni de trekking', 'Bocanci: joși, medii și înalți', 'Bețe de trekking', 'Cagulă', 'Șosete termice'],
   quote=('Nimic nu mă oprește, doar natura și viața însăși, care mă împing mai departe sau mă doboară. Un lucru e sigur: rămân mereu în mișcare.', 'Fondator, VYFORO'),
   email_ph='Emailul tău', email_label='Adresa de email', notes_soon='Notițele de pe traseu vin în curând', photo_soon='Fotografia produsului vine în curând', photos_soon='Fotografiile produsului vin în curând',
-  cards=[('journal-herd.jpg', 'O turmă de oi pe o pantă de munte, sub raze de lumină', 'Turma'),
+  cards=[('journal-cairn-dusk.jpg', 'Un mic turn de pietre pe o stâncă într-un lac de munte, la apus', 'Apus la lac'),
+         ('journal-autumn-lake.jpg', 'Apă limpede peste pietre plate, sub un vârf întunecat, cu iarbă aurie și soare de dimineață', 'Dimineață de toamnă'),
+         ('journal-frozen-lake.jpg', 'Un lac de munte pe jumătate înghețat, sub o pantă pudrată cu prima zăpadă', 'Prima zăpadă'),
+         ('journal-ridge-tower.jpg', 'Un turn de stâncă pe o creastă acoperită de licheni, sub nori mari', 'Turnul de stâncă'),
+         ('journal-stream.jpg', 'Un pârâu de munte care cade într-un ochi de apă limpede, printre bolovani de granit', 'Apă rece'),
+         ('journal-meadow.jpg', 'Soare jos pe o pajiște alpină cu bolovani, o vale care se deschide sub nori grei', 'Lumină de seară'),
+         ('journal-fog-shore.jpg', 'Ceața acoperă un mal stâncos de lac și o pantă cu jnepeni', 'În ceață'),
+         ('journal-dusk-lake.jpg', 'Apă încrețită și vârfuri întunecate pe un cer palid de seară', 'Ultima lumină pe apă'),
+         ('journal-blue-sky.jpg', 'Jnepeni și un vârf gri sub cer albastru cu nori albi', 'Senin după furtună'),
+         ('journal-herd.jpg', 'O turmă de oi pe o pantă de munte, sub raze de lumină', 'Turma'),
          ('journal-camp.jpg', 'Corturi lângă un lac de munte, sub nori grei', 'Tabăra de lângă lac'),
          ('journal-ridge.jpg', 'Priveliște de pe un vârf peste un lac mic și creste', 'Deasupra lacului'),
          ('journal-sunset-camp.jpg', 'Corturi lângă un lac de munte, sub nori întunecați, la apus', 'Ultima lumină peste tabără'),
@@ -104,11 +126,15 @@ T = {
   pack_p='Un rucsac practic, de mărime medie, cu mult spațiu. Materialele, greutatea și prețul vor fi anunțate înainte de lansare.', see_pack='Vezi rucsacul', planned_h='Urmează',
   story='Povestea', story_h='De pe creastă, până la brand.', story_teaser='Totul a început pe traseele din munții României: Retezat, Moldoveanu și alții. Am vrut să construiesc un concept în jurul drumețiilor. N-am cerut niciodată nimic și am făcut totul singur.', full_story='Citește toată povestea',
   journal='Jurnal', journal_h='Note de pe munte.', open_journal='Deschide jurnalul',
+  winter='Iarna', winter_h='Când traseul devine alb.',
+  winter_p='Aceiași munți, într-un anotimp mai greu. Vânt pe creastă, zăpadă mare și zile scurte. Gama VYFORO este gândită și pentru asta: turele de schi, snowboardul și drumețiile de iarnă fac parte din plan de la început.',
+  winter_alts=('Un platou acoperit de zăpadă, cu brazi, sub un cer albastru și înalt', 'O creastă lungă și înzăpezită, deasupra unor dealuri împădurite și întunecate', 'O mare de nori luminată portocaliu de apus, deasupra unei pante înzăpezite'),
   join_h='Urmărește lansarea.', join_p='Află primul când este gata primul rucsac.', join_btn='Înscrie-mă',
   bp_title='Rucsacul de 20 de litri · VYFORO', bp_desc='Primul produs VYFORO: un rucsac de drumeție de 20 de litri, practic și de mărime medie. În dezvoltare.',
   bp_alt='O căldare glaciară luminată de soare, sub nori de furtună', bp_lead='Practic, cu mult spațiu, de mărime medie. Făcut pentru o zi întreagă pe creastă.',
   bp_h='Făcut să meargă mai departe', bp_p='Primul rucsac VYFORO este încă în lucru. Va fi practic înainte de toate: destul loc pentru o zi la munte, într-o mărime medie care stă aproape de corp.',
   bp_fine='Specificațiile și prețul vor fi publicate după ce producătorul este confirmat.', notify_h='Anunță-mă la lansare.', notify_p='Un singur email, când rucsacul e gata. Fără spam.', notify_btn='Anunță-mă', rest_h='Restul gamei.',
+  hiker_alt='Un drumeț cu un rucsac închis la culoare printre bolovani de granit și jnepeni, cu un vârf luminat de soare în față', hiker_cap='O zi pe creastă: genul de zi pentru care e făcut rucsacul.',
   st_title='Povestea · VYFORO', st_desc='Cum a pornit VYFORO pe traseele din Retezat și Moldoveanu și ce înseamnă „beyond the elements”.',
   st_alt='Un turn de pietre plate pe malul unui lac de munte, în ceață',
   st_p=['VYFORO a pornit pe traseele din munții României: Retezat, Moldoveanu și alții. Drumețiile de acolo mi-au dat ideea unui concept construit în jurul muntelui, iar numele a venit odată cu ea.',
@@ -238,7 +264,7 @@ class Page:
         t, a = self.t, self.a
         html = self.head('index.html', t['home_title'], t['home_desc']) + self.header('index.html', solid=False) + f'''<main>
 <section class="gate" aria-label="VYFORO">
-<img class="dest" src="{a('assets/img/lake-scene.jpg')}" alt="" width="1440" height="900">
+<img class="dest" src="{a('assets/img/lake-mirror.jpg')}" alt="" width="1920" height="1200">
 <img class="sky" src="{a('assets/img/peaks-sky.jpg')}" alt="" width="1440" height="900">
 <img class="half l" src="{a('assets/img/peaks-left.webp')}" alt="" width="720" height="900">
 <img class="half r" src="{a('assets/img/peaks-right.webp')}" alt="" width="720" height="900">
@@ -269,6 +295,21 @@ class Page:
 <section class="pano" aria-label="{t['pano_label']}">
 <img src="{a('assets/img/panorama-bw.jpg')}" alt="{t['pano_alt']}" width="1920" height="820" loading="lazy">
 <div class="wrap"><p class="display" lang="en">Beyond the elements.</p></div>
+</section>
+
+<section class="band winter" id="winter">
+<div class="wrap">
+<div class="winter-head">
+<p class="eyebrow">{t['winter']}</p>
+<h2 style="margin-top:24px">{t['winter_h']}</h2>
+<p class="lead" style="margin-top:24px">{t['winter_p']}</p>
+</div>
+<div class="winter-grid">
+<img class="big" src="{a('assets/img/winter-plateau.jpg')}" alt="{t['winter_alts'][0]}" width="1600" height="1200" loading="lazy">
+<img src="{a('assets/img/winter-range.jpg')}" alt="{t['winter_alts'][1]}" width="1200" height="900" loading="lazy">
+<img src="{a('assets/img/winter-clouds.jpg')}" alt="{t['winter_alts'][2]}" width="1200" height="900" loading="lazy">
+</div>
+</div>
 </section>
 
 <section class="band alt" id="range">
@@ -345,6 +386,10 @@ class Page:
 </div>
 </div>
 </div>
+</section>
+
+<section class="trail-photo">
+<figure class="wrap"><img src="{a('assets/img/trail-hiker.jpg')}" alt="{t['hiker_alt']}" width="1600" height="1000" loading="lazy"><figcaption>{t['hiker_cap']}</figcaption></figure>
 </section>
 
 <section class="band alt center" id="notify">
@@ -447,7 +492,7 @@ class Page:
         chips = ''.join(f'<button type="button" class="chip" data-cat="{k}" aria-pressed="{"true" if k == "" else "false"}">{n}</button>' for k, n in t['cats'])
         html = self.head('shop.html', t['sh_title'], t['sh_desc']) + self.header('shop.html', 'shop.html') + f'''<main>
 <section class="shop" data-arrive>
-<img class="bg" src="{a('assets/img/lake-scene.jpg')}" alt="" width="1440" height="900">
+<img class="bg" src="{a('assets/img/lake-mirror.jpg')}" alt="" width="1920" height="1200">
 <div class="wrap shop-grid">
 <div class="shop-controls">
 <p class="eyebrow">{t['sh_eyebrow']}</p>

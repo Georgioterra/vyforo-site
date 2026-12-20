@@ -248,3 +248,19 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 .article .photo img { width: 100%; height: auto; border-radius: 12px; }
 .article .photo.tall img { max-width: 460px; aspect-ratio: 3 / 4; object-fit: cover; }
 .article .photo figcaption { margin-top: 12px; font-size: 14px; color: var(--mist); }
+
+/* winter section on the home page */
+.winter-head { max-width: 760px; }
+.winter-grid { margin-top: 56px; display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
+.winter-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.winter-grid .big { grid-row: span 2; aspect-ratio: 4 / 3; }
+@media (max-width: 760px) {
+  .winter-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .winter-grid .big { grid-column: span 2; grid-row: auto; }
+  .winter-grid img:not(.big) { aspect-ratio: 4 / 3; }
+}
+
+/* trail photo on the backpack page */
+.trail-photo { padding-bottom: clamp(72px, 10vw, 120px); }
+.trail-photo img { width: 100%; height: auto; border-radius: 12px; }
+.trail-photo figcaption { margin-top: 12px; font-size: 14px; color: var(--mist); }
