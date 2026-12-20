@@ -56,7 +56,8 @@ T = {
   journal='Journal', journal_h='Field notes from the mountain.', open_journal='Open the journal',
   winter='Winter', winter_h='When the trail turns white.',
   winter_p='The same mountains, a harder season. Wind on the ridge, deep snow and short days. The VYFORO range is made for this too: ski touring, snowboarding and winter hikes are part of the plan from the start.',
-  winter_alts=('A snow-covered plateau with fir trees under a high blue sky', 'A long snowy ridge rising above dark forested hills', 'A sea of clouds lit orange by the setting sun, above a snowy slope'),
+  winter_alts=('A snow-covered plateau with fir trees under a high blue sky', 'A snow-laden fir in the foreground, the winter sun over a forested valley', 'A sea of clouds lit orange by the setting sun, above a snowy slope'),
+  winter_video='Hikers climbing a white ridge in single file, footprints in the snow',
   join_h='Follow the launch.', join_p='Be the first to know when the first backpack is ready.', join_btn='Join the launch list',
   # backpack
   bp_title='The 20-liter backpack · VYFORO', bp_desc='The first VYFORO product: a practical, medium-sized 20-liter hiking backpack. In development.',
@@ -128,7 +129,8 @@ T = {
   journal='Jurnal', journal_h='Note de pe munte.', open_journal='Deschide jurnalul',
   winter='Iarna', winter_h='Când traseul devine alb.',
   winter_p='Aceiași munți, într-un anotimp mai greu. Vânt pe creastă, zăpadă mare și zile scurte. Gama VYFORO este gândită și pentru asta: turele de schi, snowboardul și drumețiile de iarnă fac parte din plan de la început.',
-  winter_alts=('Un platou acoperit de zăpadă, cu brazi, sub un cer albastru și înalt', 'O creastă lungă și înzăpezită, deasupra unor dealuri împădurite și întunecate', 'O mare de nori luminată portocaliu de apus, deasupra unei pante înzăpezite'),
+  winter_alts=('Un platou acoperit de zăpadă, cu brazi, sub un cer albastru și înalt', 'Un brad încărcat de zăpadă în prim-plan, soarele de iarnă deasupra unei văi împădurite', 'O mare de nori luminată portocaliu de apus, deasupra unei pante înzăpezite'),
+  winter_video='Drumeți urcând în șir pe o creastă albă, urme de pași în zăpadă',
   join_h='Urmărește lansarea.', join_p='Află primul când este gata primul rucsac.', join_btn='Înscrie-mă',
   bp_title='Rucsacul de 20 de litri · VYFORO', bp_desc='Primul produs VYFORO: un rucsac de drumeție de 20 de litri, practic și de mărime medie. În dezvoltare.',
   bp_alt='O căldare glaciară luminată de soare, sub nori de furtună', bp_lead='Practic, cu mult spațiu, de mărime medie. Făcut pentru o zi întreagă pe creastă.',
@@ -306,7 +308,7 @@ class Page:
 </div>
 <div class="winter-grid">
 <img class="big" src="{a('assets/img/winter-plateau.jpg')}" alt="{t['winter_alts'][0]}" width="1600" height="1200" loading="lazy">
-<img src="{a('assets/img/winter-range.jpg')}" alt="{t['winter_alts'][1]}" width="1200" height="900" loading="lazy">
+<img src="{a('assets/img/winter-sun.jpg')}" alt="{t['winter_alts'][1]}" width="1200" height="900" loading="lazy">
 <img src="{a('assets/img/winter-clouds.jpg')}" alt="{t['winter_alts'][2]}" width="1200" height="900" loading="lazy">
 </div>
 </div>

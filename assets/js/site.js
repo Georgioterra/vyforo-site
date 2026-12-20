@@ -124,3 +124,19 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
 
 /* current year in the footer */
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
+// Ambient video loops: still frame only for visitors who turn off motion,
+// and paused while off screen to save battery.
+(function () {
+  const vids = document.querySelectorAll('video[data-ambient]');
+  if (!vids.length) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function (v) {
+    if (still) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } });
+      }).observe(v);
+    }
+  });
+})();
