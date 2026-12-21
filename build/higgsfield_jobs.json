@@ -136,6 +136,62 @@
    "pick": true,
    "label": "Winter: hikers on the snow path, 1080p (final of draft 36ea7edb)",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_094137_ea93efe1-cd99-43fe-b514-a8c16a66a90c.mp4"
+  },
+  {
+   "job": "662b1b57-6608-4238-8d99-1036a2d25452",
+   "kind": "pack",
+   "use": "front",
+   "pick": true,
+   "label": "Backpack concept, front",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_114822_662b1b57-6608-4238-8d99-1036a2d25452.png"
+  },
+  {
+   "job": "fe95555f-6abc-4a4c-ac87-2f55cdd49896",
+   "kind": "pack",
+   "use": "side",
+   "pick": true,
+   "label": "Backpack concept, side",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_115237_fe95555f-6abc-4a4c-ac87-2f55cdd49896.png"
+  },
+  {
+   "job": "69fd29d9-c5bf-4a7b-88a1-f9c707b2cd72",
+   "kind": "pack",
+   "use": "back",
+   "pick": true,
+   "label": "Backpack concept, back",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_115035_69fd29d9-c5bf-4a7b-88a1-f9c707b2cd72.png"
+  },
+  {
+   "job": "680d73eb-76bd-4288-80d9-fbcd4baf7a01",
+   "kind": "pack",
+   "use": "open",
+   "pick": true,
+   "label": "Backpack concept, open",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_115035_680d73eb-76bd-4288-80d9-fbcd4baf7a01.png"
+  },
+  {
+   "job": "f222fb8c-75c4-4d20-94dc-c6c60d3fcab7",
+   "kind": "pack",
+   "use": "detail",
+   "pick": true,
+   "label": "Backpack concept, detail",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_115236_f222fb8c-75c4-4d20-94dc-c6c60d3fcab7.png"
+  },
+  {
+   "job": "9a56ff4b-f0c1-40c0-b548-cbb29eebc4b2",
+   "kind": "pack",
+   "use": "lake",
+   "pick": true,
+   "label": "Backpack concept, at the lake",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_115440_9a56ff4b-f0c1-40c0-b548-cbb29eebc4b2.png"
+  },
+  {
+   "job": "bd2a1136-5d09-4ccd-b16b-ccce56762e7f",
+   "kind": "pack",
+   "use": "turn",
+   "pick": true,
+   "label": "Backpack concept, turn from front to back",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_163604_bd2a1136-5d09-4ccd-b16b-ccce56762e7f.mp4"
   }
  ]
 }

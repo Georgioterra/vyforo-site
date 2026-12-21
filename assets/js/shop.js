@@ -52,6 +52,7 @@ function layout() {
   }
   const pw = duo ? Math.min(W * 0.96, (gap * 2 + BODY * s) * 1.5) : Math.min(W * 0.86, BODY * s * 1.7);
   podium.style.transform = `translate(${(W / 2).toFixed(1)}px, ${floor.toFixed(1)}px) scale(${(pw / 1000).toFixed(4)})`;
+  stage.style.setProperty('--k', (1 / s).toFixed(3));  // keeps the tags at reading size
   // the camera: closer to the chosen piece
   let z = 1, tx = 0, ty = 0;
   if (state.cat) {
@@ -170,6 +171,7 @@ function render() {
   const row = document.querySelector('.chips'), on = row.querySelector('[aria-pressed="true"]');
   if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
   const p = PRODUCTS[state.cat];
+  document.getElementById('pCount').textContent = state.cat ? `${ORDER.indexOf(state.cat) + 1} / ${ORDER.length}` : `${ORDER.length}`;
   document.getElementById('pStatus').textContent = p.status;
   document.getElementById('pName').textContent = p.name;
   document.getElementById('pText').textContent = p.text;
@@ -179,6 +181,15 @@ function render() {
   document.getElementById('pAction').replaceChildren(link);
   layout();
 }
+/* previous / next piece */
+const ORDER = ['jacket', 'pants', 'boots', 'gloves', 'bala', 'pack'];
+function step(d) {
+  const i = ORDER.indexOf(state.cat);
+  state.cat = ORDER[i < 0 ? (d > 0 ? 0 : ORDER.length - 1) : (i + d + ORDER.length) % ORDER.length];
+  render();
+}
+document.getElementById('pPrev').addEventListener('click', () => step(-1));
+document.getElementById('pNext').addEventListener('click', () => step(1));
 function pick(g, byKey) {
   if (g) Object.assign(state, { mode: 'solo', gender: g }); else Object.assign(state, { mode: 'duo', cat: '' });
   hover('');
@@ -203,14 +214,15 @@ stage.querySelectorAll('.pfig').forEach((fig) => {
   fig.addEventListener('click', (e) => {
     if (state.mode === 'duo') { pick(g); return; }
     // a click on a piece goes by its outline; elsewhere the boxes (.hit) still answer
-    const hit = e.target.closest('.hit');
-    const part = pieceAt(fig, e) || (hit && hit.dataset.part);
+    const mark = e.target.closest('.mark'), hit = e.target.closest('.hit');
+    const part = mark ? mark.dataset.part : (pieceAt(fig, e) || (hit && hit.dataset.part));
     if (part) choose(part);
   });
   fig.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { hover(g); fig.classList.toggle('over', state.mode === 'duo' || !!pieceAt(fig, e)); } });
   fig.addEventListener('pointerleave', () => { hover(''); fig.classList.remove('over'); });
 });
 document.addEventListener('keydown', (e) => {
+  if (state.mode === 'solo' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('input, textarea')) { step(e.key === 'ArrowRight' ? 1 : -1); return; }
   if (e.key !== 'Escape') return;
   if (state.cat) { state.cat = ''; render(); } else if (state.mode === 'solo') pick('', true);
 });

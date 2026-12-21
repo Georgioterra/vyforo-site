@@ -126,6 +126,35 @@ if (gate) {
   });
 }
 
+/* ---- how far down the page you are; on the home page also a rail with the sections ---- */
+(function () {
+  const bar = document.createElement('div');
+  bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  const rail = document.querySelector('[data-rail]');
+  const secs = rail ? [...rail.querySelectorAll('[data-rail-name]')] : [];
+  let links = [];
+  if (secs.length) {
+    const nav = document.createElement('nav');
+    nav.className = 'rail'; nav.setAttribute('aria-label', RO ? 'Unde ești în pagină' : 'Where you are on the page');
+    links = secs.map((s) => { const a = document.createElement('a'); a.href = '#' + s.id; a.innerHTML = '<span></span><i></i>'; a.firstChild.textContent = s.dataset.railName; nav.appendChild(a); return a; });
+    document.body.appendChild(nav);
+  }
+  let q = 0;
+  const upd = () => {
+    q = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 200 ? Math.min(1, scrollY / max) : 0})`;
+    if (!links.length) return;
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.5) cur = i; });
+    links[0].parentNode.classList.toggle('show', cur >= 0);
+    links.forEach((a, i) => { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  const ask = () => { if (!q) q = requestAnimationFrame(upd); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); upd();
+})();
+
 /* ---- sections rise gently into place once ---- */
 if (!reduceMotion && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

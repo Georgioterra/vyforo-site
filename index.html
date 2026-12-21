@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="ro" href="ro/index.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="assets/img/intro-m-poster.webp?v=d091bb46" media="(max-width: 760px)" fetchpriority="high"><link rel="preload" as="image" href="assets/img/intro-poster.webp?v=6e4626e5" media="(min-width: 761px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=256537ed">
+<link rel="stylesheet" href="assets/css/site.css?v=fb4e3e3f">
 </head>
 <body>
 <header class="site-header">
@@ -24,7 +24,7 @@
 <nav class="nav" id="nav" aria-label="Main"><a href="shop.html">Shop</a><a href="story.html">Story</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a><a class="btn" href="index.html#join">Join the launch</a></nav>
 </div>
 </header>
-<main>
+<main data-rail>
 <section class="gate" aria-label="VYFORO">
 <div class="clip intro"><picture><source media="(max-width: 760px)" srcset="assets/img/intro-m-poster.webp?v=d091bb46"><img src="assets/img/intro-poster.webp?v=6e4626e5" alt="" width="1920" height="1080" fetchpriority="high"></picture><video data-src="assets/video/intro.mp4?v=cfca98eb" data-src-m="assets/video/intro-m.mp4?v=70753f56" data-loop muted playsinline preload="none" aria-hidden="true"></video></div><div class="clip pass"><video data-src="assets/video/pass.mp4?v=d91e6d97" data-src-m="assets/video/pass-m.mp4?v=07a03f40" data-pass muted playsinline preload="none" aria-hidden="true"></video></div>
 <div class="veil"></div>
@@ -40,7 +40,7 @@
 <a class="cue" href="#concept">Scroll for the idea</a>
 </section>
 
-<section class="band" id="concept">
+<section class="band" id="concept" data-rail-name="The idea">
 <div class="wrap">
 <p class="eyebrow">The idea</p>
 <h2 style="margin-top:24px; max-width:900px">The elements are the weather. And the limits inside you.</h2>
@@ -54,7 +54,7 @@
 <div class="wrap"><p class="display" lang="en">Beyond the elements.</p></div>
 </section>
 
-<section class="band winter" id="winter">
+<section class="band winter" id="winter" data-rail-name="Winter">
 <div class="wrap">
 <div class="winter-head">
 <p class="eyebrow">Winter</p>
@@ -69,7 +69,7 @@
 </div>
 </section>
 
-<section class="band alt" id="range">
+<section class="band alt" id="range" data-rail-name="The range">
 <div class="wrap">
 <p class="eyebrow">The range</p>
 <h2 style="margin-top:24px">One pack first. The rest follows.</h2>
@@ -88,7 +88,7 @@
 </div>
 </section>
 
-<section class="story-band" id="story">
+<section class="story-band" id="story" data-rail-name="The story">
 <img src="assets/img/story-cairn.jpg?v=b5f81366" alt="" width="1440" height="900" loading="lazy">
 <div class="wrap"><div class="col stack">
 <p class="eyebrow">The story</p>
@@ -99,7 +99,7 @@
 </div></div>
 </section>
 
-<section class="band alt" id="journal">
+<section class="band alt" id="journal" data-rail-name="Journal">
 <div class="wrap">
 <p class="eyebrow">Journal</p>
 <h2 style="margin-top:24px">Field notes from the mountain.</h2>
@@ -108,7 +108,7 @@
 </div>
 </section>
 
-<section class="band center" id="join">
+<section class="band center" id="join" data-rail-name="Join the launch">
 <div class="wrap" style="max-width:760px">
 <h2>Follow the launch.</h2>
 <p class="lead" style="margin-top:24px">Be the first to know when the first backpack is ready.</p>
@@ -133,7 +133,11 @@
 <p class="fine">© <span data-year>2026</span> VYFORO · Born in the Romanian mountains</p>
 </div>
 </footer>
+<nav class="tabbar" aria-label="Menu"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9"/></svg><span>Home</span></a><a href="shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 6.5 6 11l2-1v10h8V10l2 1 2-4.500L15 4a3 3 0 0 1-6 0Z"/></svg><span>Shop</span></a><a href="backpack.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V5a3 3 0 0 1 6 0v1M6 11a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v9H6ZM9 20v-6h6v6"/></svg><span>Backpack</span></a><a href="story.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 6-11 4 7 2.500-4L21 19Z"/></svg><span>Story</span></a><a href="journal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4ZM4 15l4.500-4 4 4 3-2.500L20 16"/></svg><span>Journal</span></a></nav>
 <div class="mist-veil" aria-hidden="true"><img src="assets/img/mist.webp?v=0ce82430" alt="" loading="lazy"></div>
-<script src="assets/js/site.js?v=5e5c0f35" defer></script>
+<script src="assets/js/site.js?v=9344de6a" defer></script>
+<script src="assets/js/vendor/gsap.min.js?v=b2cff385" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js?v=c07f2876" defer></script>
+<script src="assets/js/motion.js?v=d1a2f1d5" defer></script>
 </body>
 </html>

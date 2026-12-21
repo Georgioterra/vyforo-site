@@ -77,6 +77,15 @@ T = {
   follow='Follow the launch',
   # journal
   jr_title='Journal · VYFORO', jr_desc='Field notes and photos from the Romanian mountains.', jr_lead='Photos from the trail. The stories behind them are coming soon.',
+  # v3: backpack tour, tags, tab bar, gallery
+  tour_concept='Concept. The final design may differ.', tour_label='A closer look at the backpack',
+  tour=[('Front', 'One day, one pack.', '20 liters: room for what a full day on the mountain asks for, in a medium size.', [(40, 26, 'l', 'Top lid'), (36, 56, 'l', 'Front pocket'), (62, 65, 'r', 'Side pocket')]),
+        ('Side', 'Close to the body.', 'A slim profile that moves with you on narrow paths and steep ground.', [(44, 43, 'l', 'Compression strap'), (80, 80, 'r', 'Hip belt pocket')]),
+        ('Back', 'The weight sits where it should.', 'Padded shoulder straps, a chest strap and a hip belt keep the load steady.', [(73, 38, 'r', 'Shoulder straps'), (69, 50, 'r', 'Chest strap'), (80, 80, 'r', 'Hip belt')]),
+        ('Open', 'Everything within reach.', 'It opens from the top: rain jacket, water and a warm layer, without digging for them.', []),
+        ('Detail', 'One spark of orange.', 'A small accent you can find with cold hands and in low light.', [])],
+  prev='Previous piece', next='Next piece', tab_home='Home', tab_pack='Backpack', where='Where you are on the page',
+  jr_all='All the photos', jr_scroll='Scroll to walk through them',
   # contact
   ct_title='Contact · VYFORO', ct_desc='Write to VYFORO.', contact='Contact', ct_h='Write to us.', f_name='Name', f_email='Email', f_msg='Message', send='Send message',
   ct_lead='Questions about the brand, the first backpack or working together. We read every message.', ct_soon='Email address and social links coming soon.',
@@ -147,6 +156,15 @@ T = {
   st_p3='N-am cerut niciodată nimic și am făcut totul singur. VYFORO este la fel: un om, o idee, un drum lung în sus. Primul produs este un rucsac de 20 de litri. Restul gamei va urma, piesă cu piesă.',
   follow='Urmărește lansarea',
   jr_title='Jurnal · VYFORO', jr_desc='Note și fotografii din munții României.', jr_lead='Fotografii de pe traseu. Poveștile din spatele lor vin în curând.',
+  # v3: turul rucsacului, etichete, bara de jos, galerie
+  tour_concept='Concept. Designul final poate diferi.', tour_label='Rucsacul, văzut de aproape',
+  tour=[('Față', 'O zi, un rucsac.', '20 de litri: loc pentru tot ce cere o zi întreagă pe munte, într-o mărime medie.', [(40, 26, 'l', 'Capac'), (36, 56, 'l', 'Buzunar frontal'), (62, 65, 'r', 'Buzunar lateral')]),
+        ('Profil', 'Aproape de corp.', 'Un profil subțire, care se mișcă odată cu tine pe poteci înguste și pe pante abrupte.', [(44, 43, 'l', 'Curea de compresie'), (74, 77, 'r', 'Buzunar pe centură')]),
+        ('Spate', 'Greutatea stă unde trebuie.', 'Bretele căptușite, o curea pe piept și o centură pe șold țin greutatea stabilă.', [(73, 38, 'r', 'Bretele'), (69, 50, 'r', 'Curea pe piept'), (80, 80, 'r', 'Centură')]),
+        ('Deschis', 'Totul la îndemână.', 'Se deschide de sus: geaca de ploaie, apa și un strat cald, fără să scotocești după ele.', []),
+        ('Detaliu', 'O scânteie de portocaliu.', 'Un accent mic, ușor de găsit cu mâinile reci și pe lumină slabă.', [])],
+  prev='Piesa anterioară', next='Piesa următoare', tab_home='Acasă', tab_pack='Rucsac', where='Unde ești în pagină',
+  jr_all='Toate fotografiile', jr_scroll='Derulează ca să mergi printre ele',
   ct_title='Contact · VYFORO', ct_desc='Scrie-i lui VYFORO.', contact='Contact', ct_h='Scrie-ne.', f_name='Nume', f_email='Email', f_msg='Mesaj', send='Trimite mesajul',
   ct_lead='Întrebări despre brand, despre primul rucsac sau despre o colaborare. Citim fiecare mesaj.', ct_soon='Adresa de email și rețelele sociale vin în curând.',
   sh_title='Magazin · VYFORO', sh_desc='Descoperă echipamentul VYFORO pe manechin: geacă, pantaloni, bocanci, mănuși, cagulă și rucsacul de 20 de litri.',
@@ -224,6 +242,7 @@ class Page:
 '''
 
     def header(self, page, cur='', solid=True):
+        self.page = page
         t = self.t
         links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{n}</a>' for h, n in t['nav'])
         lang_link = f'<a class="lang" href="{self.other(page)}" hreflang="{t["switch_lang"]}" lang="{t["switch_lang"]}" data-lang="{t["switch_lang"]}" aria-label="{t["switch_label"]}">{t["switch"]}</a>'
@@ -236,8 +255,10 @@ class Page:
 </header>
 '''
 
-    def foot(self, extra=''):
+    def foot(self, extra='', motion=False):
         t = self.t
+        if motion:  # GSAP, for the parts tied to scrolling
+            extra = ''.join(f'\n<script src="{self.a(f)}" defer></script>' for f in ('assets/js/vendor/gsap.min.js', 'assets/js/vendor/ScrollTrigger.min.js', 'assets/js/motion.js')) + extra
         links = ''.join(f'<a href="{h}">{n}</a>' for h, n in t['nav'])
         return f'''<footer class="site-footer">
 <div class="wrap">
@@ -248,11 +269,23 @@ class Page:
 <p class="fine">© <span data-year>2026</span> VYFORO · {t['foot_fine']}</p>
 </div>
 </footer>
-<div class="mist-veil" aria-hidden="true">{self.mist()}</div>
+{self.tabbar()}<div class="mist-veil" aria-hidden="true">{self.mist()}</div>
 <script src="{self.a('assets/js/site.js')}" defer></script>{extra}
 </body>
 </html>
 '''
+
+    def tabbar(self):
+        """Phones: the main places, always at the thumb."""
+        t = self.t
+        ic = {'index.html': '<path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9"/>',
+              'shop.html': '<path d="M9 4 4 6.5 6 11l2-1v10h8V10l2 1 2-4.500L15 4a3 3 0 0 1-6 0Z"/>',
+              'backpack.html': '<path d="M9 6V5a3 3 0 0 1 6 0v1M6 11a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v9H6ZM9 20v-6h6v6"/>',
+              'story.html': '<path d="m3 19 6-11 4 7 2.500-4L21 19Z"/>',
+              'journal.html': '<path d="M4 5h16v14H4ZM4 15l4.500-4 4 4 3-2.500L20 16"/>'}
+        names = {'index.html': t['tab_home'], 'backpack.html': t['tab_pack'], **dict(t['nav'])}
+        return '<nav class="tabbar" aria-label="' + t['menu'] + '">' + ''.join(
+            f'<a href="{h}"{" aria-current=\"page\"" if h == self.page else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg><span>{names[h]}</span></a>' for h, p in ic.items()) + '</nav>\n'
 
     def mist(self):
         return f'<img src="{self.a("assets/img/mist.webp")}" alt="" loading="lazy">'
@@ -306,7 +339,7 @@ class Page:
     # ---------------- pages ----------------
     def index(self):
         t, a = self.t, self.a
-        html = self.head('index.html', t['home_title'], t['home_desc'], still='intro') + self.header('index.html', solid=False) + f'''<main>
+        html = self.head('index.html', t['home_title'], t['home_desc'], still='intro') + self.header('index.html', solid=False) + f'''<main data-rail>
 <section class="gate" aria-label="VYFORO">
 {self.gate_media()}
 <div class="veil"></div>
@@ -322,7 +355,7 @@ class Page:
 <a class="cue" href="#concept">{t['cue']}</a>
 </section>
 
-<section class="band" id="concept">
+<section class="band" id="concept" data-rail-name="{t['idea']}">
 <div class="wrap">
 <p class="eyebrow">{t['idea']}</p>
 <h2 style="margin-top:24px; max-width:900px">{t['idea_h']}</h2>
@@ -336,7 +369,7 @@ class Page:
 <div class="wrap"><p class="display" lang="en">Beyond the elements.</p></div>
 </section>
 
-<section class="band winter" id="winter">
+<section class="band winter" id="winter" data-rail-name="{t['winter']}">
 <div class="wrap">
 <div class="winter-head">
 <p class="eyebrow">{t['winter']}</p>
@@ -351,7 +384,7 @@ class Page:
 </div>
 </section>
 
-<section class="band alt" id="range">
+<section class="band alt" id="range" data-rail-name="{t['range']}">
 <div class="wrap">
 <p class="eyebrow">{t['range']}</p>
 <h2 style="margin-top:24px">{t['range_h']}</h2>
@@ -370,7 +403,7 @@ class Page:
 </div>
 </section>
 
-<section class="story-band" id="story">
+<section class="story-band" id="story" data-rail-name="{t['story']}">
 <img src="{a('assets/img/story-cairn.jpg')}" alt="" width="1440" height="900" loading="lazy">
 <div class="wrap"><div class="col stack">
 <p class="eyebrow">{t['story']}</p>
@@ -381,7 +414,7 @@ class Page:
 </div></div>
 </section>
 
-<section class="band alt" id="journal">
+<section class="band alt" id="journal" data-rail-name="{t['journal']}">
 <div class="wrap">
 <p class="eyebrow">{t['journal']}</p>
 <h2 style="margin-top:24px">{t['journal_h']}</h2>
@@ -390,7 +423,7 @@ class Page:
 </div>
 </section>
 
-<section class="band center" id="join">
+<section class="band center" id="join" data-rail-name="{t['join_cta']}">
 <div class="wrap" style="max-width:760px">
 <h2>{t['join_h']}</h2>
 <p class="lead" style="margin-top:24px">{t['join_p']}</p>
@@ -398,7 +431,7 @@ class Page:
 </div>
 </section>
 </main>
-''' + self.foot()
+''' + self.foot(motion=True)
         self.write('index.html', html)
 
     def gate_media(self):
@@ -406,16 +439,18 @@ class Page:
 
     def backpack(self):
         t, a = self.t, self.a
-        html = self.head('backpack.html', t['bp_title'], t['bp_desc'], 'assets/img/summit-light.jpg', 'hero-backpack') + self.header('backpack.html', solid=False) + f'''<main>
-<section class="page-hero">
-{self.clip('hero-backpack', label=t['bp_alt'], lazy=False)}
+        html = self.head('backpack.html', t['bp_title'], t['bp_desc'], 'assets/img/pack/lake.jpg', 'pack/lake') + self.header('backpack.html', solid=False) + f'''<main>
+<section class="page-hero pack-hero">
+<div class="clip"><picture><source media="(max-width: 760px)" srcset="{a('assets/img/pack/lake-m-poster.webp')}"><img src="{a('assets/img/pack/lake-poster.webp')}" alt="" width="2200" height="1242" fetchpriority="high"></picture></div>
 <div class="wrap">
 <p class="eyebrow">{t['tag_first']}</p>
 <h1>{t['pack_name']}</h1>
 <p class="lead">{t['bp_lead']}</p>
+<p class="concept">{t['tour_concept']}</p>
 </div>
 </section>
 
+{self.tour()}
 <section class="band">
 <div class="wrap">
 <div class="product" style="margin-top:0">
@@ -434,7 +469,8 @@ class Page:
 <figure class="wrap"><img src="{a('assets/img/trail-hiker.jpg')}" alt="{t['hiker_alt']}" width="1600" height="1000" loading="lazy"><figcaption>{t['hiker_cap']}</figcaption></figure>
 </section>
 
-<section class="band alt center" id="notify">
+<section class="band center notify" id="notify">
+{self.clip('hero-backpack')}
 <div class="wrap" style="max-width:760px">
 <h2>{t['notify_h']}</h2>
 <p class="lead" style="margin-top:24px">{t['notify_p']}</p>
@@ -450,8 +486,40 @@ class Page:
 </div>
 </section>
 </main>
-''' + self.foot()
+''' + self.foot(motion=True)
         self.write('backpack.html', html)
+
+    def tour(self):
+        """The backpack turns while you scroll (assets/js/motion.js). Without script or motion: a plain list."""
+        import glob
+        t, a = self.t, self.a
+        pics = ('front', 'side', 'back', 'open', 'detail')
+        steps = ''
+        for i, (pic, (name, head, text, spots)) in enumerate(zip(pics, t['tour'])):
+            dots = ''.join(f'<li class="{side}" style="left:{x}%;top:{y}%"><span>{lab}</span></li>' for x, y, side, lab in spots)
+            steps += (f'<article class="tour-step" data-step="{i}" data-name="{name}">'
+                      f'<div class="tour-pic"><img src="{a(f"assets/img/pack/{pic}.webp")}" alt="" width="900" height="1203" loading="lazy">{f"<ul class=\"spots\">{dots}</ul>" if dots else ""}</div>'
+                      f'<div class="tour-text"><p class="eyebrow">{name}</p><h2>{head}</h2><p class="lead">{text}</p></div></article>\n')
+        n = len(glob.glob(os.path.join(OUT, 'assets/img/pack/turn/*.webp')))
+        turn = f' data-frames="{n}" data-src="{self.up}assets/img/pack/turn/" data-v="{version("assets/img/pack/turn/000.webp")}"' if n else ''
+        return f'''<section class="tour" id="tour" aria-label="{t['tour_label']}"{turn}>
+<div class="tour-stage">
+<p class="tour-ghost" aria-hidden="true">20 L</p>
+{steps}<canvas class="tour-turn" width="900" height="1203" aria-hidden="true"></canvas>
+<p class="concept">{t['tour_concept']}</p>
+</div>
+</section>'''
+
+    def depth(self):
+        """Journal: photos that come towards you while you scroll."""
+        t = self.t
+        items = ''.join(f'<figure><img src="{self.a("assets/img/" + i)}" alt="{al}" width="840" height="680" loading="lazy"><figcaption>{ti}</figcaption></figure>' for i, al, ti in t['cards'][:10])
+        return f'''<section class="depth" id="depth">
+<div class="depth-stage">
+<div class="depth-title"><p class="eyebrow">{t['journal']}</p><h1>{t['journal_h']}</h1><p class="lead">{t['jr_lead']}</p><p class="depth-hint">{t['jr_scroll']}</p></div>
+<div class="depth-cam">{items}</div>
+</div>
+</section>'''
 
     def story(self):
         t, a = self.t, self.a
@@ -486,16 +554,15 @@ class Page:
     def journal(self):
         t = self.t
         html = self.head('journal.html', t['jr_title'], t['jr_desc'], 'assets/img/journal-herd.jpg') + self.header('journal.html', 'journal.html') + f'''<main>
+{self.depth()}
 <section class="band gallery">
 <div class="wrap">
-<p class="eyebrow">{t['journal']}</p>
-<h1 style="margin-top:24px; font-size:clamp(52px,9vw,110px); line-height:.94">{t['journal_h']}</h1>
-<p class="lead" style="margin-top:28px">{t['jr_lead']}</p>
+<h2>{t['jr_all']}</h2>
 {self.cards()}
 </div>
 </section>
 </main>
-''' + self.foot()
+''' + self.foot(motion=True)
         self.write('journal.html', html)
 
     def contact(self):
@@ -563,6 +630,7 @@ class Page:
 <h2 id="pName">{t['sh_name']}</h2>
 <p id="pText">{t['sh_text']}</p>
 <div id="pAction"><a class="btn" href="index.html#join">{t['follow']}</a></div>
+<div class="step-nav"><button type="button" id="pPrev" aria-label="{t['prev']}"></button><span id="pCount"></span><button type="button" id="pNext" aria-label="{t['next']}"></button></div>
 </aside>
 <p class="note">{t['sh_note']}</p>
 </div>
@@ -581,13 +649,15 @@ class Page:
         out = ''
         for g in 'fm':
             w, h = sp[g]['size']
-            hits = ''.join(f'<button type="button" class="hit" data-part="{k}" aria-label="{names[k]}" style="left:{x}px;top:{y}px;width:{bw}px;height:{bh}px"></button>' for k, (x, y, bw, bh) in sp[g]['boxes'].items())
+            hits = ''.join(f'<span class="hit" data-part="{k}" style="left:{x}px;top:{y}px;width:{bw}px;height:{bh}px"></span>' for k, (x, y, bw, bh) in sp[g]['boxes'].items())
+            spots = dict(bala=(655, 235, 'r'), pack=(512, 455, 'l'), jacket=(705, 560, 'r'), gloves=(425, 872, 'l'), pants=(690, 1080, 'r'), boots=(500, 1425, 'l'))
+            marks = ''.join(f'<button type="button" class="mark {sd}" data-part="{k}" style="left:{x}px;top:{y}px"><i></i><span>{names[k]}</span></button>' for k, (x, y, sd) in spots.items())
             out += (f'<div class="pfig" data-g="{g}" style="width:{w}px;height:{h}px">'
                     f'<img class="front" src="{fig(g + "-front")}" alt="" {place} fetchpriority="high">'
                     f'<img class="back" data-src="{fig(g + "-back")}" alt="" {place}>'
                     f'<video class="turn" data-src="{self.a(f"assets/video/turn-{g}.webm")}" {place} muted playsinline preload="none" aria-hidden="true"></video>'
                     f'<img class="dim df" src="{fig(g + "-front-dim")}" alt="" {place}><img class="dim db" data-src="{fig(g + "-back-dim")}" alt="" {place}>'
-                    f'<img class="lit" alt=""><img class="lit" alt="">{hits}</div>')
+                    f'<img class="lit" alt=""><img class="lit" alt="">{hits}{marks}</div>')
 
         def ver(pattern):
             return '?v=' + hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, pattern))))).hexdigest()[:8]

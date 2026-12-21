@@ -158,6 +158,8 @@ def main():
         ext = os.path.splitext(j['url'].split('?')[0])[1]
         src = fetch(j['url'], j['job'] + ext)
         print('->', j['use'])
+        if j['kind'] == 'pack':
+            continue  # the backpack pictures are made by build/pack_media.py
         (video if j['kind'] == 'video' else image)(src, j['use'])
     boxes = shop_boxes()
     if boxes:
