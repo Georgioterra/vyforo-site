@@ -102,6 +102,10 @@ body.gate-opening .site-header { opacity: 0; pointer-events: none; }
 .principles li { border-top: 2px solid var(--ember); padding-top: 24px; }
 .principles h3 { font-size: 30px; }
 .principles p { margin-top: 10px; color: var(--mist); }
+.principles.four { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.principles .step-n { display: block; margin-bottom: 12px; font: 600 15px/1 var(--display); font-stretch: 125%; letter-spacing: .12em; color: var(--ember); }
+.ex-first { margin-top: 20px; font-size: 15px; color: var(--mist); }
+.about-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; }
 
 /* product card */
 .product { margin-top: 56px; display: flex; flex-wrap: wrap; background: var(--night); border-radius: 16px; overflow: hidden; }
@@ -267,8 +271,8 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
   .pills { flex-wrap: nowrap; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; scrollbar-width: none; }
   .pills li { flex: none; }
   /* home: journal cards slide sideways */
-  #journal .cards { margin: 36px -24px 0; padding-inline: 24px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
-  #journal .card { flex: 0 0 82%; scroll-snap-align: start; }
+  #expeditions .cards { margin: 36px -24px 0; padding-inline: 24px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
+  #expeditions .card { flex: 0 0 82%; scroll-snap-align: start; }
   /* journal page: two columns instead of a very long list */
   .gallery .cards { margin-top: 36px; grid-template-columns: 1fr 1fr; gap: 12px; }
   .gallery .card .body { padding: 12px 12px 14px; }
