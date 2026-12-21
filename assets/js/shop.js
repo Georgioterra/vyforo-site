@@ -34,14 +34,24 @@ const figOf = (g) => stage.querySelector(`.pfig[data-g="${g}"]`);
 
 /* Figures live in a 1200 px wide space: top of the head at y 175, soles at 1466, middle at x 600. */
 const HEAD = 175, SOLE = 1466, MID = 600, BODY = 470;
+const panel = document.querySelector('.shop-panel'), chipRow = document.querySelector('.chips');
+let kitFloor = 0;  // phones: where the row of pieces begins while the whole kit is shown
 function layout() {
   const W = stage.clientWidth, H = stage.clientHeight;
   if (!W || !H) return;
-  const wide = W > 980, duo = state.mode === 'duo';
-  const floor = H * (duo ? (wide ? 0.79 : 0.77) : (wide ? 0.88 : 0.92));
+  const wide = W > 980, duo = state.mode === 'duo', low = !wide && W > H * 1.3;  // low: a phone held sideways
+  // phones: the free area between the switch on top and the row of pieces or the product card
+  const T = 62;
+  let L = 0, Rt = W, B = H;
+  if (!wide && !duo) {
+    if (!state.cat) kitFloor = chipRow.offsetTop;
+    if (state.cat && low) Rt = panel.offsetLeft; else if (state.cat) B = panel.offsetTop;
+  }
+  const kitB = (kitFloor || H - 96) - (low ? 0 : 30);  // room for the hint above the pieces
   const s = duo
-    ? Math.min((H * (wide ? 0.6 : 0.56)) / (SOLE - HEAD), (W * 0.9) / (BODY * 2.05))
-    : Math.min((H * (wide ? 0.76 : 0.82)) / (SOLE - HEAD), (W * 0.8) / BODY);
+    ? Math.min((H * (low ? 0.7 : wide ? 0.6 : 0.56)) / (SOLE - HEAD), (W * 0.9) / (BODY * 2.05))
+    : wide ? Math.min((H * 0.76) / (SOLE - HEAD), (W * 0.8) / BODY) : Math.min((kitB - T) / (SOLE - HEAD + 90), (W * 0.8) / BODY);
+  const floor = duo ? H * (low ? 0.88 : wide ? 0.79 : 0.77) : wide ? H * 0.88 : kitB - BODY * 1.7 * s * 0.11;
   const gap = duo ? Math.max(BODY * 0.52 * s, Math.min(W * 0.11, BODY * 0.8 * s)) : 0;
   const at = {};
   for (const g of ['f', 'm']) {
@@ -57,10 +67,10 @@ function layout() {
   let z = 1, tx = 0, ty = 0;
   if (state.cat) {
     const [x, y, w, h] = PHOTO[state.gender].boxes[state.cat];
-    const room = wide ? Math.min(W - 760, W * 0.46) : W * 0.86;
-    z = Math.max(1, Math.min(room / (w * s), (H * 0.68) / (h * s), 2.5));
-    tx = W / 2 - z * (at[state.gender][0] + (x + w / 2) * s);
-    ty = H / 2 - z * (at[state.gender][1] + (y + h / 2) * s);
+    const top = wide ? 0 : low ? 8 : T - 6, room = wide ? Math.min(W - 760, W * 0.46) : (Rt - L) * 0.88;
+    z = Math.max(1, Math.min(room / (w * s), ((B - top) * (wide ? 0.68 : 0.9)) / (h * s), wide ? 2.5 : 3.4));
+    tx = (L + Rt) / 2 - z * (at[state.gender][0] + (x + w / 2) * s);
+    ty = (top + B) / 2 - z * (at[state.gender][1] + (y + h / 2) * s);
   }
   cam.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${z.toFixed(4)})`;
 }
@@ -131,31 +141,53 @@ function warm(g) {
   const fig = figOf(g);
   fig.querySelectorAll('img[data-src]').forEach((i) => { i.src = i.dataset.src; });
   for (const p of PIECES) { loadMask(g, 'front', p); loadMask(g, 'back', p); getPiece(g, p); }
-  // Safari cannot show clips with transparency: there the back photo simply fades in
-  if (V.loadClip && !V.reduceMotion && !V.SAVE && !('GestureEvent' in window)) V.loadClip(fig.querySelector('.turn'));
+  loadTurn(g);
 }
 
-let turnTimer = 0;
-function stopTurn() {
-  window.clearTimeout(turnTimer);
-  stage.querySelectorAll('.pfig').forEach((f) => { const t = f.querySelector('.turn'); t.onended = null; t.pause(); f.classList.remove('turning'); });
+/* the turn: 36 transparent pictures per mannequin, drawn one at a time. It plays when the backpack is
+   chosen, and follows the finger or the mouse when the whole kit is shown. */
+const TURN = { f: { pos: 0 }, m: { pos: 0 } }, N = 36;
+function loadTurn(g) {
+  const t = TURN[g];
+  if (t.frames || V.SAVE || V.reduceMotion) return;
+  t.frames = Array.from({ length: N }, (_, i) => { const im = new Image(); im.src = `${PHOTO.turn}${g}/${String(i).padStart(3, '0')}.webp${PHOTO.turn_v}`; return im; });
+  Promise.all(t.frames.map((im) => im.decode())).then(() => { t.ready = true; }).catch(() => {});
+}
+function showTurn(g, pos) {
+  const t = TURN[g], c = figOf(g).querySelector('.turn'), f = Math.round(pos * (N - 1));
+  t.pos = pos;
+  if (t.last === f) return;
+  t.last = f;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.drawImage(t.frames[f], 0, 0, c.width, c.height);
+}
+let spinning = 0, wasGender = '';
+function stopTurn() { cancelAnimationFrame(spinning); }
+function rest(fig, back) {  // the sharp photo is already under the last frame before the frames go away
+  shop.classList.toggle('show-back', back);
+  requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.remove('turning')));
+}
+function spin(g, to, ms) {
+  stopTurn();
+  const fig = figOf(g), from = TURN[g].pos;
+  let t0 = 0;
+  showTurn(g, from);
+  fig.classList.add('turning');
+  const go = (now) => {
+    t0 = t0 || now;
+    const k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - ((2 - 2 * k) ** 2) / 2;
+    showTurn(g, from + (to - from) * e);
+    if (k < 1) spinning = requestAnimationFrame(go); else rest(fig, to === 1);
+  };
+  spinning = requestAnimationFrame(go);
 }
 function turnTo(fig, back) {
-  const t = fig.querySelector('.turn');
-  const was = shop.classList.contains('show-back');
-  stopTurn();
-  if (!back || was || t.readyState < 3) { shop.classList.toggle('show-back', back); return; }
-  const end = () => {
-    if (!fig.classList.contains('turning')) return;
-    window.clearTimeout(turnTimer);
-    t.onended = null;
-    shop.classList.add('show-back');  // the back photo is under the last frame before the clip goes away
-    requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.remove('turning')));
-  };
-  t.currentTime = 0;
-  t.onended = end;
-  t.play().then(() => { if (state.cat === 'pack' && fig.dataset.g === state.gender) { fig.classList.add('turning'); turnTimer = window.setTimeout(end, 4600); } })
-    .catch(() => shop.classList.add('show-back'));
+  const g = fig.dataset.g, t = TURN[g], to = back ? 1 : 0, other = g === 'f' ? 'm' : 'f';
+  figOf(other).classList.remove('turning'); TURN[other].pos = 0;
+  if (!t.ready || wasGender !== g) { stopTurn(); fig.classList.remove('turning'); t.pos = to; shop.classList.toggle('show-back', back); }
+  else if (t.pos !== to) spin(g, to, back ? 1700 : 800);
+  wasGender = g;
 }
 
 function render() {
@@ -185,33 +217,57 @@ function render() {
 const ORDER = ['jacket', 'pants', 'boots', 'gloves', 'bala', 'pack'];
 function step(d) {
   const i = ORDER.indexOf(state.cat);
-  state.cat = ORDER[i < 0 ? (d > 0 ? 0 : ORDER.length - 1) : (i + d + ORDER.length) % ORDER.length];
-  render();
+  setCat(ORDER[i < 0 ? (d > 0 ? 0 : ORDER.length - 1) : (i + d + ORDER.length) % ORDER.length]);
 }
 document.getElementById('pPrev').addEventListener('click', () => step(-1));
 document.getElementById('pNext').addEventListener('click', () => step(1));
+/* the phone's Back button goes piece -> whole kit -> both mannequins, then leaves the shop */
+const level = () => (state.mode === 'duo' ? 0 : state.cat ? 2 : 1);
+let depthNow = 0;
+history.replaceState({ shop: 0 }, '');
+function remember() {
+  const n = level();
+  if (n > depthNow) { history.pushState({ shop: n, cat: state.cat }, ''); depthNow = n; }
+  else if (n === depthNow) history.replaceState({ shop: n, cat: state.cat }, '');
+}
+function goBack(to) { if (depthNow > to) history.go(to - depthNow); }
+window.addEventListener('popstate', (e) => {
+  const n = (e.state && e.state.shop) || 0;
+  depthNow = n;
+  shop.classList.add('settled');
+  Object.assign(state, n === 0 ? { mode: 'duo', cat: '' } : { mode: 'solo', cat: n === 2 ? (e.state.cat || '') : '' });
+  render();
+});
 function pick(g, byKey) {
   if (g) Object.assign(state, { mode: 'solo', gender: g }); else Object.assign(state, { mode: 'duo', cat: '' });
   hover('');
   shop.classList.add('settled');
   void stage.offsetWidth;  // transitions are on from here
-  render();
+  if (!g && depthNow) goBack(0); else { remember(); render(); }
   if (byKey) (g ? shop.querySelector(`.seg [data-pick="${g}"]`) : shop.querySelector(`.duo [data-pick="${state.gender}"]`)).focus({ preventScroll: true });
 }
-const choose = (cat) => { state.cat = state.cat === cat ? '' : cat; render(); };
+function setCat(cat) {
+  if (!cat && depthNow === 2) { goBack(1); return; }
+  state.cat = cat; remember(); render();
+}
+const choose = (cat) => setCat(state.cat === cat ? '' : cat);
 function hover(g) { shop.dataset.hover = state.mode === 'duo' ? g : ''; }
 
 shop.querySelectorAll('[data-pick]').forEach((b) => {
-  b.addEventListener('click', (e) => pick(b.dataset.pick, e.detail === 0));
+  b.addEventListener('click', (e) => {
+    if (!b.dataset.pick && state.cat && stage.clientWidth <= 980) { setCat(''); return; }  // phones: first back to the whole kit
+    pick(b.dataset.pick, e.detail === 0);
+  });
   if (b.closest('.duo')) {
     b.addEventListener('pointerenter', () => { hover(b.dataset.pick); warm(b.dataset.pick); });
     b.addEventListener('pointerleave', () => hover(''));
   }
 });
-document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; render(); }));
+document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => setCat(b.dataset.cat)));
 stage.querySelectorAll('.pfig').forEach((fig) => {
   const g = fig.dataset.g;
   fig.addEventListener('click', (e) => {
+    if (dragged) return;
     if (state.mode === 'duo') { pick(g); return; }
     // a click on a piece goes by its outline; elsewhere the boxes (.hit) still answer
     const mark = e.target.closest('.mark'), hit = e.target.closest('.hit');
@@ -224,8 +280,35 @@ stage.querySelectorAll('.pfig').forEach((fig) => {
 document.addEventListener('keydown', (e) => {
   if (state.mode === 'solo' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('input, textarea')) { step(e.key === 'ArrowRight' ? 1 : -1); return; }
   if (e.key !== 'Escape') return;
-  if (state.cat) { state.cat = ''; render(); } else if (state.mode === 'solo') pick('', true);
+  if (state.cat) setCat(''); else if (state.mode === 'solo') pick('', true);
 });
+/* fingers and mouse: turn the mannequin while the whole kit is shown, swipe between pieces when one is chosen */
+let drag = null, dragged = false;
+stage.addEventListener('pointerdown', (e) => {
+  dragged = false;
+  if (state.mode === 'solo' && e.isPrimary && e.button === 0) drag = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
+});
+window.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y, g = state.gender;
+  if (!drag.on) {
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+    drag.on = dragged = true;
+    if (!state.cat && TURN[g].ready) { stopTurn(); showTurn(g, TURN[g].pos); figOf(g).classList.add('turning'); shop.classList.add('spun'); }
+  }
+  if (!state.cat && TURN[g].ready) showTurn(g, Math.min(1, Math.abs(dx) / Math.min(420, stage.clientWidth * 0.62)));
+});
+const drop = (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, was = drag;
+  drag = null;
+  if (!was.on) return;
+  if (!state.cat) { if (TURN[state.gender].ready) spin(state.gender, 0, 300 + 600 * TURN[state.gender].pos); }
+  else if (e.type === 'pointerup' && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  window.setTimeout(() => { dragged = false; }, 60);
+};
+window.addEventListener('pointerup', drop);
+window.addEventListener('pointercancel', drop);
 new ResizeObserver(layout).observe(stage);
 render();
 

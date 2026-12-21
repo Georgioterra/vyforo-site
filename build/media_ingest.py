@@ -28,7 +28,7 @@ VIDEO = {
     'assets/video/hero-story.mp4': dict(w=1920, crf=22, m=(810, .72), poster=True),
     'assets/video/hero-backpack.mp4': dict(w=1920, crf=23, m=(810, .5), poster=True),
     # crop = (scale, left, top): zoom in so the shop's lake lines up with the last frame of pass.mp4
-    'assets/video/shop-bg.mp4': dict(w=1920, crf=24, crop=(1.06, 0.0295, 0.0314), poster=True),
+    'assets/video/shop-bg.mp4': dict(w=1920, crf=24, crop=(1.06, 0.0295, 0.0314), m=(780, .5), poster=True),
 }
 
 

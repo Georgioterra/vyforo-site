@@ -2,7 +2,8 @@
 
   assets/img/figures/{f,m}-{front,back}.webp      the figure, transparent around it
   assets/img/figures/{f,m}-{front,back}-dim.webp  the same shape in black (dims the figure behind a lit piece)
-  assets/video/turn-{f,m}.webm                    the turn from front to back, with transparency (VP9 alpha)
+  assets/img/turn/{f,m}/000..035.webp             the turn from front to back, as single transparent pictures
+                                                  (they work on every phone and follow the finger)
 
 The photo shapes are the piece masks (build/shop_masks.py) joined, plus the face and the stand's pole.
 The clip is cut frame by frame with rembg (pip install rembg onnxruntime). Everything is cropped to CROP,
@@ -49,28 +50,47 @@ def stills():
     json.dump(sp, open(R + 'build/shop_photo.json', 'w'), indent=1)
 
 
+FRAMES, FSIZE = 36, (480, 1100)
+
+
 def turns():
     from rembg import remove, new_session
+    from scipy import ndimage as ndi
     s = new_session('isnet-general-use')
     jobs = json.load(open(R + 'build/higgsfield_jobs.json'))['jobs']
     for g in 'fm':
         j = next(j for j in jobs if j['pick'] and j['use'].endswith(f'turn-{g}.mp4'))
         src = TMP + j['job'] + '.mp4'
-        d = TMP + f'turn-{g}/'
-        os.makedirs(d, exist_ok=True)
+        d, out = TMP + f'turn-{g}/', R + f'assets/img/turn/{g}/'
+        os.makedirs(d, exist_ok=True); os.makedirs(out, exist_ok=True)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, d + 'i%03d.png'], check=True)
-        for f in sorted(glob.glob(d + 'i*.png')):
+        fs = sorted(glob.glob(d + 'i*.png'))
+        al = []
+        for f in fs:
             im = Image.open(f).convert('RGB')
+            a = np.zeros(im.size[::-1], np.uint8)
+            for q in (1, .45):  # once as it is, once with the shadows lifted: dark trousers on a dark wall
+                lifted = Image.fromarray((255 * (np.asarray(im) / 255.) ** q).astype(np.uint8))
+                a = np.maximum(a, np.asarray(remove(lifted, session=s, only_mask=True)))
+            al.append(np.clip((a.astype(float) - 70) * 255 / 130, 0, 255).astype(np.uint8))
+        for i in range(FRAMES):
+            n = round(i * (len(fs) - 1) / (FRAMES - 1))
+            a = al[n]
+            for k in range(2, 13):  # solid both a moment earlier and a moment later: solid now too
+                if n - k >= 0 and n + k < len(al):
+                    a = np.maximum(a, np.minimum(al[n - k], al[n + k]))
+            holes = ndi.binary_fill_holes(a > 128) & (a <= 128)
+            lab, c = ndi.label(holes)
+            if c:  # small enclosed holes are mistakes, large ones are real gaps
+                size = ndi.sum(holes, lab, range(1, c + 1))
+                a = np.where(np.isin(lab, [z + 1 for z, v in enumerate(size) if v < 2500]), 255, a).astype(np.uint8)
+            im = Image.open(fs[n]).convert('RGB')
             W, H = im.size
             k = W / 1200
-            al = np.asarray(remove(im, session=s, only_mask=True), float)
-            al = np.clip((al - 70) * 255 / 130, 0, 255)
-            al[round(SOLE * k):] = 0
-            im.putalpha(Image.fromarray(al.astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8)))
-            x, y, w, h = [round(v * k / 2) * 2 for v in CROP]
-            im.crop((x, y, x + w, y + h)).save(f.replace('/i', '/o'))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '25', '-i', d + 'o%03d.png', '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p',
-                        '-crf', '30', '-b:v', '0', '-auto-alt-ref', '0', '-row-mt', '1', R + f'assets/video/turn-{g}.webm'], check=True)
+            a = a.copy(); a[round(SOLE * k):] = 0
+            im.putalpha(Image.fromarray(a).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8)))
+            x, y, w, h = [round(v * k) for v in CROP]
+            im.crop((x, y, x + w, y + h)).resize(FSIZE, Image.LANCZOS).save(out + f'{i:03d}.webp', quality=76, method=6)
 
 
 stills()

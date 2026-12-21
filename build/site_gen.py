@@ -84,7 +84,7 @@ T = {
         ('Back', 'The weight sits where it should.', 'Padded shoulder straps, a chest strap and a hip belt keep the load steady.', [(73, 38, 'r', 'Shoulder straps'), (69, 50, 'r', 'Chest strap'), (80, 80, 'r', 'Hip belt')]),
         ('Open', 'Everything within reach.', 'It opens from the top: rain jacket, water and a warm layer, without digging for them.', []),
         ('Detail', 'One spark of orange.', 'A small accent you can find with cold hands and in low light.', [])],
-  prev='Previous piece', next='Next piece', tab_home='Home', tab_pack='Backpack', where='Where you are on the page',
+  spin='Drag to turn', prev='Previous piece', next='Next piece', tab_home='Home', tab_pack='Backpack', where='Where you are on the page',
   jr_all='All the photos', jr_scroll='Scroll to walk through them',
   # contact
   ct_title='Contact · VYFORO', ct_desc='Write to VYFORO.', contact='Contact', ct_h='Write to us.', f_name='Name', f_email='Email', f_msg='Message', send='Send message',
@@ -163,7 +163,7 @@ T = {
         ('Spate', 'Greutatea stă unde trebuie.', 'Bretele căptușite, o curea pe piept și o centură pe șold țin greutatea stabilă.', [(73, 38, 'r', 'Bretele'), (69, 50, 'r', 'Curea pe piept'), (80, 80, 'r', 'Centură')]),
         ('Deschis', 'Totul la îndemână.', 'Se deschide de sus: geaca de ploaie, apa și un strat cald, fără să scotocești după ele.', []),
         ('Detaliu', 'O scânteie de portocaliu.', 'Un accent mic, ușor de găsit cu mâinile reci și pe lumină slabă.', [])],
-  prev='Piesa anterioară', next='Piesa următoare', tab_home='Acasă', tab_pack='Rucsac', where='Unde ești în pagină',
+  spin='Trage ca să-l rotești', prev='Piesa anterioară', next='Piesa următoare', tab_home='Acasă', tab_pack='Rucsac', where='Unde ești în pagină',
   jr_all='Toate fotografiile', jr_scroll='Derulează ca să mergi printre ele',
   ct_title='Contact · VYFORO', ct_desc='Scrie-i lui VYFORO.', contact='Contact', ct_h='Scrie-ne.', f_name='Nume', f_email='Email', f_msg='Mesaj', send='Trimite mesajul',
   ct_lead='Întrebări despre brand, despre primul rucsac sau despre o colaborare. Citim fiecare mesaj.', ct_soon='Adresa de email și rețelele sociale vin în curând.',
@@ -496,7 +496,7 @@ class Page:
         pics = ('front', 'side', 'back', 'open', 'detail')
         steps = ''
         for i, (pic, (name, head, text, spots)) in enumerate(zip(pics, t['tour'])):
-            dots = ''.join(f'<li class="{side}" style="left:{x}%;top:{y}%"><span>{lab}</span></li>' for x, y, side, lab in spots)
+            dots = ''.join(f'<li class="{side}{" edge" if x >= 73 else ""}" style="left:{x}%;top:{y}%"><span>{lab}</span></li>' for x, y, side, lab in spots)
             steps += (f'<article class="tour-step" data-step="{i}" data-name="{name}">'
                       f'<div class="tour-pic"><img src="{a(f"assets/img/pack/{pic}.webp")}" alt="" width="900" height="1203" loading="lazy">{f"<ul class=\"spots\">{dots}</ul>" if dots else ""}</div>'
                       f'<div class="tour-text"><p class="eyebrow">{name}</p><h2>{head}</h2><p class="lead">{text}</p></div></article>\n')
@@ -602,7 +602,7 @@ class Page:
         html = self.head('shop.html', t['sh_title'], t['sh_desc']) + self.header('shop.html', 'shop.html') + f'''<main>
 <section class="shop" id="shop" data-arrive data-mode="duo" data-gender="f" data-cat="">
 <div class="stage" id="stage">
-{self.clip('shop-bg', 'bg', phone=False, lazy=False)}
+{self.clip('shop-bg', 'bg', lazy=False)}
 <div class="shade"></div>
 <div class="cam" id="cam">
 <div class="podium" id="podium"><div class="podium-in"><i></i><i></i><b></b></div></div>
@@ -632,6 +632,7 @@ class Page:
 <div id="pAction"><a class="btn" href="index.html#join">{t['follow']}</a></div>
 <div class="step-nav"><button type="button" id="pPrev" aria-label="{t['prev']}"></button><span id="pCount"></span><button type="button" id="pNext" aria-label="{t['next']}"></button></div>
 </aside>
+<p class="spin-hint">{t['spin']}</p>
 <p class="note">{t['sh_note']}</p>
 </div>
 </section>
@@ -655,14 +656,14 @@ class Page:
             out += (f'<div class="pfig" data-g="{g}" style="width:{w}px;height:{h}px">'
                     f'<img class="front" src="{fig(g + "-front")}" alt="" {place} fetchpriority="high">'
                     f'<img class="back" data-src="{fig(g + "-back")}" alt="" {place}>'
-                    f'<video class="turn" data-src="{self.a(f"assets/video/turn-{g}.webm")}" {place} muted playsinline preload="none" aria-hidden="true"></video>'
+                    f'<canvas class="turn" width="480" height="1100" {place}></canvas>'
                     f'<img class="dim df" src="{fig(g + "-front-dim")}" alt="" {place}><img class="dim db" data-src="{fig(g + "-back-dim")}" alt="" {place}>'
                     f'<img class="lit" alt=""><img class="lit" alt="">{hits}{marks}</div>')
 
         def ver(pattern):
             return '?v=' + hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, pattern))))).hexdigest()[:8]
         sp = dict(sp, pieces=self.up + 'assets/img/pieces/', pieces_v=ver('assets/img/pieces/*.webp'),
-                  masks=self.up + 'assets/img/masks/', masks_v=ver('assets/img/masks/*.png'))
+                  turn=self.up + 'assets/img/turn/', turn_v=ver('assets/img/turn/*/*.webp'), masks=self.up + 'assets/img/masks/', masks_v=ver('assets/img/masks/*.png'))
         return out + f'<script>window.SHOP_PHOTO={json.dumps(sp)};</script>'
 
     def notfound(self):
