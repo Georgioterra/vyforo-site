@@ -197,7 +197,7 @@ def version(path):
 
 def font_links(up):
     return ''.join(f'<link rel="preload" href="{up}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
-                   for f in ('barlow-condensed-latin-700-normal.woff2', 'dm-sans-latin-wght-normal.woff2'))
+                   for f in ('archivo-latin-standard-normal.woff2', 'dm-sans-latin-wght-normal.woff2'))
 
 
 class Page:
@@ -235,6 +235,7 @@ class Page:
 <link rel="alternate" hreflang="en" href="{en}">
 <link rel="alternate" hreflang="ro" href="{ro}">
 <link rel="icon" href="{self.a('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{self.a('apple-touch-icon.png')}">
 {font_links(self.up)}{preload}
 <link rel="stylesheet" href="{self.a('assets/css/site.css')}">
 </head>
@@ -248,7 +249,7 @@ class Page:
         lang_link = f'<a class="lang" href="{self.other(page)}" hreflang="{t["switch_lang"]}" lang="{t["switch_lang"]}" data-lang="{t["switch_lang"]}" aria-label="{t["switch_label"]}">{t["switch"]}</a>'
         return f'''<header class="site-header{' solid' if solid else ''}">
 <div class="wrap">
-<a class="brand" href="index.html"><img src="{self.a('assets/img/vyforo-wordmark-white.svg')}" alt="{t['home_alt']}" width="119" height="32"></a>
+<a class="brand" href="index.html"><img src="{self.a('assets/img/vyforo-logo-white.svg')}" alt="{t['home_alt']}" width="178" height="26"></a>
 <div class="head-right">{lang_link}<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{t['menu']}</button></div>
 <nav class="nav" id="nav" aria-label="Main">{links}<a class="btn" href="index.html#join">{t['join_cta']}</a></nav>
 </div>
@@ -263,7 +264,7 @@ class Page:
         return f'''<footer class="site-footer">
 <div class="wrap">
 <div class="row">
-<div><a class="brand" href="index.html"><img src="{self.a('assets/img/vyforo-wordmark-white.svg')}" alt="{t['home_alt']}" width="119" height="32"></a><p class="tagline">Beyond the elements.</p></div>
+<div><a class="brand" href="index.html"><img src="{self.a('assets/img/vyforo-logo-white.svg')}" alt="{t['home_alt']}" width="178" height="26"></a><p class="tagline">Beyond the elements.</p></div>
 <nav aria-label="Footer">{links}</nav>
 </div>
 <p class="fine">© <span data-year>2026</span> VYFORO · {t['foot_fine']}</p>
@@ -347,7 +348,7 @@ class Page:
 <div class="inner">
 <p class="kicker">{t['kicker']}</p>
 <h1 class="sr-only">{t['h1_hidden']}</h1>
-<img class="lockup" src="{a('assets/img/vyforo-lockup-white.svg')}" alt="" width="826" height="288">
+<img class="lockup" src="{a('assets/img/vyforo-lockup-white.svg')}" alt="" width="555" height="300">
 <div class="actions">
 <a class="btn" href="shop.html" data-gate>{t['enter']} <span class="arrow" aria-hidden="true"></span></a>
 <a class="btn ghost" href="story.html">{t['read_story']}</a>
@@ -682,12 +683,13 @@ class Page:
 <title>{t['nf_title']}</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/vyforo-site/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/vyforo-site/apple-touch-icon.png">
 {font_links('/vyforo-site/')}
 <link rel="stylesheet" href="/vyforo-site/assets/css/site.css{version('assets/css/site.css')}">
 </head>
 <body>
 <main><section class="band center"><div class="wrap">
-<img src="/vyforo-site/assets/img/vyforo-wordmark-white.svg" alt="VYFORO" width="160" height="43" style="margin:0 auto 48px">
+<img src="/vyforo-site/assets/img/vyforo-logo-white.svg" alt="VYFORO" width="219" height="32" style="margin:0 auto 48px">
 <h1 style="font-size:clamp(52px,9vw,110px); line-height:.94">{t['nf_h']}</h1>
 <p class="lead" style="margin-top:24px">{t['nf_p']}</p>
 <p style="margin-top:32px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center"><a class="btn" href="/vyforo-site/">Back to the start</a><a class="btn ghost" href="/vyforo-site/ro/" lang="ro">Înapoi la început</a></p>
