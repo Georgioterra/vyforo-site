@@ -4,7 +4,7 @@
   {
    "job": "8742fc1a-c997-44da-b008-846ded4c0d71",
    "kind": "image",
-   "use": "assets/img/mannequin-f-front.jpg",
+   "use": "assets/img/mannequin-f-front.webp",
    "pick": true,
    "label": "Women, front",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_221957_8742fc1a-c997-44da-b008-846ded4c0d71.png"
@@ -12,7 +12,7 @@
   {
    "job": "bca1f220-20da-443e-932d-71190752c64d",
    "kind": "image",
-   "use": "assets/img/mannequin-f-back.jpg",
+   "use": "assets/img/mannequin-f-back.webp",
    "pick": true,
    "label": "Women, back",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222107_bca1f220-20da-443e-932d-71190752c64d.png"
@@ -20,7 +20,7 @@
   {
    "job": "2f202a3a-5ded-4011-9877-098684f465be",
    "kind": "image",
-   "use": "assets/img/mannequin-m-front.jpg",
+   "use": "assets/img/mannequin-m-front.webp",
    "pick": true,
    "label": "Men, front",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222108_2f202a3a-5ded-4011-9877-098684f465be.png"
@@ -28,7 +28,7 @@
   {
    "job": "5d5dcb5a-1de8-4ce5-b547-0af2d06f1a2b",
    "kind": "image",
-   "use": "assets/img/mannequin-m-back.jpg",
+   "use": "assets/img/mannequin-m-back.webp",
    "pick": true,
    "label": "Men, back",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222241_5d5dcb5a-1de8-4ce5-b547-0af2d06f1a2b.png"
@@ -53,7 +53,7 @@
    "job": "7510e012-900a-439e-bf17-9e5adde46291",
    "kind": "video",
    "use": "assets/video/pass.mp4",
-   "pick": false,
+   "pick": true,
    "label": "Into the shop A: low glide through the gap",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222024_7510e012-900a-439e-bf17-9e5adde46291.mp4"
   },
@@ -61,7 +61,7 @@
    "job": "3679192c-0540-444d-8136-aca6a638acb4",
    "kind": "video",
    "use": "assets/video/pass.mp4",
-   "pick": true,
+   "pick": false,
    "label": "Into the shop B: aerial glide over the ridge",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222355_3679192c-0540-444d-8136-aca6a638acb4.mp4"
   },
@@ -69,7 +69,7 @@
    "job": "f9723767-6b9e-4db0-b0d4-92654e4acb63",
    "kind": "video",
    "use": "assets/video/winter.mp4",
-   "pick": true,
+   "pick": false,
    "label": "Winter: hikers on the snowy plateau, 1080p",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_222326_f9723767-6b9e-4db0-b0d4-92654e4acb63.mp4"
   },
@@ -128,6 +128,14 @@
    "pick": true,
    "label": "Backpack hero: clouds over the sunlit cirque",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261220_223604_2e9043de-9bf6-4813-a1bc-adc7847605a0.mp4"
+  },
+  {
+   "job": "ea93efe1-cd99-43fe-b514-a8c16a66a90c",
+   "kind": "video",
+   "use": "assets/video/winter.mp4",
+   "pick": true,
+   "label": "Winter: hikers on the snow path, 1080p (final of draft 36ea7edb)",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NkcWn6zrdxwUWuyIigdQ8WzGIM/hf_20261221_094137_ea93efe1-cd99-43fe-b514-a8c16a66a90c.mp4"
   }
  ]
 }

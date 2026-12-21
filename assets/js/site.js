@@ -24,75 +24,114 @@ const MSG = RO ? {
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const PHONE = window.matchMedia('(max-width: 760px)').matches;
+const SAVE = !!(navigator.connection && navigator.connection.saveData);
+
 /* ---- mobile menu ---- */
 document.querySelectorAll('.menu-btn').forEach((btn) => {
   const nav = document.getElementById(btn.getAttribute('aria-controls'));
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
+  const set = (open) => {
     btn.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
-  });
+    document.documentElement.classList.toggle('menu-open', open);
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+  window.matchMedia('(min-width: 761px)').addEventListener('change', () => set(false));
+  window.addEventListener('pageshow', (e) => { if (e.persisted) set(false); });
 });
 
-/* ---- the gate: the two mountains open, then the next page loads ---- */
-const gate = document.querySelector('.gate');
-if (gate) {
-  const halves = gate.querySelectorAll('.half, .near');
+/* ---- clips: nothing is downloaded until it is needed ----
+   data-loop: background loop, plays only while on screen. data-once: plays once each time it comes into view.
+   data-pass and the shop's turn clips are loaded by the code that uses them. */
+function loadClip(v) {
+  if (v.dataset.on || !v.dataset.src) return v;
+  v.dataset.on = '1';
+  v.preload = 'auto';
+  v.src = (PHONE && v.dataset.srcM) || v.dataset.src;
+  return v;
+}
+window.VYFORO = { loadClip, PHONE, SAVE, reduceMotion };
+const afterLoad = (fn) => { if (document.readyState === 'complete') fn(); else window.addEventListener('load', fn, { once: true }); };
 
-  // a light drift of the mountains with the pointer (desktop only)
-  if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-    let raf = 0;
-    gate.addEventListener('pointermove', (e) => {
-      if (gate.classList.contains('is-opening')) return;
-      const r = gate.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        halves.forEach((el) => {
-          const depth = el.classList.contains('near') ? 16 : 7;
-          el.style.translate = `${(-x * depth).toFixed(1)}px ${(-y * depth * 0.5).toFixed(1)}px`;
-        });
-      });
-    });
-    gate.addEventListener('pointerleave', () => halves.forEach((el) => { el.style.translate = ''; }));
-  }
-
-  document.querySelectorAll('[data-gate]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault();
-      const href = link.getAttribute('href');
-      if (reduceMotion) { window.location.href = href; return; }
-      try { sessionStorage.setItem('vyforo-gate', '1'); } catch (err) { /* storage blocked */ }
-      const pass = gate.querySelector('video.pass');
-      if (pass && !gate.classList.contains('is-passing')) {
-        // play the valley clip once; a second click skips it
-        let done = false;
-        const leave = () => { if (done) return; done = true; window.location.href = href; };
-        gate.classList.add('is-passing');
-        document.body.classList.add('gate-opening');
-        pass.currentTime = 0;
-        pass.play().catch(leave);
-        pass.addEventListener('ended', leave, { once: true });
-        window.setTimeout(leave, ((pass.duration || 6) + 1) * 1000);
-        link.addEventListener('click', leave, { once: true });
-        return;
-      }
-      const go = () => {
-        halves.forEach((el) => { el.style.translate = ''; });
-        document.body.classList.add('gate-opening');
-        gate.classList.add('is-opening');
-        window.setTimeout(() => { window.location.href = href; }, 1650);
-      };
-      if (window.scrollY > 4) { window.scrollTo({ top: 0, behavior: 'smooth' }); window.setTimeout(go, 450); }
-      else go();
+if (!reduceMotion && !SAVE && 'IntersectionObserver' in window) {
+  afterLoad(() => {
+    const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadClip(e.target); near.unobserve(e.target); } }), { rootMargin: '300px 0px' });
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (v.hasAttribute('data-once') && v.ended) v.currentTime = 0;
+        loadClip(v).play().catch(() => {});
+      } else v.pause();
+    }), { threshold: 0.25 });
+    document.querySelectorAll('.clip video[data-loop], .clip video[data-once]').forEach((v) => {
+      if (PHONE && !v.dataset.srcM) return;  // phones keep the still picture here
+      v.loop = v.hasAttribute('data-loop');
+      v.addEventListener('playing', () => v.classList.add('ready'), { once: true });
+      near.observe(v); seen.observe(v);
     });
   });
+}
 
+/* ---- the gate: the clip between the rocks to the lake, then the shop ---- */
+const gate = document.querySelector('.gate');
+if (gate) {
+  const pass = gate.querySelector('video[data-pass]');
+  const links = document.querySelectorAll('[data-gate]');
+  if (pass && !reduceMotion && !SAVE) {
+    const get = () => loadClip(pass);
+    links.forEach((l) => ['pointerenter', 'focus', 'touchstart'].forEach((ev) => l.addEventListener(ev, get, { once: true, passive: true })));
+    // otherwise it waits until the page has settled
+    afterLoad(() => window.setTimeout(get, PHONE ? 5000 : 3000));
+  }
+  links.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (reduceMotion || SAVE || !pass) return;
+      e.preventDefault();
+      const href = link.getAttribute('href');
+      let done = false;
+      const leave = () => { if (done) return; done = true; window.location.href = href; };
+      if (gate.classList.contains('is-passing')) { leave(); return; }  // a second click skips it
+      try { sessionStorage.setItem('vyforo-gate', '1'); } catch (err) { /* storage blocked */ }
+      gate.classList.add('is-passing');
+      document.body.classList.add('gate-opening');
+      if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: 'smooth' });
+      loadClip(pass);
+      const start = () => {
+        if (done) return;
+        const bg = gate.querySelector('.intro video');
+        if (bg) bg.pause();  // only one clip runs at a time
+        pass.classList.add('ready');
+        pass.play().catch(leave);
+        window.setTimeout(leave, ((pass.duration || 6) + 1.5) * 1000);
+      };
+      pass.addEventListener('ended', leave, { once: true });
+      pass.addEventListener('error', leave, { once: true });
+      if (pass.readyState >= 3) start();
+      else {
+        // slow connection: never keep anyone waiting for a clip
+        const t = window.setTimeout(leave, 1800);
+        pass.addEventListener('canplay', () => { window.clearTimeout(t); start(); }, { once: true });
+      }
+      link.addEventListener('click', leave, { once: true });
+    });
+  });
   // coming back with the browser's Back button: close the gate again
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) { gate.classList.remove('is-opening', 'is-passing'); document.body.classList.remove('gate-opening'); }
+    if (!e.persisted) return;
+    gate.classList.remove('is-passing'); document.body.classList.remove('gate-opening');
+    if (pass) { pass.classList.remove('ready'); pass.currentTime = 0; }
+  });
+}
+
+/* ---- sections rise gently into place once ---- */
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.band .eyebrow, .band h2, .band .lead, .principles li, .winter-grid > *, .product, .card, .article .photo').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;  // already visible: leave it alone
+    el.classList.add('rise'); io.observe(el);
   });
 }
 
@@ -139,33 +178,17 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
 /* current year in the footer */
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
-// Ambient video loops: still frame only for visitors who turn off motion,
-// and paused while off screen to save battery.
-(function () {
-  const vids = document.querySelectorAll('video[data-ambient]');
-  if (!vids.length) return;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  vids.forEach(function (v) {
-    if (still) { v.removeAttribute('autoplay'); v.pause(); return; }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } });
-      }).observe(v);
-    }
-  });
-})();
-
 /* ---- between pages: a veil of mist crosses the screen ---- */
 (function () {
   const veil = document.querySelector('.mist-veil');
   if (!veil || reduceMotion) return;
-  const vid = veil.querySelector('video');
+  veil.querySelector('img').loading = 'eager';
   let came = false;
   try { came = sessionStorage.getItem('vyforo-mist') === '1'; sessionStorage.removeItem('vyforo-mist'); } catch (err) { /* storage blocked */ }
   if (came) {
     veil.classList.add('arriving');
     requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.add('go')));
-    window.setTimeout(() => veil.classList.remove('arriving', 'go'), 1000);
+    window.setTimeout(() => veil.classList.remove('arriving', 'go'), 700);
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
@@ -176,9 +199,8 @@ document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = Stri
     if (url.pathname === location.pathname) return;  // same page (anchors) stays instant
     e.preventDefault();
     try { sessionStorage.setItem('vyforo-mist', '1'); } catch (err) { /* storage blocked */ }
-    if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
     veil.classList.add('leaving');
-    window.setTimeout(() => { location.href = url.href; }, 600);
+    window.setTimeout(() => { location.href = url.href; }, 260);
   });
   window.addEventListener('pageshow', (e) => { if (e.persisted) veil.classList.remove('leaving', 'arriving', 'go'); });
 })();

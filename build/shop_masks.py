@@ -26,13 +26,17 @@ def keep(m,n=1,minsize=0):
     return np.isin(lab,[i+1 for i in idx if s[i]>=minsize])
 def poly(shape,pts):
     m=np.zeros(shape,np.uint8); cv2.fillPoly(m,[np.array(pts,np.int32)],1); return m>0
+def photo(n):
+    # all coordinates in shop_masks.json are in this 1200 px wide space
+    from PIL import Image
+    return Image.open(R+'assets/img/mannequin-%s.webp'%n).convert('RGB').resize((1200,1604),Image.LANCZOS)
 def silhouette(n):
     f=TMP+'sil-%s.png'%n
     if not os.path.exists(f):
         from rembg import remove, new_session
         from PIL import Image
         os.makedirs(TMP,exist_ok=True)
-        remove(Image.open(R+'assets/img/mannequin-%s.jpg'%n).convert('RGB'),session=new_session('isnet-general-use'),only_mask=True).save(f)
+        remove(photo(n),session=new_session('isnet-general-use'),only_mask=True).save(f)
     return cv2.imread(f,0)
 def grab(bgr,prob,sure_fg,sure_bg,it=4):
     M=np.full(bgr.shape[:2],cv2.GC_BGD,np.uint8)
@@ -44,7 +48,7 @@ def grab(bgr,prob,sure_fg,sure_bg,it=4):
 P=json.load(open(R+'build/shop_masks.json'))
 def run(n):
     p=P[n]; front=n.endswith('front')
-    bgr=cv2.imread(R+'assets/img/mannequin-%s.jpg'%n); H,W=bgr.shape[:2]
+    bgr=np.asarray(photo(n))[...,::-1].copy(); H,W=bgr.shape[:2]
     hsv=cv2.cvtColor(bgr,cv2.COLOR_BGR2HSV).astype(int); L=cv2.cvtColor(bgr,cv2.COLOR_BGR2GRAY).astype(int)
     sil=silhouette(n)>110
     Y,X=np.mgrid[0:H,0:W]

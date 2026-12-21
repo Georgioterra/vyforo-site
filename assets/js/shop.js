@@ -40,22 +40,28 @@ function frame() { if (PHOTO) { [FW, FH] = PHOTO[state.gender].size; } }
 function layout() {
   frame();
   const vw = viewer.clientWidth, vh = viewer.clientHeight;
-  let s, tx, ty;
   const box = state.cat ? BOXES[state.gender][state.cat] : null;
+  const cover = PHOTO ? Math.max(vw / FW, vh / FH) : (vh * 0.9) / FH;  // the photo fills the frame, no visible edge
+  let s, tx, ty;
   if (!box) {
-    s = (vh * 0.9) / FH;
+    s = cover;
     tx = vw / 2 - s * FW / 2;
-    ty = vh * 0.05;
+    ty = PHOTO ? (vh - s * FH) / 2 : vh * 0.05;
   } else {
     const [x, y, w, h] = box;
-    s = Math.min((vw * 0.72) / w, (vh * 0.6) / h, ((vh * 0.9) / FH) * 2.8);
+    s = Math.max(cover, Math.min((vw * 0.8) / w, (vh * 0.66) / h, cover * 2.5));
     tx = vw / 2 - s * (x + w / 2);
     ty = vh / 2 - s * (y + h / 2);
+  }
+  if (PHOTO) {  // never show past the edge of the photo
+    tx = Math.min(0, Math.max(vw - s * FW, tx));
+    ty = Math.min(0, Math.max(vh - s * FH, ty));
   }
   cam.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
 }
 
-/* The chosen piece: zoom in, dim the whole photo and draw only the piece, through its mask, with a glow. */
+/* The chosen piece: zoom in, dim the whole photo and show only the piece, already cut out with its glow
+   (build/shop_cutouts.py), so nothing heavy is computed while it moves. */
 const CONTOUR = !!(PHOTO && PHOTO.masks);
 const PIECES = ['gloves', 'bala', 'boots', 'pack', 'jacket', 'pants'];  // order for clicks: small pieces first
 const maskURL = (g, view, part) => `${PHOTO.masks}${g}-${view}-${part}.png${PHOTO.masks_v || ''}`;
@@ -89,28 +95,42 @@ function pieceAt(fig, e) {
   }
   return null;
 }
-function light(fig, view) {
+const pieceURL = (g, cat) => `${PHOTO.pieces}${g}-${cat === 'pack' ? 'back' : 'front'}-${cat}.webp${PHOTO.pieces_v}`;
+const READY = {};
+function getPiece(g, cat) {  // resolves when the cut-out is decoded, so it never pops in half drawn
+  const u = pieceURL(g, cat);
+  if (!READY[u]) { const i = new Image(); i.src = u; READY[u] = (i.decode ? i.decode() : Promise.resolve()).catch(() => {}); }
+  return READY[u];
+}
+function light(fig) {
   if (!fig) return;
   const layers = fig.querySelectorAll('.lit');
-  const key = state.cat ? `${view}-${state.cat}` : '';
+  const cat = state.cat, g = fig.dataset.g, key = cat ? `${cat === 'pack' ? 'back' : 'front'}-${cat}` : '';
   const cur = fig.querySelector('.lit.on');
+  fig.dataset.want = key;
   if ((cur ? cur.dataset.key : '') === key) return;
   layers.forEach((l) => l.classList.remove('on'));
   if (!key) return;
   const next = layers[0] === cur ? layers[1] : layers[0];
-  next.dataset.key = key;
-  let cut = next.firstElementChild;
-  if (!cut) { cut = document.createElement('i'); next.appendChild(cut); }
-  const photo = fig.querySelector(`img.${view}`);
-  const m = `url("${maskURL(fig.dataset.g, view, state.cat)}")`;
-  cut.style.backgroundImage = `url("${photo.currentSrc || photo.src}")`;
-  cut.style.webkitMaskImage = m;
-  cut.style.maskImage = m;
-  next.classList.add('on');
+  getPiece(g, cat).then(() => {
+    if (fig.dataset.want !== key) return;  // another piece was chosen meanwhile
+    const [x, y, w, h] = PHOTO[g].cut[cat];
+    next.dataset.key = key;
+    next.src = pieceURL(g, cat);
+    Object.assign(next.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
+    next.classList.add('on');
+  });
 }
 if (CONTOUR) {
   viewer.classList.add('contour');
-  for (const g of ['f', 'm']) for (const v of ['front', 'back']) for (const p of PIECES) loadMask(g, v, p);
+  // masks (for clicks) and cut-outs of the visible mannequin come once the page has settled
+  const warm = (g) => {
+    for (const v of ['front', 'back']) for (const p of PIECES) loadMask(g, v, p);
+    for (const p of PIECES) getPiece(g, p);
+  };
+  const settled = () => window.setTimeout(() => { warm(state.gender); clipFor(state.gender); }, 700);
+  if (document.readyState === 'complete') settled(); else window.addEventListener('load', settled, { once: true });
+  document.querySelectorAll('button[data-gender]').forEach((b) => b.addEventListener('click', () => { warm(b.dataset.gender); clipFor(b.dataset.gender); }));
   viewer.querySelectorAll('.pfig').forEach((fig) => {
     // a click on a piece goes by its outline; elsewhere the boxes (.hit) still answer
     fig.addEventListener('click', (e) => {
@@ -126,6 +146,10 @@ if (CONTOUR) {
 }
 
 let turnTimer = 0;
+function clipFor(g) {  // the turn clip of one mannequin
+  const V = window.VYFORO, v = viewer.querySelector(`.pfig[data-g="${g}"] video.turn`);
+  if (V && v && !V.reduceMotion && !V.SAVE) V.loadClip(v);
+}
 function render() {
   viewer.dataset.gender = state.gender;
   viewer.dataset.cat = state.cat;
@@ -137,7 +161,7 @@ function render() {
   // a new choice cancels a turn still playing, so its end cannot swap the photo under another piece
   window.clearTimeout(turnTimer);
   viewer.querySelectorAll('.pfig.turning').forEach((f) => { const t = f.querySelector('video.turn'); t.onended = null; t.pause(); f.classList.remove('turning'); });
-  if (turn && toBack && !wasBack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (turn && toBack && !wasBack && turn.readyState >= 3) {  // not loaded yet: just fade to the back photo
     // play the turn clip, then rest on the back photo
     fig.classList.add('turning');
     turn.currentTime = 0;
@@ -149,11 +173,13 @@ function render() {
   }
   if (CONTOUR) {
     viewer.querySelectorAll('.pfig').forEach((f) => { if (f !== fig) f.querySelectorAll('.lit').forEach((l) => l.classList.remove('on')); });
-    light(fig, toBack ? 'back' : 'front');
+    light(fig);
   }
   viewer.querySelectorAll('.layer').forEach((el) => el.classList.toggle('on', el.dataset.part === state.cat));
   document.querySelectorAll('[data-gender]').forEach((b) => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.gender === state.gender)); });
   document.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
+  const row = document.querySelector('.chips'), on = row.querySelector('[aria-pressed="true"]');
+  if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
   const p = PRODUCTS[state.cat];
   document.getElementById('pStatus').textContent = p.status;
   document.getElementById('pName').textContent = p.name;

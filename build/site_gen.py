@@ -14,7 +14,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shop_fig import figure  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '')
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">'
 
 T = {
  'en': dict(
@@ -24,7 +23,7 @@ T = {
   tba='To be announced', specs=('Volume', 'Weight', 'Material', 'Price'),
   planned=['Rain and wind jackets', 'Trekking pants', 'Boots: low, mid and high', 'Trekking poles', 'Balaclava', 'Thermo socks'],
   quote=('Nothing to stop me, just nature and life itself pushing me further or breaking me down. One thing is certain: I always keep in motion.', 'Founder, VYFORO'),
-  email_ph='Your email', email_label='Email address', notes_soon='Field notes coming soon', photo_soon='Product photo to come', photos_soon='Product photos to come',
+  email_ph='Your email', email_label='Email address', notes_soon='Field notes coming soon', photo_soon='Concept · Product photo to come', photos_soon='Concept · Product photos to come',
   cards=[('journal-cairn-dusk.jpg', 'A small stack of stones on a rock in a mountain lake at dusk', 'Dusk at the lake'),
          ('journal-autumn-lake.jpg', 'Clear water over flat stones below a dark peak, with golden grass and morning sun', 'Autumn morning'),
          ('journal-first-snow.jpg', 'A forest road under fresh snow between tall snow-laden firs, opening to a pale sky', 'First snow'),
@@ -98,7 +97,7 @@ T = {
   tba='În curând', specs=('Volum', 'Greutate', 'Material', 'Preț'),
   planned=['Geci de ploaie și vânt', 'Pantaloni de trekking', 'Bocanci: joși, medii și înalți', 'Bețe de trekking', 'Cagulă', 'Șosete termice'],
   quote=('Nimic nu mă oprește, doar natura și viața însăși, care mă împing mai departe sau mă doboară. Un lucru e sigur: rămân mereu în mișcare.', 'Fondator, VYFORO'),
-  email_ph='Emailul tău', email_label='Adresa de email', notes_soon='Notițele de pe traseu vin în curând', photo_soon='Fotografia produsului vine în curând', photos_soon='Fotografiile produsului vin în curând',
+  email_ph='Emailul tău', email_label='Adresa de email', notes_soon='Notițele de pe traseu vin în curând', photo_soon='Concept · Fotografia produsului vine în curând', photos_soon='Concept · Fotografiile produsului vin în curând',
   cards=[('journal-cairn-dusk.jpg', 'Un mic turn de pietre pe o stâncă într-un lac de munte, la apus', 'Apus la lac'),
          ('journal-autumn-lake.jpg', 'Apă limpede peste pietre plate, sub un vârf întunecat, cu iarbă aurie și soare de dimineață', 'Dimineață de toamnă'),
          ('journal-first-snow.jpg', 'Un drum de pădure sub zăpadă proaspătă, între brazi înalți încărcați de zăpadă, deschis spre un cer palid', 'Prima zăpadă'),
@@ -181,14 +180,18 @@ def version(path):
 
 def shop_photo():
     """Mannequin photos for the shop, when all four exist (see build/shop_photo.json)."""
-    need = [f'assets/img/mannequin-{g}-{v}.jpg' for g in 'fm' for v in ('front', 'back')]
+    need = [f'assets/img/mannequin-{g}-{v}.webp' for g in 'fm' for v in ('front', 'back')]
     if not all(has(n) for n in need):
         return None
     import json
     return json.load(open(os.path.join(OUT, 'build', 'shop_photo.json'), encoding='utf-8'))
 
 
-PACK_SVG = '<svg aria-hidden="true" viewBox="0 0 200 240" width="180" height="216" fill="none" stroke="#A9B0B6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M80 56 V40 Q80 28 92 28 H108 Q120 28 120 40 V56"/><rect x="45" y="56" width="110" height="150" rx="34"/><path d="M45 108 Q100 134 155 108"/><rect x="70" y="140" width="60" height="46" rx="14"/><path d="M45 120 H30 M155 120 H170"/></svg>'
+
+
+def font_links(up):
+    return ''.join(f'<link rel="preload" href="{up}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
+                   for f in ('barlow-condensed-latin-700-normal.woff2', 'dm-sans-latin-wght-normal.woff2'))
 
 
 class Page:
@@ -203,9 +206,14 @@ class Page:
     def other(self, page):  # same page in the other language
         return ('ro/' + page) if self.lang == 'en' else ('../' + page)
 
-    def head(self, page, title, desc, og='assets/img/peaks-sky.jpg'):
+    def head(self, page, title, desc, og='assets/img/panorama.jpg', still=''):
         en = page if self.lang == 'en' else '../' + page
         ro = 'ro/' + page if self.lang == 'en' else page
+        preload = ''
+        if still:  # the first picture a visitor sees starts loading before anything else
+            m, d = self.a(f'assets/img/{still}-m-poster.webp'), self.a(f'assets/img/{still}-poster.webp')
+            preload = (f'<link rel="preload" as="image" href="{m}" media="(max-width: 760px)" fetchpriority="high">'
+                       f'<link rel="preload" as="image" href="{d}" media="(min-width: 761px)" fetchpriority="high">')
         return f'''<!doctype html>
 <html lang="{self.lang}">
 <head>
@@ -217,10 +225,11 @@ class Page:
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{self.a(og)}">
 <meta name="theme-color" content="#13161A">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" hreflang="en" href="{en}">
 <link rel="alternate" hreflang="ro" href="{ro}">
 <link rel="icon" href="{self.a('favicon.svg')}" type="image/svg+xml">
-{FONTS}
+{font_links(self.up)}{preload}
 <link rel="stylesheet" href="{self.a('assets/css/site.css')}">
 </head>
 <body>
@@ -258,9 +267,20 @@ class Page:
 '''
 
     def mist(self):
-        if has('assets/video/mist.mp4'):
-            return f'<video src="{self.a("assets/video/mist.mp4")}" muted playsinline preload="auto"></video>'
-        return '<span></span><span></span><span></span>'
+        return f'<img src="{self.a("assets/img/mist.webp")}" alt="" loading="lazy">'
+
+    def clip(self, name, cls='', attrs='data-loop', phone=True, label='', w=1920, h=1080, lazy=True, still=True):
+        """A still picture with a clip on top. site.js loads the clip only when it is close to the screen,
+        the portrait version on phones; until it plays (or if it never does) the picture stays."""
+        if not has(f'assets/video/{name}.mp4'):
+            return ''
+        v, vm = self.a(f'assets/video/{name}.mp4'), self.a(f'assets/video/{name}-m.mp4') if phone else ''
+        out = ''
+        if still:
+            src = f'<source media="(max-width: 760px)" srcset="{self.a(f"assets/img/{name}-m-poster.webp")}">' if phone else ''
+            load = 'loading="lazy"' if lazy else 'fetchpriority="high"'
+            out = f'<picture>{src}<img src="{self.a(f"assets/img/{name}-poster.webp")}" alt="{label}" width="{w}" height="{h}" {load}></picture>'
+        return f'<div class="clip {cls}">{out}<video data-src="{v}" data-src-m="{vm}" {attrs} muted playsinline preload="none" aria-hidden="true"></video></div>'
 
     def signup(self, btn, tag):
         t = self.t
@@ -298,14 +318,8 @@ class Page:
     # ---------------- pages ----------------
     def index(self):
         t, a = self.t, self.a
-        html = self.head('index.html', t['home_title'], t['home_desc']) + self.header('index.html', solid=False) + f'''<main>
-<section class="gate{' has-intro' if has('assets/video/intro.mp4') else ''}{' has-pass' if has('assets/video/pass.mp4') else ''}" aria-label="VYFORO">
-<img class="dest" src="{a('assets/img/lake-mirror.jpg')}" alt="" width="1920" height="1200">
-<img class="sky" src="{a('assets/img/peaks-sky.jpg')}" alt="" width="1440" height="900">
-<img class="half l" src="{a('assets/img/peaks-left.webp')}" alt="" width="720" height="900">
-<img class="half r" src="{a('assets/img/peaks-right.webp')}" alt="" width="720" height="900">
-<img class="near l" src="{a('assets/img/peaks-near-left.webp')}" alt="" width="720" height="330">
-<img class="near r" src="{a('assets/img/peaks-near-right.webp')}" alt="" width="720" height="330">
+        html = self.head('index.html', t['home_title'], t['home_desc'], still='intro') + self.header('index.html', solid=False) + f'''<main>
+<section class="gate" aria-label="VYFORO">
 {self.gate_media()}
 <div class="veil"></div>
 <div class="inner">
@@ -342,10 +356,10 @@ class Page:
 <p class="lead" style="margin-top:24px">{t['winter_p']}</p>
 </div>
 <div class="winter-grid">
-<img class="big" src="{a('assets/img/winter-plateau.jpg')}" alt="{t['winter_alts'][0]}" width="1600" height="1200" loading="lazy">
+{self.clip('winter', 'strip', 'data-once', label=t['winter_video'])}
 <img src="{a('assets/img/winter-sun.jpg')}" alt="{t['winter_alts'][1]}" width="1200" height="900" loading="lazy">
 <img src="{a('assets/img/winter-clouds.jpg')}" alt="{t['winter_alts'][2]}" width="1200" height="900" loading="lazy">
-{self.winter_video()}</div>
+</div>
 </div>
 </section>
 
@@ -354,7 +368,7 @@ class Page:
 <p class="eyebrow">{t['range']}</p>
 <h2 style="margin-top:24px">{t['range_h']}</h2>
 <div class="product">
-<div class="ph">{PACK_SVG}<p>{t['photo_soon']}</p></div>
+<div class="ph"><img src="{a('assets/img/pack-concept.webp')}" alt="" width="733" height="880" loading="lazy"><p>{t['photo_soon']}</p></div>
 <div class="tx">
 <p class="tag">{t['tag_first']}</p>
 <h3>{t['pack_name']}</h3>
@@ -399,31 +413,14 @@ class Page:
 ''' + self.foot()
         self.write('index.html', html)
 
-    def loop(self, video, poster, cls='loop'):
-        """A muted background loop over a still photo, only when the clip exists."""
-        if not has(video):
-            return ''
-        return f'<video class="{cls}" src="{self.a(video)}" poster="{self.a(poster)}" muted loop playsinline autoplay preload="metadata" data-ambient aria-hidden="true"></video>'
-
-    def winter_video(self):
-        if not has('assets/video/winter.mp4'):
-            return ''
-        return f'<video class="strip" src="{self.a("assets/video/winter.mp4")}" poster="{self.a("assets/img/winter-poster.jpg")}" muted loop playsinline autoplay preload="metadata" aria-label="{self.t["winter_video"]}" data-ambient></video>\n'
-
     def gate_media(self):
-        a, out = self.a, ''
-        if has('assets/video/intro.mp4'):
-            out += f'<video class="intro" src="{a("assets/video/intro.mp4")}" poster="{a("assets/img/intro-poster.jpg")}" muted loop playsinline autoplay preload="auto" data-ambient aria-hidden="true"></video>\n'
-        if has('assets/video/pass.mp4'):
-            out += f'<video class="pass" src="{a("assets/video/pass.mp4")}" muted playsinline preload="auto" aria-hidden="true"></video>\n'
-        return out
+        return self.clip('intro', 'intro', lazy=False) + self.clip('pass', 'pass', 'data-pass', still=False)
 
     def backpack(self):
         t, a = self.t, self.a
-        html = self.head('backpack.html', t['bp_title'], t['bp_desc'], 'assets/img/summit-light.jpg') + self.header('backpack.html', solid=False) + f'''<main>
+        html = self.head('backpack.html', t['bp_title'], t['bp_desc'], 'assets/img/summit-light.jpg', 'hero-backpack') + self.header('backpack.html', solid=False) + f'''<main>
 <section class="page-hero">
-<img src="{a('assets/img/summit-light.jpg')}" alt="{t['bp_alt']}" width="1600" height="1000">
-{self.loop('assets/video/hero-backpack.mp4', 'assets/img/summit-light.jpg')}
+{self.clip('hero-backpack', label=t['bp_alt'], lazy=False)}
 <div class="wrap">
 <p class="eyebrow">{t['tag_first']}</p>
 <h1>{t['pack_name']}</h1>
@@ -434,7 +431,7 @@ class Page:
 <section class="band">
 <div class="wrap">
 <div class="product" style="margin-top:0">
-<div class="ph">{PACK_SVG}<p>{t['photos_soon']}</p></div>
+<div class="ph"><img src="{a('assets/img/pack-concept.webp')}" alt="" width="733" height="880" loading="lazy"><p>{t['photos_soon']}</p></div>
 <div class="tx">
 <h2 style="font-size:clamp(36px,4.6vw,54px)">{t['bp_h']}</h2>
 <p>{t['bp_p']}</p>
@@ -470,10 +467,9 @@ class Page:
 
     def story(self):
         t, a = self.t, self.a
-        html = self.head('story.html', t['st_title'], t['st_desc'], 'assets/img/story-cairn.jpg') + self.header('story.html', 'story.html', solid=False) + f'''<main>
+        html = self.head('story.html', t['st_title'], t['st_desc'], 'assets/img/story-cairn.jpg', 'hero-story') + self.header('story.html', 'story.html', solid=False) + f'''<main>
 <section class="page-hero">
-<img src="{a('assets/img/story-cairn.jpg')}" alt="{t['st_alt']}" width="1440" height="900">
-{self.loop('assets/video/hero-story.mp4', 'assets/img/story-cairn.jpg')}
+{self.clip('hero-story', label=t['st_alt'], lazy=False)}
 <div class="wrap">
 <p class="eyebrow">{t['story']}</p>
 <h1>{t['story_h']}</h1>
@@ -502,7 +498,7 @@ class Page:
     def journal(self):
         t = self.t
         html = self.head('journal.html', t['jr_title'], t['jr_desc'], 'assets/img/journal-herd.jpg') + self.header('journal.html', 'journal.html') + f'''<main>
-<section class="band">
+<section class="band gallery">
 <div class="wrap">
 <p class="eyebrow">{t['journal']}</p>
 <h1 style="margin-top:24px; font-size:clamp(52px,9vw,110px); line-height:.94">{t['journal_h']}</h1>
@@ -550,8 +546,7 @@ class Page:
         chips = ''.join(f'<button type="button" class="chip" data-cat="{k}" aria-pressed="{"true" if k == "" else "false"}">{n}</button>' for k, n in t['cats'])
         html = self.head('shop.html', t['sh_title'], t['sh_desc']) + self.header('shop.html', 'shop.html') + f'''<main>
 <section class="shop" data-arrive>
-<img class="bg" src="{a('assets/img/lake-mirror.jpg')}" alt="" width="1920" height="1200">
-{self.loop('assets/video/shop-bg.mp4', 'assets/img/lake-mirror.jpg', 'bg')}
+{self.clip('shop-bg', 'bg', phone=False, lazy=False)}
 <div class="wrap shop-grid">
 <div class="shop-controls">
 <p class="eyebrow">{t['sh_eyebrow']}</p>
@@ -561,7 +556,6 @@ class Page:
 <button type="button" data-gender="m" aria-pressed="false">{t['men']}</button>
 </div>
 <div class="chips" role="group" aria-label="{t['category']}">{chips}</div>
-<p class="note">{t['sh_note']}</p>
 </div>
 <div class="viewer" id="viewer" data-gender="f" data-cat="">
 <div class="cam" id="cam">{self.mannequins()}</div>
@@ -572,6 +566,7 @@ class Page:
 <p id="pText">{t['sh_text']}</p>
 <div id="pAction"><a class="btn" href="index.html#join">{t['follow']}</a></div>
 </aside>
+<p class="note">{t['sh_note']}</p>
 </div>
 </section>
 </main>
@@ -588,16 +583,17 @@ class Page:
         for g in 'fm':
             w, h = sp[g]['size']
             hits = ''.join(f'<button type="button" class="hit" data-part="{k}" aria-label="{names[k]}" style="left:{x}px;top:{y}px;width:{bw}px;height:{bh}px"></button>' for k, (x, y, bw, bh) in sp[g]['boxes'].items())
-            turn = f'<video class="turn" src="{self.a(f"assets/video/turn-{g}.mp4")}" muted playsinline preload="metadata" aria-hidden="true"></video>' if has(f'assets/video/turn-{g}.mp4') else ''
+            turn = f'<video class="turn" data-src="{self.a(f"assets/video/turn-{g}.mp4")}" data-src-m="{self.a(f"assets/video/turn-{g}-m.mp4")}" muted playsinline preload="none" aria-hidden="true"></video>' if has(f'assets/video/turn-{g}.mp4') else ''
             out += (f'<div class="pfig figure" data-g="{g}" style="width:{w}px;height:{h}px">'
-                    f'<img class="front" src="{self.a(f"assets/img/mannequin-{g}-front.jpg")}" alt="" width="{w}" height="{h}">'
-                    f'<img class="back" src="{self.a(f"assets/img/mannequin-{g}-back.jpg")}" alt="" width="{w}" height="{h}" loading="lazy">'
-                    f'{turn}<div class="lit"></div><div class="lit"></div>{hits}</div>')
+                    f'<img class="front"{" loading=\"lazy\"" if g == "m" else " fetchpriority=\"high\""} src="{self.a(f"assets/img/mannequin-{g}-front.webp")}" alt="" width="{w}" height="{h}">'
+                    f'<img class="back" src="{self.a(f"assets/img/mannequin-{g}-back.webp")}" alt="" width="{w}" height="{h}" loading="lazy">'
+                    f'{turn}<div class="dim"></div><img class="lit" alt=""><img class="lit" alt="">{hits}</div>')
         if has('assets/img/masks/f-front-jacket.png'):
             # one grayscale mask per piece and view, for the outline highlight
             import glob, hashlib
             h = hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, 'assets/img/masks/*.png'))))).hexdigest()[:8]
-            sp = dict(sp, masks=self.a('assets/img/masks/'), masks_v='?v=' + h)
+            c = hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, 'assets/img/pieces/*.webp'))))).hexdigest()[:8]
+            sp = dict(sp, pieces=self.up + 'assets/img/pieces/', pieces_v='?v=' + c, masks=self.a('assets/img/masks/'), masks_v='?v=' + h)
         return out + f'<script>window.SHOP_PHOTO={json.dumps(sp)};</script>'
 
     def notfound(self):
@@ -612,7 +608,7 @@ class Page:
 <title>{t['nf_title']}</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/vyforo-site/favicon.svg" type="image/svg+xml">
-{FONTS}
+{font_links('/vyforo-site/')}
 <link rel="stylesheet" href="/vyforo-site/assets/css/site.css{version('assets/css/site.css')}">
 </head>
 <body>

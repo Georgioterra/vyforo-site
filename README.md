@@ -8,7 +8,7 @@ English pages are at the root, Romanian pages in `ro/` with the same file names.
 
 ## Pages
 
-- `index.html`: home, with the mountain gate that opens into the shop
+- `index.html`: home, with the clip between the rocks to the lake that leads into the shop
 - `shop.html`: the mannequin viewer
 - `backpack.html`: the first product, the 20-liter backpack
 - `story.html`, `journal.html`, `contact.html`, `404.html`
@@ -19,6 +19,8 @@ English pages are at the root, Romanian pages in `ro/` with the same file names.
 - **Shop panel texts:** `assets/js/shop.js` (`PRODUCTS_EN` and `PRODUCTS_RO`).
 - **Images:** `assets/img/`. To swap a photo, replace the file with one of the same name, or point to a new file name in `build/site_gen.py`.
 - **Colors and layout:** `assets/css/site.css`. The brand colors are at the top.
+
+- **Clips and mannequins:** `build/higgsfield_jobs.json` says which Higgsfield result is used where (`pick`). `python build/media_ingest.py` downloads the originals and writes every size: 1080p for computers, a portrait `-m` version for phones, the still pictures and the shop's cut-out pieces. Clips load only when they are close to the screen.
 
 ## Preview on your computer
 
