@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 build/.downloads/
 build/_mask_check/
+*.whl
