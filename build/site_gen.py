@@ -11,7 +11,6 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from shop_fig import figure  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '')
 
@@ -83,7 +82,7 @@ T = {
   ct_lead='Questions about the brand, the first backpack or working together. We read every message.', ct_soon='Email address and social links coming soon.',
   # shop
   sh_title='Shop · VYFORO', sh_desc='Explore the VYFORO kit on the mannequin: jacket, pants, boots, gloves, balaclava and the 20-liter backpack.',
-  sh_eyebrow='The kit', sh_h='Explore the gear.', women='Women', men='Men', mannequin='Mannequin', category='Category',
+  sh_eyebrow='The kit', sh_h='Explore the gear.', women='Women', men='Men', both='Both mannequins', mannequin='Mannequin', category='Category',
   cats=[('', 'Full kit'), ('jacket', 'Jacket'), ('pants', 'Pants'), ('boots', 'Boots'), ('gloves', 'Gloves'), ('bala', 'Balaclava'), ('pack', 'Backpack')],
   sh_note='Concept preview. The mannequins and gear are placeholders until the real products are photographed.',
   sh_status='Collection', sh_name='The full kit', sh_text='Pick a piece to look closer. Switch between the women’s and men’s mannequin at any time.',
@@ -151,7 +150,7 @@ T = {
   ct_title='Contact · VYFORO', ct_desc='Scrie-i lui VYFORO.', contact='Contact', ct_h='Scrie-ne.', f_name='Nume', f_email='Email', f_msg='Mesaj', send='Trimite mesajul',
   ct_lead='Întrebări despre brand, despre primul rucsac sau despre o colaborare. Citim fiecare mesaj.', ct_soon='Adresa de email și rețelele sociale vin în curând.',
   sh_title='Magazin · VYFORO', sh_desc='Descoperă echipamentul VYFORO pe manechin: geacă, pantaloni, bocanci, mănuși, cagulă și rucsacul de 20 de litri.',
-  sh_eyebrow='Echipamentul', sh_h='Descoperă echipamentul.', women='Femei', men='Bărbați', mannequin='Manechin', category='Categorie',
+  sh_eyebrow='Echipamentul', sh_h='Descoperă echipamentul.', women='Femei', men='Bărbați', both='Ambele manechine', mannequin='Manechin', category='Categorie',
   cats=[('', 'Tot echipamentul'), ('jacket', 'Geacă'), ('pants', 'Pantaloni'), ('boots', 'Bocanci'), ('gloves', 'Mănuși'), ('bala', 'Cagulă'), ('pack', 'Rucsac')],
   sh_note='Previzualizare de concept. Manechinele și echipamentul sunt provizorii până când produsele reale vor fi fotografiate.',
   sh_status='Colecție', sh_name='Tot echipamentul', sh_text='Alege o piesă ca s-o vezi de aproape. Poți schimba oricând între manechinul de femeie și cel de bărbat.',
@@ -176,17 +175,6 @@ def version(path):
         full = os.path.join(OUT, path)
         _VERSIONS[path] = ('?v=' + hashlib.sha1(open(full, 'rb').read()).hexdigest()[:8]) if os.path.isfile(full) else ''
     return _VERSIONS[path]
-
-
-def shop_photo():
-    """Mannequin photos for the shop, when all four exist (see build/shop_photo.json)."""
-    need = [f'assets/img/mannequin-{g}-{v}.webp' for g in 'fm' for v in ('front', 'back')]
-    if not all(has(n) for n in need):
-        return None
-    import json
-    return json.load(open(os.path.join(OUT, 'build', 'shop_photo.json'), encoding='utf-8'))
-
-
 
 
 def font_links(up):
@@ -545,20 +533,30 @@ class Page:
         t, a = self.t, self.a
         chips = ''.join(f'<button type="button" class="chip" data-cat="{k}" aria-pressed="{"true" if k == "" else "false"}">{n}</button>' for k, n in t['cats'])
         html = self.head('shop.html', t['sh_title'], t['sh_desc']) + self.header('shop.html', 'shop.html') + f'''<main>
-<section class="shop" data-arrive>
+<section class="shop" id="shop" data-arrive data-mode="duo" data-gender="f" data-cat="">
+<div class="stage" id="stage">
 {self.clip('shop-bg', 'bg', phone=False, lazy=False)}
-<div class="wrap shop-grid">
-<div class="shop-controls">
-<p class="eyebrow">{t['sh_eyebrow']}</p>
+<div class="shade"></div>
+<div class="cam" id="cam">
+<div class="podium" id="podium"><div class="podium-in"><i></i><i></i><b></b></div></div>
+{self.mannequins()}
+</div>
+</div>
+<div class="duo">
 <h1>{t['sh_h']}</h1>
+<div class="duo-pick" role="group" aria-label="{t['mannequin']}">
+<button type="button" class="btn" data-pick="f">{t['women']}</button>
+<button type="button" class="btn" data-pick="m">{t['men']}</button>
+</div>
+</div>
+<div class="solo">
+<div class="shop-controls">
+<button type="button" class="back-duo" data-pick="">{t['both']}</button>
 <div class="seg" role="group" aria-label="{t['mannequin']}">
-<button type="button" data-gender="f" aria-pressed="true">{t['women']}</button>
-<button type="button" data-gender="m" aria-pressed="false">{t['men']}</button>
+<button type="button" data-pick="f" aria-pressed="true">{t['women']}</button>
+<button type="button" data-pick="m" aria-pressed="false">{t['men']}</button>
 </div>
 <div class="chips" role="group" aria-label="{t['category']}">{chips}</div>
-</div>
-<div class="viewer" id="viewer" data-gender="f" data-cat="">
-<div class="cam" id="cam">{self.mannequins()}</div>
 </div>
 <aside class="shop-panel" aria-live="polite">
 <p class="tag" id="pStatus">{t['sh_status']}</p>
@@ -574,26 +572,27 @@ class Page:
         self.write('shop.html', html)
 
     def mannequins(self):
-        sp = shop_photo()
-        if not sp:
-            return figure('f', self.lang) + figure('m', self.lang)
-        import json
+        import glob, hashlib, json
+        sp = json.load(open(os.path.join(OUT, 'build', 'shop_photo.json'), encoding='utf-8'))
         names = dict(self.t['cats'])
+        cx, cy, cw, ch = sp['crop']
+        place = f'style="left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px"'
+        fig = lambda n: self.a(f'assets/img/figures/{n}.webp')
         out = ''
         for g in 'fm':
             w, h = sp[g]['size']
             hits = ''.join(f'<button type="button" class="hit" data-part="{k}" aria-label="{names[k]}" style="left:{x}px;top:{y}px;width:{bw}px;height:{bh}px"></button>' for k, (x, y, bw, bh) in sp[g]['boxes'].items())
-            turn = f'<video class="turn" data-src="{self.a(f"assets/video/turn-{g}.mp4")}" data-src-m="{self.a(f"assets/video/turn-{g}-m.mp4")}" muted playsinline preload="none" aria-hidden="true"></video>' if has(f'assets/video/turn-{g}.mp4') else ''
-            out += (f'<div class="pfig figure" data-g="{g}" style="width:{w}px;height:{h}px">'
-                    f'<img class="front"{" loading=\"lazy\"" if g == "m" else " fetchpriority=\"high\""} src="{self.a(f"assets/img/mannequin-{g}-front.webp")}" alt="" width="{w}" height="{h}">'
-                    f'<img class="back" src="{self.a(f"assets/img/mannequin-{g}-back.webp")}" alt="" width="{w}" height="{h}" loading="lazy">'
-                    f'{turn}<div class="dim"></div><img class="lit" alt=""><img class="lit" alt="">{hits}</div>')
-        if has('assets/img/masks/f-front-jacket.png'):
-            # one grayscale mask per piece and view, for the outline highlight
-            import glob, hashlib
-            h = hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, 'assets/img/masks/*.png'))))).hexdigest()[:8]
-            c = hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, 'assets/img/pieces/*.webp'))))).hexdigest()[:8]
-            sp = dict(sp, pieces=self.up + 'assets/img/pieces/', pieces_v='?v=' + c, masks=self.a('assets/img/masks/'), masks_v='?v=' + h)
+            out += (f'<div class="pfig" data-g="{g}" style="width:{w}px;height:{h}px">'
+                    f'<img class="front" src="{fig(g + "-front")}" alt="" {place} fetchpriority="high">'
+                    f'<img class="back" data-src="{fig(g + "-back")}" alt="" {place}>'
+                    f'<video class="turn" data-src="{self.a(f"assets/video/turn-{g}.webm")}" {place} muted playsinline preload="none" aria-hidden="true"></video>'
+                    f'<img class="dim df" src="{fig(g + "-front-dim")}" alt="" {place}><img class="dim db" data-src="{fig(g + "-back-dim")}" alt="" {place}>'
+                    f'<img class="lit" alt=""><img class="lit" alt="">{hits}</div>')
+
+        def ver(pattern):
+            return '?v=' + hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, pattern))))).hexdigest()[:8]
+        sp = dict(sp, pieces=self.up + 'assets/img/pieces/', pieces_v=ver('assets/img/pieces/*.webp'),
+                  masks=self.up + 'assets/img/masks/', masks_v=ver('assets/img/masks/*.png'))
         return out + f'<script>window.SHOP_PHOTO={json.dumps(sp)};</script>'
 
     def notfound(self):

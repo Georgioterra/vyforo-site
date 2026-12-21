@@ -9,7 +9,7 @@ English pages are at the root, Romanian pages in `ro/` with the same file names.
 ## Pages
 
 - `index.html`: home, with the flight over the ridge to the lake that leads into the shop
-- `shop.html`: the mannequin viewer
+- `shop.html`: both mannequins on a black stage on the lake; choosing one opens the pieces and the product panel
 - `backpack.html`: the first product, the 20-liter backpack
 - `story.html`, `journal.html`, `contact.html`, `404.html`
 

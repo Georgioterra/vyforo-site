@@ -1,11 +1,5 @@
-/* VYFORO shop: pick a mannequin and a category; the camera zooms onto that piece and lights it. */
-
-/* Where each piece sits on the mannequin, in the figure's own 300 x 760 space:
-   [x, y, width, height]. When real photos replace the placeholders, update these boxes. */
-const BOXES = {
-  f: { bala: [100, 12, 100, 138], jacket: [62, 112, 176, 282], gloves: [47, 380, 206, 66], pants: [86, 362, 128, 324], boots: [98, 660, 104, 64], pack: [88, 138, 124, 226] },
-  m: { bala: [97, 12, 106, 138], jacket: [52, 112, 196, 282], gloves: [40, 380, 220, 66], pants: [87, 362, 126, 324], boots: [93, 660, 114, 64], pack: [80, 138, 140, 226] },
-};
+/* VYFORO shop. A black stage forms on the lake with both mannequins on it. Choosing one leaves only that
+   mannequin, with the pieces and the product panel; choosing a piece zooms onto it and lights it. */
 
 const PRODUCTS_EN = {
   '': { status: 'Collection', name: 'The full kit', text: 'Pick a piece to look closer. Switch between the women\u2019s and men\u2019s mannequin at any time.' },
@@ -29,40 +23,47 @@ const IS_RO = document.documentElement.lang === 'ro';
 const PRODUCTS = IS_RO ? PRODUCTS_RO : PRODUCTS_EN;
 const DEFAULT_LINK = IS_RO ? ['index.html#join', 'Urmărește lansarea'] : ['index.html#join', 'Follow the launch'];
 
-const viewer = document.getElementById('viewer');
+const shop = document.getElementById('shop');
+const stage = document.getElementById('stage');
 const cam = document.getElementById('cam');
-const state = { gender: 'f', cat: '' };
-const PHOTO = window.SHOP_PHOTO || null;  // photographed mannequins, when present
-if (PHOTO) { BOXES.f = PHOTO.f.boxes; BOXES.m = PHOTO.m.boxes; }
-let FW = 300, FH = 760;
-function frame() { if (PHOTO) { [FW, FH] = PHOTO[state.gender].size; } }
+const podium = document.getElementById('podium');
+const PHOTO = window.SHOP_PHOTO;
+const V = window.VYFORO || {};
+const state = { mode: 'duo', gender: 'f', cat: '' };
+const figOf = (g) => stage.querySelector(`.pfig[data-g="${g}"]`);
 
+/* Figures live in a 1200 px wide space: top of the head at y 175, soles at 1466, middle at x 600. */
+const HEAD = 175, SOLE = 1466, MID = 600, BODY = 470;
 function layout() {
-  frame();
-  const vw = viewer.clientWidth, vh = viewer.clientHeight;
-  const box = state.cat ? BOXES[state.gender][state.cat] : null;
-  const cover = PHOTO ? Math.max(vw / FW, vh / FH) : (vh * 0.9) / FH;  // the photo fills the frame, no visible edge
-  let s, tx, ty;
-  if (!box) {
-    s = cover;
-    tx = vw / 2 - s * FW / 2;
-    ty = PHOTO ? (vh - s * FH) / 2 : vh * 0.05;
-  } else {
-    const [x, y, w, h] = box;
-    s = Math.max(cover, Math.min((vw * 0.8) / w, (vh * 0.66) / h, cover * 2.5));
-    tx = vw / 2 - s * (x + w / 2);
-    ty = vh / 2 - s * (y + h / 2);
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W || !H) return;
+  const wide = W > 980, duo = state.mode === 'duo';
+  const floor = H * (duo ? (wide ? 0.79 : 0.77) : (wide ? 0.88 : 0.92));
+  const s = duo
+    ? Math.min((H * (wide ? 0.6 : 0.56)) / (SOLE - HEAD), (W * 0.9) / (BODY * 2.05))
+    : Math.min((H * (wide ? 0.76 : 0.82)) / (SOLE - HEAD), (W * 0.8) / BODY);
+  const gap = duo ? Math.max(BODY * 0.52 * s, Math.min(W * 0.11, BODY * 0.8 * s)) : 0;
+  const at = {};
+  for (const g of ['f', 'm']) {
+    const side = g === 'f' ? -1 : 1;
+    const x = W / 2 + (duo ? side * gap : (g === state.gender ? 0 : side * W * 0.16));
+    at[g] = [x - MID * s, floor - SOLE * s];
+    figOf(g).style.transform = `translate(${at[g][0].toFixed(1)}px, ${at[g][1].toFixed(1)}px) scale(${s.toFixed(4)})`;
   }
-  if (PHOTO) {  // never show past the edge of the photo
-    tx = Math.min(0, Math.max(vw - s * FW, tx));
-    ty = Math.min(0, Math.max(vh - s * FH, ty));
+  const pw = duo ? Math.min(W * 0.96, (gap * 2 + BODY * s) * 1.5) : Math.min(W * 0.86, BODY * s * 1.7);
+  podium.style.transform = `translate(${(W / 2).toFixed(1)}px, ${floor.toFixed(1)}px) scale(${(pw / 1000).toFixed(4)})`;
+  // the camera: closer to the chosen piece
+  let z = 1, tx = 0, ty = 0;
+  if (state.cat) {
+    const [x, y, w, h] = PHOTO[state.gender].boxes[state.cat];
+    const room = wide ? Math.min(W - 760, W * 0.46) : W * 0.86;
+    z = Math.max(1, Math.min(room / (w * s), (H * 0.68) / (h * s), 2.5));
+    tx = W / 2 - z * (at[state.gender][0] + (x + w / 2) * s);
+    ty = H / 2 - z * (at[state.gender][1] + (y + h / 2) * s);
   }
-  cam.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+  cam.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${z.toFixed(4)})`;
 }
 
-/* The chosen piece: zoom in, dim the whole photo and show only the piece, already cut out with its glow
-   (build/shop_cutouts.py), so nothing heavy is computed while it moves. */
-const CONTOUR = !!(PHOTO && PHOTO.masks);
 const PIECES = ['gloves', 'bala', 'boots', 'pack', 'jacket', 'pants'];  // order for clicks: small pieces first
 const maskURL = (g, view, part) => `${PHOTO.masks}${g}-${view}-${part}.png${PHOTO.masks_v || ''}`;
 const MASKS = {};  // 'f-front-jacket' -> { data, w, h } once loaded
@@ -86,7 +87,7 @@ function pieceAt(fig, e) {
   const r = fig.getBoundingClientRect();
   const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
   if (fx < 0 || fy < 0 || fx > 1 || fy > 1) return null;
-  const view = viewer.classList.contains('show-back') ? 'back' : 'front';
+  const view = shop.classList.contains('show-back') ? 'back' : 'front';
   for (const part of PIECES) {
     const m = MASKS[`${fig.dataset.g}-${view}-${part}`];
     if (!m) continue;
@@ -121,62 +122,50 @@ function light(fig) {
     next.classList.add('on');
   });
 }
-if (CONTOUR) {
-  viewer.classList.add('contour');
-  // masks (for clicks) and cut-outs of the visible mannequin come once the page has settled
-  const warm = (g) => {
-    for (const v of ['front', 'back']) for (const p of PIECES) loadMask(g, v, p);
-    for (const p of PIECES) getPiece(g, p);
-  };
-  const settled = () => window.setTimeout(() => { warm(state.gender); clipFor(state.gender); }, 700);
-  if (document.readyState === 'complete') settled(); else window.addEventListener('load', settled, { once: true });
-  document.querySelectorAll('button[data-gender]').forEach((b) => b.addEventListener('click', () => { warm(b.dataset.gender); clipFor(b.dataset.gender); }));
-  viewer.querySelectorAll('.pfig').forEach((fig) => {
-    // a click on a piece goes by its outline; elsewhere the boxes (.hit) still answer
-    fig.addEventListener('click', (e) => {
-      const part = pieceAt(fig, e);
-      if (!part) return;
-      e.stopPropagation();
-      e.preventDefault();
-      state.cat = state.cat === part ? '' : part;
-      render();
-    }, true);
-    fig.addEventListener('pointermove', (e) => fig.classList.toggle('over', !!pieceAt(fig, e)));
-  });
+/* what one mannequin needs, loaded only after it is chosen (or shortly before) */
+const WARM = {};
+function warm(g) {
+  if (WARM[g]) return;
+  WARM[g] = true;
+  const fig = figOf(g);
+  fig.querySelectorAll('img[data-src]').forEach((i) => { i.src = i.dataset.src; });
+  for (const p of PIECES) { loadMask(g, 'front', p); loadMask(g, 'back', p); getPiece(g, p); }
+  // Safari cannot show clips with transparency: there the back photo simply fades in
+  if (V.loadClip && !V.reduceMotion && !V.SAVE && !('GestureEvent' in window)) V.loadClip(fig.querySelector('.turn'));
 }
 
 let turnTimer = 0;
-function clipFor(g) {  // the turn clip of one mannequin
-  const V = window.VYFORO, v = viewer.querySelector(`.pfig[data-g="${g}"] video.turn`);
-  if (V && v && !V.reduceMotion && !V.SAVE) V.loadClip(v);
-}
-function render() {
-  viewer.dataset.gender = state.gender;
-  viewer.dataset.cat = state.cat;
-  viewer.classList.toggle('focus', !!state.cat);
-  const wasBack = viewer.classList.contains('show-back');
-  const toBack = state.cat === 'pack';
-  const fig = viewer.querySelector(`.pfig[data-g="${state.gender}"]`);
-  const turn = fig && fig.querySelector('video.turn');
-  // a new choice cancels a turn still playing, so its end cannot swap the photo under another piece
+function stopTurn() {
   window.clearTimeout(turnTimer);
-  viewer.querySelectorAll('.pfig.turning').forEach((f) => { const t = f.querySelector('video.turn'); t.onended = null; t.pause(); f.classList.remove('turning'); });
-  if (turn && toBack && !wasBack && turn.readyState >= 3) {  // not loaded yet: just fade to the back photo
-    // play the turn clip, then rest on the back photo
-    fig.classList.add('turning');
-    turn.currentTime = 0;
-    turn.play().catch(() => {});
-    turn.onended = () => { viewer.classList.add('show-back'); fig.classList.remove('turning'); };
-    turnTimer = window.setTimeout(() => turn.onended && turn.onended(), 4500);
-  } else {
-    viewer.classList.toggle('show-back', toBack);
-  }
-  if (CONTOUR) {
-    viewer.querySelectorAll('.pfig').forEach((f) => { if (f !== fig) f.querySelectorAll('.lit').forEach((l) => l.classList.remove('on')); });
-    light(fig);
-  }
-  viewer.querySelectorAll('.layer').forEach((el) => el.classList.toggle('on', el.dataset.part === state.cat));
-  document.querySelectorAll('[data-gender]').forEach((b) => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.gender === state.gender)); });
+  stage.querySelectorAll('.pfig').forEach((f) => { const t = f.querySelector('.turn'); t.onended = null; t.pause(); f.classList.remove('turning'); });
+}
+function turnTo(fig, back) {
+  const t = fig.querySelector('.turn');
+  const was = shop.classList.contains('show-back');
+  stopTurn();
+  if (!back || was || t.readyState < 3) { shop.classList.toggle('show-back', back); return; }
+  const end = () => {
+    if (!fig.classList.contains('turning')) return;
+    window.clearTimeout(turnTimer);
+    t.onended = null;
+    shop.classList.add('show-back');  // the back photo is under the last frame before the clip goes away
+    requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.remove('turning')));
+  };
+  t.currentTime = 0;
+  t.onended = end;
+  t.play().then(() => { if (state.cat === 'pack' && fig.dataset.g === state.gender) { fig.classList.add('turning'); turnTimer = window.setTimeout(end, 4600); } })
+    .catch(() => shop.classList.add('show-back'));
+}
+
+function render() {
+  Object.assign(shop.dataset, { mode: state.mode, gender: state.gender, cat: state.cat });
+  shop.classList.toggle('focus', !!state.cat);
+  const fig = figOf(state.gender);
+  if (state.mode === 'solo') warm(state.gender);
+  turnTo(fig, state.cat === 'pack');
+  stage.querySelectorAll('.pfig').forEach((f) => { if (f !== fig) { f.dataset.want = ''; f.querySelectorAll('.lit').forEach((l) => l.classList.remove('on')); } });
+  light(fig);
+  document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === state.gender)));
   document.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
   const row = document.querySelector('.chips'), on = row.querySelector('[aria-pressed="true"]');
   if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
@@ -184,21 +173,53 @@ function render() {
   document.getElementById('pStatus').textContent = p.status;
   document.getElementById('pName').textContent = p.name;
   document.getElementById('pText').textContent = p.text;
-  const a = document.getElementById('pAction');
-  a.innerHTML = '';
   const link = document.createElement('a');
   link.className = 'btn';
   [link.href, link.textContent] = p.link || DEFAULT_LINK;
-  a.appendChild(link);
+  document.getElementById('pAction').replaceChildren(link);
   layout();
 }
-
-document.querySelectorAll('button[data-gender]').forEach((b) => b.addEventListener('click', () => { state.gender = b.dataset.gender; render(); }));
-document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; render(); }));
-viewer.querySelectorAll('.layer, .hit').forEach((el) => el.addEventListener('click', () => {
-  state.cat = state.cat === el.dataset.part ? '' : el.dataset.part;
+function pick(g, byKey) {
+  if (g) Object.assign(state, { mode: 'solo', gender: g }); else Object.assign(state, { mode: 'duo', cat: '' });
+  hover('');
+  shop.classList.add('settled');
+  void stage.offsetWidth;  // transitions are on from here
   render();
-}));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.cat) { state.cat = ''; render(); } });
-new ResizeObserver(layout).observe(viewer);
+  if (byKey) (g ? shop.querySelector(`.seg [data-pick="${g}"]`) : shop.querySelector(`.duo [data-pick="${state.gender}"]`)).focus({ preventScroll: true });
+}
+const choose = (cat) => { state.cat = state.cat === cat ? '' : cat; render(); };
+function hover(g) { shop.dataset.hover = state.mode === 'duo' ? g : ''; }
+
+shop.querySelectorAll('[data-pick]').forEach((b) => {
+  b.addEventListener('click', (e) => pick(b.dataset.pick, e.detail === 0));
+  if (b.closest('.duo')) {
+    b.addEventListener('pointerenter', () => { hover(b.dataset.pick); warm(b.dataset.pick); });
+    b.addEventListener('pointerleave', () => hover(''));
+  }
+});
+document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; render(); }));
+stage.querySelectorAll('.pfig').forEach((fig) => {
+  const g = fig.dataset.g;
+  fig.addEventListener('click', (e) => {
+    if (state.mode === 'duo') { pick(g); return; }
+    // a click on a piece goes by its outline; elsewhere the boxes (.hit) still answer
+    const hit = e.target.closest('.hit');
+    const part = pieceAt(fig, e) || (hit && hit.dataset.part);
+    if (part) choose(part);
+  });
+  fig.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { hover(g); fig.classList.toggle('over', state.mode === 'duo' || !!pieceAt(fig, e)); } });
+  fig.addEventListener('pointerleave', () => { hover(''); fig.classList.remove('over'); });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (state.cat) { state.cat = ''; render(); } else if (state.mode === 'solo') pick('', true);
+});
+new ResizeObserver(layout).observe(stage);
 render();
+
+/* the stage forms once both mannequins are ready to be shown (never waits more than 2.5 s) */
+const fronts = [...stage.querySelectorAll('.front, .df')].map((i) => (i.decode ? i.decode().catch(() => {}) : null));
+Promise.race([Promise.all(fronts), new Promise((r) => window.setTimeout(r, 2500))]).then(() => {
+  requestAnimationFrame(() => { shop.classList.add('ready'); window.setTimeout(() => shop.classList.add('settled'), 1900); });
+});
+window.addEventListener('load', () => window.setTimeout(() => { warm('f'); window.setTimeout(() => warm('m'), 1500); }, 2500));

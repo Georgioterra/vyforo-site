@@ -27,8 +27,6 @@ VIDEO = {
     'assets/video/winter.mp4': dict(w=1920, crf=27, m=(1080, .62), poster='last'),
     'assets/video/hero-story.mp4': dict(w=1920, crf=22, m=(810, .72), poster=True),
     'assets/video/hero-backpack.mp4': dict(w=1920, crf=23, m=(810, .5), poster=True),
-    'assets/video/turn-f.mp4': dict(w=1248, crf=22, m=(1248, .5), mw=720),
-    'assets/video/turn-m.mp4': dict(w=1248, crf=22, m=(1248, .5), mw=720),
     # crop = (scale, left, top): zoom in so the shop's lake lines up with the last frame of pass.mp4
     'assets/video/shop-bg.mp4': dict(w=1920, crf=24, crop=(1.06, 0.0295, 0.0314), poster=True),
 }
@@ -66,8 +64,6 @@ def video_filter(use, src, phone):
     if phone:
         mw, cx = cfg['m']
         scale += f",crop=min({mw}\\,iw):ih:(iw-min({mw}\\,iw))*{cx}:0"
-        if 'mw' in cfg:
-            scale += f",scale={cfg['mw']}:-2"
     if use not in LOOP:
         return ['-vf', scale]
     f, d = LOOP[use], duration(src)
@@ -85,6 +81,8 @@ def video(src, use):
     from PIL import Image
     if use.endswith('mist.mp4'):
         return mist(src)
+    if '/turn-' in use:
+        return  # cut out of its background by shop_figures.py
     cfg = VIDEO[use]
     for phone in (False, True):
         if phone and 'm' not in cfg:
@@ -168,6 +166,7 @@ def main():
         if not old.get('tuned'):  # keep boxes someone already adjusted by eye
             json.dump(boxes, open(dst, 'w', encoding='utf-8'), indent=1)
     subprocess.run([sys.executable, os.path.join(ROOT, 'build', 'shop_cutouts.py')], check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'build', 'shop_figures.py')], check=True)
     if '--no-pages' not in sys.argv:
         subprocess.run([sys.executable, os.path.join(ROOT, 'build', 'site_gen.py')], check=True)
 
