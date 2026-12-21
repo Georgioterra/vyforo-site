@@ -12,6 +12,7 @@ in the 1200 px wide space of the zoom boxes. Run: python build/shop_figures.py [
 import glob, json, os, subprocess, sys
 import numpy as np
 import cv2
+import brand
 from PIL import Image, ImageFilter
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
 TMP = R + 'build/.downloads/'
@@ -24,7 +25,7 @@ M = json.load(open(R + 'build/shop_masks.json'))
 def stills():
     os.makedirs(R + 'assets/img/figures', exist_ok=True)
     for n, (a, b, top) in POLE.items():
-        im = Image.open(R + f'assets/img/mannequin-{n}.webp').convert('RGB')
+        im = brand.photo(n)  # with the VYFORO logos (build/brand.py)
         W, H = im.size
         k = W / 1200
         m = np.zeros((H, W), np.uint8)
@@ -93,7 +94,9 @@ def turns():
             im.crop((x, y, x + w, y + h)).resize(FSIZE, Image.LANCZOS).save(out + f'{i:03d}.webp', quality=76, method=6)
 
 
-stills()
-if '--stills' not in sys.argv:
-    turns()
-print('figures written')
+if __name__ == '__main__':
+    stills()
+    if '--stills' not in sys.argv:
+        turns()
+        subprocess.run([sys.executable, R + 'build/shop_turn_logos.py'], check=True)
+    print('figures written')

@@ -1,0 +1,218 @@
+{
+ "jacket": {
+  "f": [
+   {
+    "src": "jacket-f-1.webp",
+    "w": 760,
+    "h": 935,
+    "cap": [
+     "The mark on the chest, the name down the sleeve.",
+     "Semnul pe piept, numele pe mânecă."
+    ]
+   },
+   {
+    "src": "jacket-f-2.webp",
+    "w": 760,
+    "h": 800,
+    "cap": [
+     "Chest: the mark, tone on tone, 40 mm.",
+     "Piept: semnul ton pe ton, 40 mm."
+    ]
+   },
+   {
+    "src": "jacket-f-3.webp",
+    "w": 760,
+    "h": 1116,
+    "cap": [
+     "Left sleeve: VYFORO, tone on tone.",
+     "Mâneca stângă: VYFORO, ton pe ton."
+    ]
+   },
+   {
+    "src": "jacket-label.webp",
+    "w": 750,
+    "h": 450,
+    "cap": [
+     "Woven neck label: the mark, the name and the size.",
+     "Eticheta țesută de la gât: semnul, numele și mărimea."
+    ]
+   }
+  ],
+  "m": [
+   {
+    "src": "jacket-m-1.webp",
+    "w": 760,
+    "h": 931,
+    "cap": [
+     "The mark on the chest, the name down the sleeve.",
+     "Semnul pe piept, numele pe mânecă."
+    ]
+   },
+   {
+    "src": "jacket-m-2.webp",
+    "w": 760,
+    "h": 803,
+    "cap": [
+     "Chest: the mark, tone on tone, 40 mm.",
+     "Piept: semnul ton pe ton, 40 mm."
+    ]
+   },
+   {
+    "src": "jacket-m-3.webp",
+    "w": 760,
+    "h": 1116,
+    "cap": [
+     "Left sleeve: VYFORO, tone on tone.",
+     "Mâneca stângă: VYFORO, ton pe ton."
+    ]
+   },
+   {
+    "src": "jacket-label.webp",
+    "w": 750,
+    "h": 450,
+    "cap": [
+     "Woven neck label: the mark, the name and the size.",
+     "Eticheta țesută de la gât: semnul, numele și mărimea."
+    ]
+   }
+  ]
+ },
+ "pants": {
+  "f": [
+   {
+    "src": "pants-f-1.webp",
+    "w": 760,
+    "h": 1064,
+    "cap": [
+     "The mark on the left thigh.",
+     "Semnul pe coapsa stângă."
+    ]
+   },
+   {
+    "src": "pants-f-2.webp",
+    "w": 760,
+    "h": 760,
+    "cap": [
+     "Thigh: grey print that follows the fabric, 30 mm.",
+     "Coapsă: imprimeu gri care urmează materialul, 30 mm."
+    ]
+   },
+   {
+    "src": "pants-f-3.webp",
+    "w": 760,
+    "h": 848,
+    "cap": [
+     "Back of the calf: VYFORO in reflective print, seen by headlamps.",
+     "Spatele gambei: VYFORO reflectorizant, se vede în lumina frontalei."
+    ]
+   }
+  ],
+  "m": [
+   {
+    "src": "pants-m-1.webp",
+    "w": 760,
+    "h": 1064,
+    "cap": [
+     "The mark on the left thigh.",
+     "Semnul pe coapsa stângă."
+    ]
+   },
+   {
+    "src": "pants-m-2.webp",
+    "w": 760,
+    "h": 760,
+    "cap": [
+     "Thigh: grey print that follows the fabric, 30 mm.",
+     "Coapsă: imprimeu gri care urmează materialul, 30 mm."
+    ]
+   },
+   {
+    "src": "pants-m-3.webp",
+    "w": 760,
+    "h": 849,
+    "cap": [
+     "Back of the calf: VYFORO in reflective print, seen by headlamps.",
+     "Spatele gambei: VYFORO reflectorizant, se vede în lumina frontalei."
+    ]
+   }
+  ]
+ },
+ "pack": {
+  "f": [
+   {
+    "src": "pack-1.webp",
+    "w": 900,
+    "h": 1203,
+    "cap": [
+     "The rubber patch on the lid.",
+     "Ecusonul de cauciuc de pe clapetă."
+    ]
+   },
+   {
+    "src": "pack-2.webp",
+    "w": 1000,
+    "h": 800,
+    "cap": [
+     "The patch up close: the mark raised in the rubber.",
+     "Ecusonul de aproape: semnul în relief."
+    ]
+   },
+   {
+    "src": "pack-3.webp",
+    "w": 900,
+    "h": 1203,
+    "cap": [
+     "Side panel: VYFORO, printed in grey.",
+     "Lateral: VYFORO, imprimat cu gri."
+    ]
+   },
+   {
+    "src": "pack-4.webp",
+    "w": 900,
+    "h": 1203,
+    "cap": [
+     "Shoulder strap: VYFORO along the strap.",
+     "Bretea: VYFORO de-a lungul ei."
+    ]
+   }
+  ],
+  "m": [
+   {
+    "src": "pack-1.webp",
+    "w": 900,
+    "h": 1203,
+    "cap": [
+     "The rubber patch on the lid.",
+     "Ecusonul de cauciuc de pe clapetă."
+    ]
+   },
+   {
+    "src": "pack-2.webp",
+    "w": 1000,
+    "h": 800,
+    "cap": [
+     "The patch up close: the mark raised in the rubber.",
+     "Ecusonul de aproape: semnul în relief."
+    ]
+   },
+   {
+    "src": "pack-3.webp",
+    "w": 900,
+    "h": 1203,
+    "cap": [
+     "Side panel: VYFORO, printed in grey.",
+     "Lateral: VYFORO, imprimat cu gri."
+    ]
+   },
+   {
+    "src": "pack-4.webp",
+    "w": 900,
+    "h": 1203,
+    "cap": [
+     "Shoulder strap: VYFORO along the strap.",
+     "Bretea: VYFORO de-a lungul ei."
+    ]
+   }
+  ]
+ }
+}

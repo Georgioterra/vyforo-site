@@ -219,8 +219,67 @@ function render() {
   link.className = 'btn';
   [link.href, link.textContent] = p.link || DEFAULT_LINK;
   document.getElementById('pAction').replaceChildren(link);
+  thumbs();
   layout();
 }
+
+/* close-ups of the chosen piece: where the mark and the name sit. A row of small pictures in the panel;
+   one opens the viewer, which is swiped (or stepped with the arrows) one picture at a time. */
+const SHOTS = window.SHOP_SHOTS || {};
+const shotBox = document.getElementById('pShots'), shotRow = document.getElementById('pShotRow');
+const viewer = document.getElementById('viewer'), vTrack = document.getElementById('vTrack');
+let shotKey = '', shownShots = [], viewerPushed = false;
+function thumbs() {
+  const list = (SHOTS[state.cat] || {})[state.gender] || [];
+  const key = list.length ? `${state.cat}-${state.gender}` : '';
+  if (key === shotKey) return;
+  shotKey = key; shownShots = list;
+  shotBox.hidden = !list.length;
+  shotRow.replaceChildren(...list.map((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `${window.SHOP_SHOTS_OPEN || ''} ${i + 1}: ${s.cap}`);
+    const im = document.createElement('img');
+    Object.assign(im, { src: s.src, alt: '', width: s.w, height: s.h, decoding: 'async' });
+    b.append(im);
+    b.addEventListener('click', () => openViewer(i));
+    return b;
+  }));
+}
+function shotAt() { return Math.max(0, Math.min(shownShots.length - 1, Math.round(vTrack.scrollLeft / Math.max(1, vTrack.clientWidth)))); }
+function caption() {
+  const i = shotAt(), s = shownShots[i];
+  if (!s) return;
+  document.getElementById('vCap').textContent = s.cap;
+  document.getElementById('vCount').textContent = `${i + 1} / ${shownShots.length}`;
+}
+function openViewer(i) {
+  vTrack.replaceChildren(...shownShots.map((s) => {
+    const f = document.createElement('figure');
+    const im = document.createElement('img');
+    Object.assign(im, { src: s.src, alt: s.cap, width: s.w, height: s.h, decoding: 'async' });
+    f.append(im);
+    return f;
+  }));
+  viewer.showModal();
+  vTrack.scrollTo({ left: i * vTrack.clientWidth, behavior: 'instant' });
+  caption();
+  history.pushState({ shop: 3, cat: state.cat }, ''); viewerPushed = true;
+}
+function closeViewer() {
+  if (viewerPushed) { viewerPushed = false; history.back(); } else if (viewer.open) viewer.close();
+}
+function stepShot(d) {
+  const i = Math.max(0, Math.min(shownShots.length - 1, shotAt() + d));
+  vTrack.scrollTo({ left: i * vTrack.clientWidth, behavior: V.reduceMotion ? 'instant' : 'smooth' });
+}
+vTrack.addEventListener('scroll', () => requestAnimationFrame(caption), { passive: true });
+document.getElementById('vPrev').addEventListener('click', () => stepShot(-1));
+document.getElementById('vNext').addEventListener('click', () => stepShot(1));
+document.getElementById('vClose').addEventListener('click', closeViewer);
+viewer.addEventListener('cancel', (e) => { e.preventDefault(); closeViewer(); });  // Escape
+viewer.addEventListener('click', (e) => { if (e.target === viewer || e.target.tagName === 'FIGURE') closeViewer(); });
+window.addEventListener('resize', () => { if (viewer.open) vTrack.scrollTo({ left: shotAt() * vTrack.clientWidth, behavior: 'instant' }); });
 /* previous / next piece */
 const ORDER = ['jacket', 'pants', 'boots', 'gloves', 'bala', 'pack'];
 function step(d) {
@@ -241,6 +300,7 @@ function remember() {
 function goBack(to) { if (depthNow > to) history.go(to - depthNow); }
 window.addEventListener('popstate', (e) => {
   const n = (e.state && e.state.shop) || 0;
+  if (viewer.open) { viewerPushed = false; viewer.close(); if (n === depthNow) return; }
   depthNow = n;
   shop.classList.add('settled');
   Object.assign(state, n === 0 ? { mode: 'duo', cat: '' } : { mode: 'solo', cat: n === 2 ? (e.state.cat || '') : '' });
@@ -286,6 +346,7 @@ stage.querySelectorAll('.pfig').forEach((fig) => {
   fig.addEventListener('pointerleave', () => { hover(''); fig.classList.remove('over'); });
 });
 document.addEventListener('keydown', (e) => {
+  if (viewer.open) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stepShot(e.key === 'ArrowRight' ? 1 : -1); } return; }
   if (state.mode === 'solo' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('input, textarea')) { step(e.key === 'ArrowRight' ? 1 : -1); return; }
   if (e.key !== 'Escape') return;
   if (state.cat) setCat(''); else if (state.mode === 'solo') pick('', true);

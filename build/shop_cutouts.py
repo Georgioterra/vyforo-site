@@ -8,6 +8,7 @@ so it never has to compute masks, blurs or shadows live. Positions go to build/s
 import json, os
 import numpy as np
 from PIL import Image, ImageFilter
+import brand
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
 OUT = R + 'assets/img/pieces/'
 os.makedirs(OUT, exist_ok=True)
@@ -16,7 +17,7 @@ sp = json.load(open(J))
 for g in 'fm':
     cut = {}
     for view in ('front', 'back'):
-        photo = Image.open(R + f'assets/img/mannequin-{g}-{view}.webp').convert('RGB')
+        photo = brand.photo(f'{g}-{view}')  # with the VYFORO logos (build/brand.py)
         W, H = photo.size
         k = W / 1200
         for p in ('bala', 'jacket', 'gloves', 'pants', 'boots', 'pack'):

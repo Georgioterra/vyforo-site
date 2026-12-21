@@ -93,6 +93,7 @@ T = {
   sh_title='Shop · VYFORO', sh_desc='Explore the VYFORO kit on the mannequin: jacket, pants, boots, gloves, balaclava and the 20-liter backpack.',
   sh_eyebrow='The kit', sh_h='Explore the gear.', women='Women', men='Men', both='Both mannequins', mannequin='Mannequin', category='Category',
   cats=[('', 'Full kit'), ('jacket', 'Jacket'), ('pants', 'Pants'), ('boots', 'Boots'), ('gloves', 'Gloves'), ('bala', 'Balaclava'), ('pack', 'Backpack')],
+  shots_h='Where the logo sits', shots_open='Open picture', viewer='Close-ups', close='Close', shot_prev='Previous picture', shot_next='Next picture',
   sh_note='Concept preview. The mannequins and gear are placeholders until the real products are photographed.',
   sh_status='Collection', sh_name='The full kit', sh_text='Pick a piece to look closer. Switch between the women’s and men’s mannequin at any time.',
   # 404
@@ -170,6 +171,7 @@ T = {
   sh_title='Magazin · VYFORO', sh_desc='Descoperă echipamentul VYFORO pe manechin: geacă, pantaloni, bocanci, mănuși, cagulă și rucsacul de 20 de litri.',
   sh_eyebrow='Echipamentul', sh_h='Descoperă echipamentul.', women='Femei', men='Bărbați', both='Ambele manechine', mannequin='Manechin', category='Categorie',
   cats=[('', 'Tot echipamentul'), ('jacket', 'Geacă'), ('pants', 'Pantaloni'), ('boots', 'Bocanci'), ('gloves', 'Mănuși'), ('bala', 'Cagulă'), ('pack', 'Rucsac')],
+  shots_h='Unde apare logo-ul', shots_open='Deschide imaginea', viewer='Detalii', close='Închide', shot_prev='Imaginea anterioară', shot_next='Imaginea următoare',
   sh_note='Previzualizare de concept. Manechinele și echipamentul sunt provizorii până când produsele reale vor fi fotografiate.',
   sh_status='Colecție', sh_name='Tot echipamentul', sh_text='Alege o piesă ca s-o vezi de aproape. Poți schimba oricând între manechinul de femeie și cel de bărbat.',
   nf_title='Pagina nu există · VYFORO', nf_h='Off the trail.', nf_p='This page does not exist. · Pagina aceasta nu există.', nf_btn='Back to the start · Înapoi la început',
@@ -634,16 +636,33 @@ class Page:
 <p class="tag" id="pStatus">{t['sh_status']}</p>
 <h2 id="pName">{t['sh_name']}</h2>
 <p id="pText">{t['sh_text']}</p>
+<div class="shots" id="pShots" hidden><p class="shots-h">{t['shots_h']}</p><div class="shots-row" id="pShotRow"></div></div>
 <div id="pAction"><a class="btn" href="index.html#join">{t['follow']}</a></div>
 <div class="step-nav"><button type="button" id="pPrev" aria-label="{t['prev']}"></button><span id="pCount"></span><button type="button" id="pNext" aria-label="{t['next']}"></button></div>
 </aside>
 <p class="spin-hint">{t['spin']}</p>
 <p class="note">{t['sh_note']}</p>
 </div>
+<dialog class="viewer" id="viewer" aria-label="{t['viewer']}">
+<div class="viewer-track" id="vTrack"></div>
+<div class="viewer-bar"><p class="viewer-cap" id="vCap" aria-live="polite"></p>
+<div class="viewer-nav"><button type="button" id="vPrev" aria-label="{t['shot_prev']}"></button><span id="vCount"></span><button type="button" id="vNext" aria-label="{t['shot_next']}"></button></div></div>
+<button type="button" class="viewer-close" id="vClose" aria-label="{t['close']}"></button>
+</dialog>
+{self.shots()}
 </section>
 </main>
 ''' + self.foot(f'\n<script src="{a("assets/js/shop.js")}" defer></script>')
         self.write('shop.html', html)
+
+    def shots(self):
+        """the close-ups of each piece (build/shop_gallery.py), in this page's language"""
+        import json
+        g = json.load(open(os.path.join(OUT, 'build', 'shop_gallery.json'), encoding='utf-8'))
+        i = 0 if self.lang == 'en' else 1
+        out = {p: {k: [dict(src=self.a('assets/img/gallery/' + x['src']), w=x['w'], h=x['h'], cap=x['cap'][i]) for x in v] for k, v in per.items()} for p, per in g.items()}
+        open_ = self.t['shots_open']
+        return f'<script>window.SHOP_SHOTS={json.dumps(out, ensure_ascii=False)};window.SHOP_SHOTS_OPEN={json.dumps(open_, ensure_ascii=False)};</script>'
 
     def mannequins(self):
         import glob, hashlib, json
