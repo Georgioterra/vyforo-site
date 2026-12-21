@@ -55,9 +55,8 @@ function layout() {
   cam.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
 }
 
-/* Two ways to show the chosen piece. Default: zoom and dim everything outside a rounded box (.spot).
-   With ?highlight=contour: dim the whole photo and draw only the piece, through its mask, with a glow. */
-const CONTOUR = !!(PHOTO && PHOTO.masks) && new URLSearchParams(location.search).get('highlight') === 'contour';
+/* The chosen piece: zoom in, dim the whole photo and draw only the piece, through its mask, with a glow. */
+const CONTOUR = !!(PHOTO && PHOTO.masks);
 const PIECES = ['gloves', 'bala', 'boots', 'pack', 'jacket', 'pants'];  // order for clicks: small pieces first
 const maskURL = (g, view, part) => `${PHOTO.masks}${g}-${view}-${part}.png${PHOTO.masks_v || ''}`;
 const MASKS = {};  // 'f-front-jacket' -> { data, w, h } once loaded
@@ -124,8 +123,6 @@ if (CONTOUR) {
     }, true);
     fig.addEventListener('pointermove', (e) => fig.classList.toggle('over', !!pieceAt(fig, e)));
   });
-  // keep the outline version when switching language
-  document.querySelectorAll('a.lang').forEach((a) => { a.href += (a.href.includes('?') ? '&' : '?') + 'highlight=contour'; });
 }
 
 let turnTimer = 0;
@@ -153,11 +150,6 @@ function render() {
   if (CONTOUR) {
     viewer.querySelectorAll('.pfig').forEach((f) => { if (f !== fig) f.querySelectorAll('.lit').forEach((l) => l.classList.remove('on')); });
     light(fig, toBack ? 'back' : 'front');
-  }
-  if (fig) {
-    const spot = fig.querySelector('.spot');
-    const b = BOXES[state.gender][state.cat];
-    if (spot && b) { const pad = 18; Object.assign(spot.style, { left: `${b[0] - pad}px`, top: `${b[1] - pad}px`, width: `${b[2] + pad * 2}px`, height: `${b[3] + pad * 2}px` }); }
   }
   viewer.querySelectorAll('.layer').forEach((el) => el.classList.toggle('on', el.dataset.part === state.cat));
   document.querySelectorAll('[data-gender]').forEach((b) => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.gender === state.gender)); });

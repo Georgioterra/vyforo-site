@@ -1,4 +1,4 @@
-"""Masks for the shop's outline highlight (shop.html?highlight=contour).
+"""Masks for the shop's outline highlight.
 
 One mask per piece and view: assets/img/masks/{f,m}-{front,back}-{piece}.png, half the photo size,
 white with alpha = the piece. Made from the mannequin photos by:
