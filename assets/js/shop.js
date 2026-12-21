@@ -128,6 +128,7 @@ if (CONTOUR) {
   document.querySelectorAll('a.lang').forEach((a) => { a.href += (a.href.includes('?') ? '&' : '?') + 'highlight=contour'; });
 }
 
+let turnTimer = 0;
 function render() {
   viewer.dataset.gender = state.gender;
   viewer.dataset.cat = state.cat;
@@ -136,13 +137,16 @@ function render() {
   const toBack = state.cat === 'pack';
   const fig = viewer.querySelector(`.pfig[data-g="${state.gender}"]`);
   const turn = fig && fig.querySelector('video.turn');
+  // a new choice cancels a turn still playing, so its end cannot swap the photo under another piece
+  window.clearTimeout(turnTimer);
+  viewer.querySelectorAll('.pfig.turning').forEach((f) => { const t = f.querySelector('video.turn'); t.onended = null; t.pause(); f.classList.remove('turning'); });
   if (turn && toBack && !wasBack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // play the turn clip, then rest on the back photo
     fig.classList.add('turning');
     turn.currentTime = 0;
     turn.play().catch(() => {});
     turn.onended = () => { viewer.classList.add('show-back'); fig.classList.remove('turning'); };
-    window.setTimeout(() => turn.onended && turn.onended(), 4500);
+    turnTimer = window.setTimeout(() => turn.onended && turn.onended(), 4500);
   } else {
     viewer.classList.toggle('show-back', toBack);
   }

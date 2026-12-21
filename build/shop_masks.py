@@ -3,9 +3,10 @@
 One mask per piece and view: assets/img/masks/{f,m}-{front,back}-{piece}.png, half the photo size,
 white with alpha = the piece. Made from the mannequin photos by:
   1. a silhouette from rembg's isnet-general-use model (pip install rembg onnxruntime);
-  2. the orange of the jacket by colour; the pack, balaclava, gloves and pants from that silhouette inside
+  2. the orange of the jacket by colour; the pack, balaclava and pants from that silhouette inside
      hand-placed regions (build/shop_masks.json), refined with GrabCut; the stand's pole removed;
-  3. the boots traced by hand as polygons (they are too close in tone to the stand's plate).
+  3. the boots and gloves traced by hand as polygons (too close in tone to what is behind them),
+     plus small hand corrections ("fix" in the json) for buckles, strap ends and the pole.
 Run: python build/shop_masks.py   (re-check the overlays in build/_mask_check/ after any photo change)
 """
 import cv2, numpy as np, json, sys
@@ -75,11 +76,8 @@ def run(n):
     jacket=keep(opn(jacket,3),3,2000)
     # gloves
     gl=np.zeros((H,W),bool)
-    for side in p['gloves']:
-        g=gray&poly((H,W),side)
-        g=keep(opn(g,7),1)
-        g=fill(close(g,9))&sil&~orange
-        gl|=g
+    for side in p['gloves']: gl|=poly((H,W),side)
+    gl=(cv2.GaussianBlur(gl.astype(np.float32),(0,0),1.2)>0.5)&~orange
     # boots
     BP=np.zeros((H,W),bool)
     for q in p['boot_polys']: BP|=poly((H,W),q)
@@ -92,6 +90,16 @@ def run(n):
     pa=keep(close(pa,5),1)&~pole&sil
     pa&=~bt
     out={'bala':bala,'jacket':jacket,'gloves':gl,'pants':pa,'boots':bt,'pack':pk}
+    # small hand corrections (build/shop_masks.json -> fix): buckles and strap ends added, stand's pole cut
+    for k,f in p.get('fix',{}).items():
+        for q in f.get('add',[]):
+            a=poly((H,W),q)
+            if k=='pack': out['jacket']=out['jacket']&~a
+            out[k]=out[k]|a
+        for q in f.get('cut',[]): out[k]=out[k]&~poly((H,W),q)
+        for q in f.get('cut_orange',[]):
+            c=poly((H,W),q)&(sat>70)&((hue<24)|(hue>168))
+            out[k]=out[k]&~c; out['jacket']=out['jacket']|c
     return bgr,out
 if __name__=='__main__':
     from PIL import Image
