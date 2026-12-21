@@ -383,9 +383,9 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 
 /* the backpack tour: a plain list first, a held scene when motion.js runs */
 .tour { position: relative; background: radial-gradient(ellipse 60% 420px at 62% 0, #262C33, rgba(15, 18, 21, 0)), var(--deep); }
-.tour:not(.live) .tour-stage { max-width: 1200px; margin-inline: auto; padding: 72px 24px; display: grid; gap: 72px; }
-.tour:not(.live) .tour-step { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; align-items: center; }
-.tour:not(.live) .tour-ghost, .tour:not(.live) .tour-turn { display: none; }
+.tour:not(.live):not(.swipe) .tour-stage { max-width: 1200px; margin-inline: auto; padding: 72px 24px; display: grid; gap: 72px; }
+.tour:not(.live):not(.swipe) .tour-step { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; align-items: center; }
+.tour:not(.live):not(.swipe) .tour-ghost, .tour:not(.live):not(.swipe) .tour-turn { display: none; }
 .tour-pic { position: relative; }
 .tour-pic img { width: 100%; height: auto; }
 .tour-text h2 { margin-top: 18px; font-size: clamp(40px, 5vw, 72px); }
@@ -579,3 +579,39 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 .motion-on { display: none; }
 .still .motion-on { position: absolute; z-index: 6; right: 16px; top: 84px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(243, 244, 241, .6); border-radius: 999px; background: rgba(10, 12, 15, .7); color: var(--snow); font: 500 14px var(--body); cursor: pointer; }
 .motion-on::before { content: ""; border-left: 9px solid var(--ember); border-block: 6px solid transparent; }
+
+/* ---------- phones: the backpack as five views side by side ---------- */
+.tour-hint { display: none; }
+.tour:not(.live):not(.swipe) .tour-track { display: grid; gap: 72px; }
+.tour.swipe { height: calc(100svh - 60px - env(safe-area-inset-bottom, 0px)); min-height: 520px; max-height: 900px; overflow: hidden; background: radial-gradient(ellipse 90% 46% at 50% 36%, #2B323A 0%, #171B20 65%, #0F1215 100%); }
+.tour.swipe .tour-stage { position: absolute; inset: 0; max-width: none; padding: 0; display: block; }
+.tour.swipe .tour-track { position: absolute; inset: 0; z-index: 2; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tour.swipe .tour-track::-webkit-scrollbar { display: none; }
+.tour.swipe .tour-step { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: block; }
+.tour.swipe .tour-pic, .tour.swipe .tour-turn { position: absolute; left: 50%; top: 35%; height: 66%; width: auto; aspect-ratio: 900 / 1203; transform: translate(-50%, -50%); }
+.tour.swipe .tour-pic img { height: 100%; }
+.tour.swipe.has-turn .tour-step:nth-child(-n+3) .tour-pic img { opacity: 0; }
+.tour.swipe .tour-turn { z-index: 1; opacity: 1; transition: none; will-change: transform; }
+.tour.swipe .tour-step[data-step="4"] .tour-pic { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; }
+.tour.swipe .tour-step[data-step="4"] .tour-pic img { width: 100%; object-fit: cover; object-position: 40% 60%; }
+.tour.swipe .tour-step[data-step="4"] .tour-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 15, 0) 40%, rgba(10, 12, 15, .92) 82%); }
+.tour.swipe .tour-text { position: absolute; left: 24px; right: 24px; bottom: 64px; }
+.tour.swipe .tour-text h2 { margin-top: 10px; font-size: 36px; }
+.tour.swipe .tour-text .lead { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+.tour.swipe .tour-ghost { top: 34%; }
+.tour.swipe .tour-nav { top: auto; bottom: 20px; left: 24px; right: auto; transform: none; flex-direction: row; gap: 2px; z-index: 3; }
+.tour.swipe .tour-nav span { display: none; }
+.tour.swipe .tour-nav button { min-width: 36px; min-height: 36px; padding: 0; justify-content: center; }
+.tour.swipe .tour-nav i { width: 16px; height: 3px; border-radius: 2px; }
+.tour.swipe .tour-nav button[aria-current] i { width: 28px; }
+.tour.swipe .tour-stage > .concept { position: absolute; z-index: 3; left: 24px; top: 16px; bottom: auto; }
+.tour.swipe .tour-hint { display: block; position: absolute; z-index: 3; right: 24px; bottom: 26px; font-size: 14px; color: var(--snow); pointer-events: none; transition: opacity .4s ease; }
+.tour-hint::after { content: ""; display: inline-block; width: 22px; height: 2px; margin: 0 0 4px 10px; background: var(--ember); box-shadow: 6px 0 0 -0px var(--ember); }
+.tour.swipe.moved .tour-hint { opacity: 0; }
+.tour.swipe .spots li { opacity: 0; }
+.tour.swipe .on .spots li { opacity: 1; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .tour.swipe { height: 100svh; min-height: 0; }
+  .tour.swipe .tour-pic, .tour.swipe .tour-turn { left: 66%; top: 50%; height: 88%; }
+  .tour.swipe .tour-text { left: 24px; right: auto; width: 36vw; bottom: auto; top: 50%; transform: translateY(-50%); }
+}
