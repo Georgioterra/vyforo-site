@@ -1,7 +1,8 @@
 /* VYFORO: the parts tied to scrolling. GSAP + ScrollTrigger measure the scroll, CSS sticky holds the scene.
-   With reduced motion nothing here runs and every page stays a plain, readable list. */
+   With reduced motion only the backpack turns, because the visitor's own finger moves it; the rest stays a plain list. */
 (function () {
-  if (!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.gsap || !window.ScrollTrigger) return;
+  const STILL = document.documentElement.classList.contains('still');
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   const V = window.VYFORO || {};
@@ -32,7 +33,7 @@
       b.type = 'button'; b.innerHTML = '<span></span><i></i>'; b.firstChild.textContent = s.dataset.name;
       b.addEventListener('click', () => {
         const top = tour.getBoundingClientRect().top + scrollY, len = tour.offsetHeight - innerHeight;
-        scrollTo({ top: top + len * (START[i] + 0.1), behavior: 'smooth' });
+        scrollTo({ top: top + len * (START[i] + 0.1), behavior: STILL ? 'instant' : 'smooth' });
       });
       nav.appendChild(b); return b;
     });
@@ -40,16 +41,13 @@
 
     /* the turn: a row of pictures drawn one at a time. Phones take every second one. */
     const N = Number(tour.dataset.frames || 0), SIDE = Number(tour.dataset.side || 0.47);
-    const frames = []; let turnReady = false, last = -1, cur = -1, P = 0;
+    let frames = [], asked = false, turnReady = false, last = -1, cur = -1, P = 0;
     function loadTurn() {
-      if (!N || frames.length || V.SAVE) return;
-      const jobs = [];
-      for (let i = 0; i < N; i += V.PHONE ? 2 : 1) {
-        const im = new Image();
-        im.src = `${tour.dataset.src}${String(i).padStart(3, '0')}.webp${tour.dataset.v}`;
-        frames.push(im); jobs.push(im.decode());
-      }
-      Promise.all(jobs).then(() => { turnReady = true; tour.classList.add('has-turn'); draw(P); }).catch(() => {});
+      if (!N || asked || V.SAVE) return;
+      const urls = [];
+      for (let i = 0; i < N; i += V.PHONE ? 2 : 1) urls.push(`${tour.dataset.src}${String(i).padStart(3, '0')}.webp${tour.dataset.v}`);
+      asked = true;
+      V.loadFrames(urls).then((got) => { if (got.length < 8) return; frames = got; turnReady = true; tour.classList.add('has-turn'); draw(P); });
     }
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadTurn(); o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(tour);
 
@@ -62,15 +60,17 @@
         dots.forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
         tour.dataset.at = i;
       }
-      ghost.style.transform = `translate3d(${(12 - p * 40).toFixed(2)}%, 0, 0)`;
+      if (!STILL) ghost.style.transform = `translate3d(${(12 - p * 40).toFixed(2)}%, 0, 0)`;
       if (turnReady) {
         const a = ease(ramp(p, 0.1, 0.27)) * SIDE + ease(ramp(p, 0.33, 0.47)) * (1 - SIDE);
         const f = Math.round(a * (frames.length - 1));
         if (f !== last) { last = f; ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(frames[f], 0, 0, canvas.width, canvas.height); }
       }
     }
-    follow(tour, draw, 0.5);
+    follow(tour, draw, STILL ? true : 0.5);
   }
+
+  if (STILL) return;
 
   /* ---- the journal: walking between the photos ---- */
   const depth = document.getElementById('depth');

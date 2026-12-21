@@ -147,21 +147,29 @@ function warm(g) {
 /* the turn: 36 transparent pictures per mannequin, drawn one at a time. It plays when the backpack is
    chosen, and follows the finger or the mouse when the whole kit is shown. */
 const TURN = { f: { pos: 0 }, m: { pos: 0 } }, N = 36;
+/* pos goes from -1 (turned all the way to the left) through 0 (front) to 1 (to the right). Her pictures turn to the
+   right, his to the left; the other way round is the same pictures mirrored, so the mannequin follows the finger. */
+const WAY = { f: 1, m: -1 };
 function loadTurn(g) {
   const t = TURN[g];
-  if (t.frames || V.SAVE || V.reduceMotion) return;
-  t.frames = Array.from({ length: N }, (_, i) => { const im = new Image(); im.src = `${PHOTO.turn}${g}/${String(i).padStart(3, '0')}.webp${PHOTO.turn_v}`; return im; });
-  Promise.all(t.frames.map((im) => im.decode())).then(() => { t.ready = true; }).catch(() => {});
+  if (t.asked) return;
+  t.asked = true;
+  const urls = Array.from({ length: N }, (_, i) => `${PHOTO.turn}${g}/${String(i).padStart(3, '0')}.webp${PHOTO.turn_v}`);
+  V.loadFrames(urls).then((got) => { t.frames = got; t.ready = got.length > 8; });
 }
 function showTurn(g, pos) {
-  const t = TURN[g], c = figOf(g).querySelector('.turn'), f = Math.round(pos * (N - 1));
+  const t = TURN[g], c = figOf(g).querySelector('.turn'), f = Math.round(Math.abs(pos) * (t.frames.length - 1));
+  const flip = pos * WAY[g] < 0, key = flip ? -f : f;
   t.pos = pos;
-  if (t.last === f) return;
-  t.last = f;
+  if (t.last === key) return;
+  t.last = key;
   const ctx = c.getContext('2d');
   ctx.clearRect(0, 0, c.width, c.height);
+  if (flip) ctx.setTransform(-1, 0, 0, 1, c.width, 0);
   ctx.drawImage(t.frames[f], 0, 0, c.width, c.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
+V.turnState = () => ['f', 'm'].map((g) => `${g} ${TURN[g].ready ? 'ready' : TURN[g].asked ? 'loading' : 'waiting'} ${TURN[g].frames ? TURN[g].frames.length : 0}/${N} at ${TURN[g].pos.toFixed(2)}`).join(', ');
 let spinning = 0, wasGender = '';
 function stopTurn() { cancelAnimationFrame(spinning); }
 function rest(fig, back) {  // the sharp photo is already under the last frame before the frames go away
@@ -178,14 +186,14 @@ function spin(g, to, ms) {
     t0 = t0 || now;
     const k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - ((2 - 2 * k) ** 2) / 2;
     showTurn(g, from + (to - from) * e);
-    if (k < 1) spinning = requestAnimationFrame(go); else rest(fig, to === 1);
+    if (k < 1) spinning = requestAnimationFrame(go); else rest(fig, to !== 0);
   };
   spinning = requestAnimationFrame(go);
 }
-function turnTo(fig, back) {
-  const g = fig.dataset.g, t = TURN[g], to = back ? 1 : 0, other = g === 'f' ? 'm' : 'f';
+function turnTo(fig, back) {  // with reduced motion the mannequin turns only by hand
+  const g = fig.dataset.g, t = TURN[g], to = back ? WAY[g] : 0, other = g === 'f' ? 'm' : 'f';
   figOf(other).classList.remove('turning'); TURN[other].pos = 0;
-  if (!t.ready || wasGender !== g) { stopTurn(); fig.classList.remove('turning'); t.pos = to; shop.classList.toggle('show-back', back); }
+  if (!t.ready || V.reduceMotion || wasGender !== g) { stopTurn(); fig.classList.remove('turning'); t.pos = to; shop.classList.toggle('show-back', back); }
   else if (t.pos !== to) spin(g, to, back ? 1700 : 800);
   wasGender = g;
 }
@@ -296,14 +304,14 @@ window.addEventListener('pointermove', (e) => {
     drag.on = dragged = true;
     if (!state.cat && TURN[g].ready) { stopTurn(); showTurn(g, TURN[g].pos); figOf(g).classList.add('turning'); shop.classList.add('spun'); }
   }
-  if (!state.cat && TURN[g].ready) showTurn(g, Math.min(1, Math.abs(dx) / Math.min(420, stage.clientWidth * 0.62)));
+  if (!state.cat && TURN[g].ready) showTurn(g, Math.max(-1, Math.min(1, dx / Math.min(420, stage.clientWidth * 0.62))));
 });
 const drop = (e) => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x, was = drag;
   drag = null;
   if (!was.on) return;
-  if (!state.cat) { if (TURN[state.gender].ready) spin(state.gender, 0, 300 + 600 * TURN[state.gender].pos); }
+  if (!state.cat) { if (TURN[state.gender].ready) spin(state.gender, 0, 300 + 600 * Math.abs(TURN[state.gender].pos)); }
   else if (e.type === 'pointerup' && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
   window.setTimeout(() => { dragged = false; }, 60);
 };

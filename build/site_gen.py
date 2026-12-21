@@ -84,7 +84,7 @@ T = {
         ('Back', 'The weight sits where it should.', 'Padded shoulder straps, a chest strap and a hip belt keep the load steady.', [(73, 38, 'r', 'Shoulder straps'), (69, 50, 'r', 'Chest strap'), (80, 80, 'r', 'Hip belt')]),
         ('Open', 'Everything within reach.', 'It opens from the top: rain jacket, water and a warm layer, without digging for them.', []),
         ('Detail', 'One spark of orange.', 'A small accent you can find with cold hands and in low light.', [])],
-  spin='Drag to turn', prev='Previous piece', next='Next piece', tab_home='Home', tab_pack='Backpack', where='Where you are on the page',
+  motion_on='Turn on motion', spin='Drag to turn', prev='Previous piece', next='Next piece', tab_home='Home', tab_pack='Backpack', where='Where you are on the page',
   jr_all='All the photos', jr_scroll='Scroll to walk through them',
   # contact
   ct_title='Contact · VYFORO', ct_desc='Write to VYFORO.', contact='Contact', ct_h='Write to us.', f_name='Name', f_email='Email', f_msg='Message', send='Send message',
@@ -163,7 +163,7 @@ T = {
         ('Spate', 'Greutatea stă unde trebuie.', 'Bretele căptușite, o curea pe piept și o centură pe șold țin greutatea stabilă.', [(73, 38, 'r', 'Bretele'), (69, 50, 'r', 'Curea pe piept'), (80, 80, 'r', 'Centură')]),
         ('Deschis', 'Totul la îndemână.', 'Se deschide de sus: geaca de ploaie, apa și un strat cald, fără să scotocești după ele.', []),
         ('Detaliu', 'O scânteie de portocaliu.', 'Un accent mic, ușor de găsit cu mâinile reci și pe lumină slabă.', [])],
-  spin='Trage ca să-l rotești', prev='Piesa anterioară', next='Piesa următoare', tab_home='Acasă', tab_pack='Rucsac', where='Unde ești în pagină',
+  motion_on='Pornește mișcarea', spin='Trage ca să-l rotești', prev='Piesa anterioară', next='Piesa următoare', tab_home='Acasă', tab_pack='Rucsac', where='Unde ești în pagină',
   jr_all='Toate fotografiile', jr_scroll='Derulează ca să mergi printre ele',
   ct_title='Contact · VYFORO', ct_desc='Scrie-i lui VYFORO.', contact='Contact', ct_h='Scrie-ne.', f_name='Nume', f_email='Email', f_msg='Mesaj', send='Trimite mesajul',
   ct_lead='Întrebări despre brand, despre primul rucsac sau despre o colaborare. Citim fiecare mesaj.', ct_soon='Adresa de email și rețelele sociale vin în curând.',
@@ -231,7 +231,7 @@ class Page:
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{self.a(og)}">
 <meta name="theme-color" content="#13161A">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(){{var h=document.documentElement,on='';h.classList.add('js');try{{on=localStorage.getItem('vyforo-motion')}}catch(e){{}}if(matchMedia('(prefers-reduced-motion: reduce)').matches&&on!=='on')h.classList.add('still')}})()</script>
 <link rel="alternate" hreflang="en" href="{en}">
 <link rel="alternate" hreflang="ro" href="{ro}">
 <link rel="icon" href="{self.a('favicon.svg')}" type="image/svg+xml">
@@ -343,6 +343,7 @@ class Page:
 <section class="gate" aria-label="VYFORO">
 {self.gate_media()}
 <div class="veil"></div>
+<button type="button" class="motion-on">{t['motion_on']}</button>
 <div class="inner">
 <p class="kicker">{t['kicker']}</p>
 <h1 class="sr-only">{t['h1_hidden']}</h1>

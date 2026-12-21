@@ -175,10 +175,9 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 .site-footer nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .site-footer .fine { margin-top: 36px; font-size: 14px; color: var(--mist); }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
+/* less motion: asked for by the device, unless the visitor turned motion on (class set in the page head) */
+.still { scroll-behavior: auto; }
+.still *, .still *::before, .still *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
 
 /* panorama band */
 .pano { position: relative; overflow: hidden; min-height: clamp(320px, 42vw, 620px); display: flex; align-items: flex-end; background: var(--deep); }
@@ -231,7 +230,7 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 .mist-veil.arriving.go { transition: opacity .5s ease; opacity: 0; }
 .mist-veil.arriving.go img { transition: transform .6s ease-out; transform: translateX(10%); }
 
-@media (prefers-reduced-motion: reduce) { .mist-veil, .clip video { display: none; } }
+.still .mist-veil, .still .clip video { display: none; }
 
 /* the concept picture in the product card */
 .product .ph { position: relative; padding: 0; overflow: hidden; }
@@ -507,7 +506,7 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
 }
 
 /* ---------- v3.1: the same shop on phones ---------- */
-.stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage, .stage * { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .shop[data-mode="solo"][data-cat=""] .stage { cursor: grab; }
 .spin-hint { pointer-events: none; font-size: 14px; color: var(--snow); opacity: .85; }
 .spin-hint::before { content: "\2194"; margin-right: 8px; color: var(--ember); font-size: 18px; vertical-align: -1px; }
@@ -575,3 +574,8 @@ input::placeholder, textarea::placeholder { color: var(--mist); opacity: 1; }
   .depth-cam figure { width: 62vh; }
   .depth-title h1 { font-size: 56px; }
 }
+
+/* shown only when the device asks for less motion */
+.motion-on { display: none; }
+.still .motion-on { position: absolute; z-index: 6; right: 16px; top: 84px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(243, 244, 241, .6); border-radius: 999px; background: rgba(10, 12, 15, .7); color: var(--snow); font: 500 14px var(--body); cursor: pointer; }
+.motion-on::before { content: ""; border-left: 9px solid var(--ember); border-block: 6px solid transparent; }

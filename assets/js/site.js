@@ -22,7 +22,12 @@ const MSG = RO ? {
   failed: 'That did not go through. Check your connection and try again.',
 };
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// phones and computers can ask for less motion; the visitor can still turn it on here (button on the home page)
+const reduceMotion = document.documentElement.classList.contains('still');
+document.querySelectorAll('.motion-on').forEach((b) => b.addEventListener('click', () => {
+  try { localStorage.setItem('vyforo-motion', 'on'); } catch (e) { /* storage blocked */ }
+  location.reload();
+}));
 
 const PHONE = window.matchMedia('(max-width: 760px)').matches;
 const SAVE = !!(navigator.connection && navigator.connection.saveData);
@@ -52,7 +57,18 @@ function loadClip(v) {
   v.src = (PHONE && v.dataset.srcM) || v.dataset.src;
   return v;
 }
-window.VYFORO = { loadClip, PHONE, SAVE, reduceMotion };
+/* a row of pictures for a turn. Uses plain loading, not decode(): Safari sometimes refuses decode() for many
+   pictures at once, and one refusal must not stop the whole turn. Resolves to the pictures that arrived. */
+function loadFrames(urls) {
+  return Promise.all(urls.map((u) => new Promise((done) => {
+    const im = new Image();
+    let again = true;
+    im.onload = () => done(im);
+    im.onerror = () => { if (again) { again = false; im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; } else done(null); };
+    im.src = u;
+  }))).then((all) => all.filter(Boolean));
+}
+window.VYFORO = { loadClip, loadFrames, PHONE, SAVE, reduceMotion };
 const afterLoad = (fn) => { if (document.readyState === 'complete') fn(); else window.addEventListener('load', fn, { once: true }); };
 
 if (!reduceMotion && !SAVE && 'IntersectionObserver' in window) {
@@ -60,6 +76,7 @@ if (!reduceMotion && !SAVE && 'IntersectionObserver' in window) {
     const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadClip(e.target); near.unobserve(e.target); } }), { rootMargin: '300px 0px' });
     const seen = new IntersectionObserver((es) => es.forEach((e) => {
       const v = e.target;
+      v.dataset.seen = e.isIntersecting ? '1' : '';
       if (e.isIntersecting) {
         if (v.hasAttribute('data-once') && v.ended) v.currentTime = 0;
         loadClip(v).play().catch(() => {});
@@ -71,6 +88,9 @@ if (!reduceMotion && !SAVE && 'IntersectionObserver' in window) {
       v.addEventListener('playing', () => v.classList.add('ready'), { once: true });
       near.observe(v); seen.observe(v);
     });
+    // iPhones in Low Power Mode refuse clips that start by themselves, but allow them after a tap
+    const wake = () => document.querySelectorAll('.clip video').forEach((v) => { if (v.dataset.seen && v.paused && !v.ended) v.play().catch(() => {}); });
+    ['touchend', 'click'].forEach((ev) => document.addEventListener(ev, wake, { passive: true }));
   });
 }
 
@@ -233,3 +253,30 @@ document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = Stri
   });
   window.addEventListener('pageshow', (e) => { if (e.persisted) veil.classList.remove('leaving', 'arriving', 'go'); });
 })();
+
+/* ---- checking a phone from afar: add ?test=1 to any address and send a screenshot of the box ---- */
+if (new URLSearchParams(location.search).get('test') === '1') {
+  const box = document.createElement('pre');
+  box.style.cssText = 'position:fixed;z-index:99;left:8px;right:8px;top:72px;margin:0;padding:10px;background:rgba(0,0,0,.88);color:#fff;font:12px/1.45 monospace;white-space:pre-wrap;border:1px solid #E4572E;pointer-events:none';
+  document.body.appendChild(box);
+  const errs = [];
+  window.addEventListener('error', (e) => errs.push(e.message || 'file: ' + (e.target.src || e.target.href || '').split('/').pop()), true);
+  window.addEventListener('unhandledrejection', (e) => errs.push(String(e.reason)));
+  let touch = '-';
+  ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach((ev) => window.addEventListener(ev, (e) => { touch = ev + ' ' + Math.round(e.clientX) + ',' + Math.round(e.clientY); }, { passive: true }));
+  let auto = '...';
+  const t = document.createElement('video'); t.muted = true; t.playsInline = true;
+  const some = document.querySelector('.clip video[data-src]');
+  if (some) { t.src = some.dataset.srcM || some.dataset.src; t.play().then(() => { auto = 'yes'; t.pause(); }).catch((e) => { auto = 'NO: ' + e.name; }); }
+  setInterval(() => {
+    const T = window.VYFORO.turnState ? window.VYFORO.turnState() : null;
+    box.textContent = 'VYFORO test ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio
+      + '\nreduce motion: ' + (reduceMotion ? 'ON' : 'off') + '   save data: ' + (SAVE ? 'ON' : 'off')
+      + '\nclips may start alone: ' + auto
+      + '\nclips: ' + ([...document.querySelectorAll('.clip video')].map((v) => (v.src ? v.src.split('/').pop().split('?')[0] : 'waiting') + ' ' + (v.error ? 'ERROR ' + v.error.code : v.paused ? 'paused' : 'playing') + ' r' + v.readyState).join(', ') || 'none')
+      + (T ? '\nturn: ' + T : '')
+      + '\ntouch: ' + touch
+      + '\nerrors: ' + (errs.slice(-3).join(' | ') || 'none')
+      + '\n' + navigator.userAgent.replace(/^Mozilla\/5.0 /, '');
+  }, 400);
+}
