@@ -74,7 +74,7 @@ if (!reduceMotion && !SAVE && 'IntersectionObserver' in window) {
   });
 }
 
-/* ---- the gate: the clip between the rocks to the lake, then the shop ---- */
+/* ---- the gate: the flight over the ridge to the lake, then the shop ---- */
 const gate = document.querySelector('.gate');
 if (gate) {
   const pass = gate.querySelector('video[data-pass]');

@@ -30,7 +30,7 @@ VIDEO = {
     'assets/video/turn-f.mp4': dict(w=1248, crf=22, m=(1248, .5), mw=720),
     'assets/video/turn-m.mp4': dict(w=1248, crf=22, m=(1248, .5), mw=720),
     # crop = (scale, left, top): zoom in so the shop's lake lines up with the last frame of pass.mp4
-    'assets/video/shop-bg.mp4': dict(w=1920, crf=24, crop=(1.045, 0.012, 0.03), poster=True),
+    'assets/video/shop-bg.mp4': dict(w=1920, crf=24, crop=(1.06, 0.0295, 0.0314), poster=True),
 }
 
 

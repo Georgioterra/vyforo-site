@@ -8,7 +8,7 @@ English pages are at the root, Romanian pages in `ro/` with the same file names.
 
 ## Pages
 
-- `index.html`: home, with the clip between the rocks to the lake that leads into the shop
+- `index.html`: home, with the flight over the ridge to the lake that leads into the shop
 - `shop.html`: the mannequin viewer
 - `backpack.html`: the first product, the 20-liter backpack
 - `story.html`, `journal.html`, `contact.html`, `404.html`
