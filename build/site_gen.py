@@ -12,6 +12,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+# the Google Apps Script web app that receives the questionnaire (build/survey_sheet.gs); empty until it is set up
+SURVEY_ENDPOINT = ''
+
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '')
 
 T = {
@@ -659,6 +662,39 @@ class Page:
 ''' + self.foot()
         self.write('about.html', html)
 
+    def survey(self):
+        """The questionnaire for people who go to the mountains (Romanian only, not in the menu)."""
+        a = self.a
+        html = f'''<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chestionar · VYFORO</title>
+<meta name="description" content="Ajută-ne să facem echipament de munte mai bun: 10 pagini scurte despre ce te-a încurcat, ce ți-a lipsit și ce iei cu tine.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Chestionar VYFORO">
+<meta property="og:description" content="Ajută-ne să facem echipament de munte mai bun. Cam 7 minute.">
+<meta property="og:image" content="{a('assets/img/panorama.jpg')}">
+<meta name="theme-color" content="#13161A">
+<link rel="icon" href="{a('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{a('apple-touch-icon.png')}">
+{font_links(self.up)}
+<link rel="stylesheet" href="{a('assets/css/site.css')}">
+<link rel="stylesheet" href="{a('assets/css/survey.css')}">
+</head>
+<body>
+<main class="sv" id="survey" data-endpoint="{SURVEY_ENDPOINT}">
+<div class="sv-top"><div class="wrap"><a href="index.html"><img src="{a('assets/img/vyforo-logo-white.svg')}" alt="VYFORO, prima pagină" width="150" height="22"></a><span class="sv-count" aria-live="polite"></span></div><div class="sv-bar" aria-hidden="true"><i></i></div></div>
+<div class="sv-stage"><noscript><p class="sv-intro">Chestionarul are nevoie de JavaScript ca să funcționeze.</p></noscript></div>
+<input class="hp" id="sv-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+</main>
+<script src="{a('assets/js/survey.js')}" defer></script>
+</body>
+</html>
+'''
+        self.write('chestionar.html', html)
+
     def moved(self, old, new):
         """An old address that sends visitors (and search engines) to the page that replaced it."""
         t = self.t
@@ -828,5 +864,7 @@ for lang in ('en', 'ro'):
     p = Page(lang)
     p.index(); p.backpack(); p.founder(); p.expeditions(); p.about(); p.contact(); p.shop()
     p.moved('story.html', 'founder.html'); p.moved('journal.html', 'expeditions.html')
+Page('ro').survey()
+Page('en').moved('chestionar.html', 'ro/chestionar.html')
 Page('ro').notfound()
 print('Site built: 14 pages in English and Romanian, plus 4 old addresses that forward.')
