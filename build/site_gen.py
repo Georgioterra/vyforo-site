@@ -45,17 +45,17 @@ T = {
          ('journal-pines.jpg', 'Dwarf pines on a slope with a valley and peaks behind', 'Through the pines'),
          ('journal-above.jpg', 'A wide view over ridges and lakes from a summit under low clouds', 'Above the valley')],
   # home
-  home_title='VYFORO · Beyond the elements', home_desc='VYFORO is an outdoor gear brand born in the Romanian mountains. The first product, a 20-liter backpack, is in development.',
-  kicker='Born in the Romanian mountains', h1_hidden='VYFORO, beyond the elements', enter='Enter the shop', read_story='About us', cue='Scroll for the idea', tab_ex='Expeditions', tab_about='About us',
+  motto='Only forward.', count='of 12 peaks', home_title='VYFORO · Only forward', home_desc='VYFORO is an outdoor gear brand born in the Romanian mountains. The first product, a 20-liter backpack, is in development.',
+  kicker='Born in the Romanian mountains', h1_hidden='VYFORO. Only forward.', enter='Enter the shop', read_story='About us', cue='Scroll for the idea', tab_ex='Expeditions', tab_about='About us',
   idea='The idea', idea_h='The elements are the weather. And the limits inside you.',
   idea_p='Blizzard, wind and ice are the first elements. Doubt and the comfort zone are the second. VYFORO is for the people who go beyond both, and keep moving.',
   principles=[('Practical first', 'Gear that works on a real trail comes before any look.'), ('Tested on the ridge', 'Every prototype climbs before it reaches you.'), ('Good looking', 'Minimal, modern lines. Nothing added for show.')],
-  pano_alt='Black and white view over mountain ridges and lakes under a low cloud ceiling', pano_label='Beyond the elements',
+  pano_alt='Black and white view over mountain ridges and lakes under a low cloud ceiling', pano_label='Only forward',
   range='The range', range_h='One pack first. The rest follows.', tag_first='First product · In development', pack_name='The 20-liter backpack',
   pack_p='A medium-sized, practical pack with plenty of space. Materials, weight and price will be shared before launch.', see_pack='See the backpack', planned_h='Planned next',
   story='The founder', story_h='From the ridge to the brand.', story_teaser='VYFORO started on the trails of Retezat, with George. His story, from the first idea to the first backpack.', full_story='The founder’s story',
   journal='Expeditions', journal_h='We climb to test.', open_journal='See the expeditions',
-  ex_p='We have set out to climb the best-known peaks in Romania, then in Europe. Every expedition tests the gear and ends up here: the route, the weather and what worked.',
+  ex_p='We have set out to climb 12 of the best-known peaks in Romania, then in Europe. Every expedition tests the gear and ends up here: the route, the weather and what worked.',
   ex_first='The first report goes up after the first expedition.', ex_photos='On the trail so far',
   winter='Winter', winter_h='When the trail turns white.',
   winter_p='The same mountains, a harder season. Wind on the ridge, deep snow and short days. We are preparing gear for winter too: ski touring, snowboarding and winter hikes are in the plan from the start.',
@@ -84,7 +84,7 @@ T = {
   st_next_h='What comes next', st_next='The Moldoveanu and Negoiu peaks, in winter, to capture the sunrise, which is spectacular.',
   follow='Follow the launch',
   # journal
-  jr_title='Expeditions · VYFORO', jr_desc='The VYFORO peaks project: expeditions that test the gear, in Romania and then in Europe.', jr_lead='We have set out to climb the best-known peaks in Romania, then in Europe. Every expedition tests the gear and ends up here.',
+  jr_title='Expeditions · VYFORO', jr_desc='VYFORO 12, the peaks project: expeditions that test the gear, in Romania and then in Europe.', jr_lead='We have set out to climb 12 of the best-known peaks in Romania, then in Europe. Every expedition tests the gear and ends up here.',
   rp_h='What a report holds', rp_items=[('Date and route', 'Where we went, when, and how long it took.'), ('Weather', 'Wind, temperature, rain or snow on the way up.'), ('Gear', 'What we carried and wore.'), ('How it held up', 'What worked, what did not, and what we change.')],
   rp_sig='Reports are signed by the founder, who leads the expeditions.',
   # about
@@ -144,17 +144,17 @@ T = {
          ('journal-lake-camp.jpg', 'Un lac albastru de munte, cu corturi pe mal', 'Lacul de sub creastă'),
          ('journal-pines.jpg', 'Jnepeni pe o pantă, cu o vale și vârfuri în spate', 'Printre jnepeni'),
          ('journal-above.jpg', 'Priveliște largă peste creste și lacuri, de pe un vârf, sub nori joși', 'Deasupra văii')],
-  home_title='VYFORO · Beyond the elements', home_desc='VYFORO este un brand de echipament outdoor născut în munții României. Primul produs, un rucsac de 20 de litri, este în dezvoltare.',
-  kicker='Născut în munții României', h1_hidden='VYFORO, beyond the elements', enter='Intră în magazin', read_story='Despre noi', cue='Derulează pentru idee', tab_ex='Expediții', tab_about='Despre noi',
+  motto='Doar înainte.', count='din 12 vârfuri', home_title='VYFORO · Doar înainte', home_desc='VYFORO este un brand de echipament outdoor născut în munții României. Primul produs, un rucsac de 20 de litri, este în dezvoltare.',
+  kicker='Născut în munții României', h1_hidden='VYFORO. Doar înainte.', enter='Intră în magazin', read_story='Despre noi', cue='Derulează pentru idee', tab_ex='Expediții', tab_about='Despre noi',
   idea='Ideea', idea_h='Elementele sunt vremea. Și limitele din tine.',
   idea_p='Viscolul, vântul și gheața sunt primele elemente. Îndoiala și zona de confort sunt celelalte. VYFORO este pentru cei care trec dincolo de amândouă și merg mai departe.',
   principles=[('Practic, înainte de toate', 'Echipament care funcționează pe un traseu adevărat, înaintea oricărui look.'), ('Testat pe creste', 'Fiecare prototip urcă înainte să ajungă la tine.'), ('Arată bine', 'Linii minimaliste și moderne. Nimic adăugat de dragul aparenței.')],
-  pano_alt='Priveliște alb-negru peste creste și lacuri de munte, sub un plafon jos de nori', pano_label='Beyond the elements',
+  pano_alt='Priveliște alb-negru peste creste și lacuri de munte, sub un plafon jos de nori', pano_label='Doar înainte',
   range='Gama', range_h='Întâi un rucsac. Restul urmează.', tag_first='Primul produs · În dezvoltare', pack_name='Rucsacul de 20 de litri',
   pack_p='Un rucsac practic, de mărime medie, cu mult spațiu. Materialele, greutatea și prețul vor fi anunțate înainte de lansare.', see_pack='Vezi rucsacul', planned_h='Urmează',
   story='Fondatorul', story_h='De pe creastă, până la brand.', story_teaser='VYFORO a pornit pe traseele din Retezat, cu George. Povestea lui, de la prima idee la primul rucsac.', full_story='Povestea fondatorului',
   journal='Expediții', journal_h='Urcăm ca să testăm.', open_journal='Vezi expedițiile',
-  ex_p='Ne-am propus să urcăm cele mai cunoscute vârfuri din România și din Europa. Fiecare expediție testează echipamentul și ajunge aici: traseul, vremea și ce a funcționat.',
+  ex_p='Ne-am propus să urcăm 12 dintre cele mai cunoscute vârfuri din România și din Europa. Fiecare expediție testează echipamentul și ajunge aici: traseul, vremea și ce a funcționat.',
   ex_first='Primul raport apare după prima expediție.', ex_photos='Pe trasee, până acum',
   winter='Iarna', winter_h='Când traseul devine alb.',
   winter_p='Aceiași munți, într-un anotimp mai greu. Vânt pe creastă, zăpadă mare și zile scurte. Pregătim echipament și pentru iarnă: ture de schi, snowboard și drumeții pe zăpadă sunt în plan de la început.',
@@ -180,7 +180,7 @@ T = {
   st_name_h='Numele', st_name='Numele s-a născut în cea mai friguroasă seară petrecută pe munte cu cortul. Întrebarea este: merită să dormi în frig? Să te încălzești seara la un ceai și o supă? Să simți gustul mâncării ca și cum nu l-ai mai simțit vreodată? Da! A fost momentul când am simțit că lucrurile mărunte pot fi atât de însemnate. A meritat fiecare moment de frig, de stocat provizii de mâncare ca să ajungă. Atunci simți că trăiești cu adevărat!',
   st_next_h='Ce urmează', st_next='Vârfurile Moldoveanu și Negoiu, în perioada de iarnă, pentru a surprinde răsăritul, care este spectaculos.',
   follow='Urmărește lansarea',
-  jr_title='Expediții · VYFORO', jr_desc='Proiectul vârfurilor VYFORO: expediții care testează echipamentul, în România și apoi în Europa.', jr_lead='Ne-am propus să urcăm cele mai cunoscute vârfuri din România și din Europa. Fiecare expediție testează echipamentul și ajunge aici.',
+  jr_title='Expediții · VYFORO', jr_desc='VYFORO 12, proiectul vârfurilor: expediții care testează echipamentul, în România și apoi în Europa.', jr_lead='Ne-am propus să urcăm 12 dintre cele mai cunoscute vârfuri din România și din Europa. Fiecare expediție testează echipamentul și ajunge aici.',
   rp_h='Ce cuprinde un raport', rp_items=[('Data și traseul', 'Unde am mers, când și cât ne-a luat.'), ('Vremea', 'Vântul, temperatura, ploaia sau zăpada pe drum.'), ('Echipamentul', 'Ce am purtat și ce am avut în rucsac.'), ('Cum a rezistat', 'Ce a funcționat, ce nu și ce schimbăm.')],
   rp_sig='Rapoartele sunt semnate de fondator, care conduce expedițiile.',
   ab_title='Despre noi · VYFORO', ab_desc='VYFORO face echipament outdoor și îl testează acolo unde a fost gândit: pe creste.', ab_eyebrow='Despre noi', ab_h='Echipament testat acolo unde a fost gândit.',
@@ -300,7 +300,7 @@ class Page:
         return f'''<footer class="site-footer">
 <div class="wrap">
 <div class="row">
-<div><a class="brand" href="index.html"><img src="{self.a('assets/img/vyforo-logo-white.svg')}" alt="{t['home_alt']}" width="178" height="26"></a><p class="tagline">Beyond the elements.</p></div>
+<div><a class="brand" href="index.html"><img src="{self.a('assets/img/vyforo-logo-white.svg')}" alt="{t['home_alt']}" width="178" height="26"></a><p class="tagline">{t['motto']}</p></div>
 <nav aria-label="Footer">{links}</nav>
 </div>
 <p class="fine">© <span data-year>2026</span> VYFORO · {t['foot_fine']}</p>
@@ -405,7 +405,7 @@ class Page:
 
 <section class="pano" aria-label="{t['pano_label']}">
 <img src="{a('assets/img/panorama-bw.jpg')}" alt="{t['pano_alt']}" width="1920" height="820" loading="lazy">
-<div class="wrap"><p class="display" lang="en">Beyond the elements.</p></div>
+<div class="wrap"><p class="display">{t['motto']}</p></div>
 </section>
 
 <section class="band winter" id="winter" data-rail-name="{t['winter']}">
@@ -455,9 +455,10 @@ class Page:
 
 <section class="band alt" id="expeditions" data-rail-name="{t['journal']}">
 <div class="wrap">
-<p class="eyebrow">{t['journal']}</p>
+<p class="eyebrow">{t['journal']} · VYFORO 12</p>
 <h2 style="margin-top:24px">{t['journal_h']}</h2>
 <p class="lead" style="margin-top:24px">{t['ex_p']}</p>
+<p class="peak-count"><b>0</b> {t['count']}</p>
 <p class="ex-first">{t['ex_first']}</p>
 {self.cards(3)}
 <a class="btn ghost" href="expeditions.html" style="margin-top:40px">{t['open_journal']}</a>
@@ -560,7 +561,7 @@ class Page:
         items = ''.join(f'<figure><img src="{self.a("assets/img/" + i)}" alt="{al}" width="840" height="680" loading="lazy"><figcaption>{ti}</figcaption></figure>' for i, al, ti in t['cards'][:10])
         return f'''<section class="depth" id="depth">
 <div class="depth-stage">
-<div class="depth-title"><p class="eyebrow">{t['journal']}</p><h1>{t['journal_h']}</h1><p class="lead">{t['jr_lead']}</p><p class="depth-hint">{t['jr_scroll']}</p></div>
+<div class="depth-title"><p class="eyebrow">{t['journal']} · VYFORO 12</p><h1>{t['journal_h']}</h1><p class="lead">{t['jr_lead']}</p><p class="depth-hint">{t['jr_scroll']}</p></div>
 <div class="depth-cam">{items}</div>
 </div>
 </section>'''
@@ -624,8 +625,9 @@ class Page:
 {self.depth()}
 <section class="band alt">
 <div class="wrap">
-<p class="eyebrow">{t['ex_first']}</p>
-<h2 style="margin-top:24px">{t['rp_h']}</h2>
+<p class="peak-count"><b>0</b> {t['count']}</p>
+<p class="ex-first" style="margin-bottom:64px">{t['ex_first']}</p>
+<h2>{t['rp_h']}</h2>
 <ul class="principles four">{items}</ul>
 <p class="ex-first">{t['rp_sig']}</p>
 </div>

@@ -678,3 +678,7 @@ dialog.viewer::backdrop { background: rgba(10, 12, 15, .7); }
   .founder-open, .founder-work { grid-template-columns: minmax(0, 1fr); }
   .peaks { gap: 12px; }
 }
+
+/* VYFORO 12: how many peaks are done (the number is in build/site_gen.py) */
+.peak-count { margin-top: 32px; font: 600 clamp(26px, 3vw, 36px)/1 var(--display); font-stretch: var(--display-w); text-transform: uppercase; }
+.peak-count b { margin-right: 6px; color: var(--ember); font-size: 2em; }
