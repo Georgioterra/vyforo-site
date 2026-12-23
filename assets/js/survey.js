@@ -110,10 +110,11 @@
   const count = root.querySelector('.sv-count');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let answers = {}, sent = false;
+  let answers = {}, sent = false, resume = -1;  // resume: the page reached last time
   let at = -1;  // -1: the welcome page, STEPS.length: the thank-you page
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.answers) { answers = s.answers; at = Math.min(s.at ?? -1, STEPS.length - 1); if (s.sent) { sent = true; at = STEPS.length; } } } catch (e) { /* a private window: nothing kept */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ answers, at, sent })); } catch (e) { /* ignore */ } };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.answers) { answers = s.answers; resume = Math.min(s.at ?? -1, STEPS.length - 1); if (s.sent) { sent = true; at = STEPS.length; } } } catch (e) { /* a private window: nothing kept */ }
+  // it always opens on the welcome page, which offers to go on from the page reached last time
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ answers, at: resume, sent })); } catch (e) { /* ignore */ } };
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const btn = (cls, text, onClick) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', onClick); return b; };
@@ -243,7 +244,12 @@
       const facts = el('ul', 'sv-facts');
       for (const t of ['10 pagini scurte, cam 7 minute', 'Toate întrebările sunt opționale', 'Sub fiecare întrebare ai idei de unde să începi', 'Răspunsurile rămân salvate dacă închizi pagina', 'La final te așteaptă o invitație']) facts.append(el('li', '', t));
       p.append(facts);
-      p.append(nav(null, 'Începem', () => go(0)));
+      if (resume > 0) {
+        p.append(el('p', 'sv-help', `Ai început deja și ai ajuns la pagina ${resume + 1}. Răspunsurile tale sunt păstrate.`));
+        const n = nav(null, 'Continuă', () => go(resume));
+        n.prepend(btn('btn ghost', 'De la început', () => { answers = {}; go(0); }));
+        p.append(n);
+      } else p.append(nav(null, 'Începem', () => go(0)));
       return p;
     }
     if (at >= STEPS.length) {
@@ -254,7 +260,7 @@
       if ((answers.expeditie || '').startsWith('Da')) p.append(el('p', 'sv-intro', answers.email ? 'Și ne vedem pe creastă. Te anunț când stabilim prima tură.' : 'Și ne vedem pe creastă. Scrie-mi, ca să știu cum te anunț când stabilim prima tură.'));
       const a = el('a', 'btn', 'Vezi site-ul VYFORO'); a.href = 'index.html';
       // a phone passed to someone else: a fresh, empty questionnaire
-      const again = btn('btn ghost', 'Completează din nou', () => { answers = {}; sent = false; try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } go(-1); });
+      const again = btn('btn ghost', 'Completează din nou', () => { answers = {}; sent = false; resume = -1; try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } go(-1); });
       const n = el('div', 'sv-nav'); n.append(again, a); p.append(n);
       return p;
     }
@@ -293,9 +299,9 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (old) p.focus({ preventScroll: true });
   }
-  function go(n) { const dir = n > at ? 1 : -1; at = n; save(); if (history.state?.sv !== at) history.pushState({ sv: at }, ''); render(dir); }
+  function go(n) { const dir = n > at ? 1 : -1; at = n; if (at >= 0) resume = Math.min(at, STEPS.length - 1); save(); if (history.state?.sv !== at) history.pushState({ sv: at }, ''); render(dir); }
   function next() { go(at + 1); }
-  window.addEventListener('popstate', (e) => { if (e.state && typeof e.state.sv === 'number' && at < STEPS.length) { const dir = e.state.sv > at ? 1 : -1; at = e.state.sv; save(); render(dir); } });
+  window.addEventListener('popstate', (e) => { if (e.state && typeof e.state.sv === 'number' && at < STEPS.length) { const dir = e.state.sv > at ? 1 : -1; at = e.state.sv; if (at >= 0) resume = at; save(); render(dir); } });
 
   async function send(msg) {
     const hp = document.getElementById('sv-hp');
