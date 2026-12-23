@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  // kind: one (pick one), many (pick several, max to limit), text (with starters), line (one line), email, yesno
+  // kind: one (pick one), many (pick several, max to limit), text (with starters), line (one line), email, contact (email or phone), yesno
   const STEPS = [
     {
       title: 'Tu, pe munte',
@@ -74,22 +74,29 @@
       ],
     },
     {
-      title: 'Vârfurile',
-      intro: 'Ne-am propus să urcăm vârfuri cunoscute din România și din Europa și să testăm echipamentul acolo.',
-      q: [
-        { id: 'varfuri', kind: 'text', label: 'Ce vârfuri ne recomanzi?', starters: ['Moldoveanu, pentru că…', 'Neapărat… iarna', 'Cel mai frumos traseu pe care l-am făcut…', 'În Europa aș începe cu…'] },
-      ],
-    },
-    {
-      title: 'La final',
-      intro: 'Toate sunt opționale. Le folosim doar pentru mărimi și ca să te întrebăm, dacă vrei, despre teste.',
+      title: 'Despre tine',
+      intro: 'Ne ajută la mărimi și la teste. Mai e o singură pagină după asta, cea la care țin cel mai mult.',
       q: [
         { id: 'croiala', kind: 'one', label: 'Ce croială ți se potrivește?', options: ['Femei', 'Bărbați', 'Oricare'] },
         { id: 'marime', kind: 'one', label: 'Ce mărime porți la geci?', options: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
         { id: 'prototip', kind: 'yesno', label: 'Ai vrea să testezi prototipuri VYFORO pe munte?' },
-        { id: 'nume', kind: 'line', label: 'Prenumele tău', placeholder: 'Poți lăsa gol' },
-        { id: 'email', kind: 'email', label: 'Emailul, dacă vrei să te contactăm', placeholder: 'nume@exemplu.ro' },
         { id: 'altceva', kind: 'text', short: true, label: 'Mai vrei să ne spui ceva?', starters: ['Mi-ar plăcea ca VYFORO să…', 'Un sfat de la mine…'] },
+      ],
+    },
+    {
+      title: 'Hai cu mine pe creastă',
+      eyebrow: 'VYFORO 12',
+      photo: true,
+      intro: 'VYFORO 12 înseamnă 12 vârfuri, în România și în Europa. Începem cu Moldoveanu și Negoiu, iarna, pentru răsărit.',
+      letter: ['În august am plecat în Retezat cu un singur prieten. Pe traseu am cunoscut o gașcă din alt oraș și am urcat mai departe împreună.', 'De data asta aș vrea să pornim împreună de la început. Nu trebuie să vii la toate 12. Alegi un vârf pe măsura ta, iar la turele grele mergem doar cu ghid.'],
+      sign: 'George',
+      q: [
+        { id: 'expeditie', kind: 'one', label: 'Vii?', options: ['Da, contează pe mine', 'Da, la o tură pe măsura mea', 'Poate, vreau întâi detalii', 'Nu acum, dar vă urmăresc'] },
+        { id: 'expeditie_unde', kind: 'many', label: 'Unde ai merge?', help: 'Alege tot ce te tentează.', options: ['Moldoveanu, iarna', 'Negoiu, iarna', 'Un vârf din țară, vara', 'Un vârf din afara țării', 'Oriunde, doar să fie gașcă bună'] },
+        { id: 'expeditie_iarna', kind: 'one', label: 'Ce experiență ai pe munte iarna?', help: 'Orice răspuns e bun. Ne ajută să alegem tura potrivită.', options: ['Niciuna încă', 'Drumeții pe zăpadă', 'Am mers cu colțari și piolet', 'Merg des iarna'] },
+        { id: 'varfuri', kind: 'text', short: true, label: 'Ce vârf ai pune tu pe listă?', starters: ['Neapărat… iarna', 'Cel mai frumos traseu pe care l-am făcut…', 'În Europa aș începe cu…'] },
+        { id: 'nume', kind: 'line', label: 'Numele tău', placeholder: 'Ca să știu cine vine' },
+        { id: 'email', kind: 'contact', label: 'Email sau telefon', help: 'Opțional. Îl folosim doar pentru expediții și pentru testele de echipament.', placeholder: 'Ca să te anunț când pornim' },
       ],
     },
   ];
@@ -183,7 +190,7 @@
     const i = el('input', 'sv-line');
     i.id = 'sv-' + q.id;
     i.type = q.kind === 'email' ? 'email' : 'text';
-    if (q.kind === 'email') { i.autocomplete = 'email'; i.inputMode = 'email'; } else i.autocomplete = 'given-name';
+    if (q.kind === 'email') { i.autocomplete = 'email'; i.inputMode = 'email'; } else i.autocomplete = q.kind === 'contact' ? 'on' : 'name';
     i.placeholder = q.placeholder || '';
     i.value = answers[q.id] || '';
     i.addEventListener('input', () => { answers[q.id] = i.value.trim(); save(); });
@@ -205,12 +212,12 @@
   function question(q) {
     const f = el('div', 'sv-q');
     const id = 'sv-' + q.id;
-    const isField = q.kind === 'text' || q.kind === 'line' || q.kind === 'email';
+    const isField = ['text', 'line', 'email', 'contact'].includes(q.kind);
     const lab = el(isField ? 'label' : 'p', 'sv-label', q.label);
     if (isField) lab.htmlFor = id; else lab.id = id + '-l';
     f.append(lab);
     if (q.help) f.append(el('p', 'sv-help', q.help));
-    const parts = q.kind === 'text' ? textQ(q) : (q.kind === 'line' || q.kind === 'email') ? inputQ(q) : q.kind === 'yesno' ? yesno(q) : choice(q);
+    const parts = q.kind === 'text' ? textQ(q) : ['line', 'email', 'contact'].includes(q.kind) ? inputQ(q) : q.kind === 'yesno' ? yesno(q) : choice(q);
     if (!isField) parts[0].setAttribute('aria-labelledby', id + '-l');
     f.append(...parts);
     return f;
@@ -234,7 +241,7 @@
       p.append(el('h1', 'sv-h', 'Ajută-ne să facem echipament mai bun.'));
       p.append(el('p', 'sv-intro', 'Vrem să pornim de la ce trăiesc oamenii pe munte, nu de la ce credem noi. Spune-ne ce te-a încurcat, ce ți-a lipsit și ce iei cu tine.'));
       const facts = el('ul', 'sv-facts');
-      for (const t of ['10 pagini scurte, cam 7 minute', 'Toate întrebările sunt opționale', 'Sub fiecare întrebare ai idei de unde să începi', 'Răspunsurile rămân salvate dacă închizi pagina']) facts.append(el('li', '', t));
+      for (const t of ['10 pagini scurte, cam 7 minute', 'Toate întrebările sunt opționale', 'Sub fiecare întrebare ai idei de unde să începi', 'Răspunsurile rămân salvate dacă închizi pagina', 'La final te așteaptă o invitație']) facts.append(el('li', '', t));
       p.append(facts);
       p.append(nav(null, 'Începem', () => go(0)));
       return p;
@@ -243,7 +250,8 @@
       p.classList.add('sv-welcome');
       p.append(el('p', 'eyebrow', 'Gata'));
       p.append(el('h1', 'sv-h', 'Mulțumim. Chiar contează.'));
-      p.append(el('p', 'sv-intro', 'Citim fiecare răspuns. Din ele pornim primul rucsac și ce urmează după el. Dacă ne-ai lăsat emailul, îți scriem când avem un prototip de testat.'));
+      p.append(el('p', 'sv-intro', 'Citim fiecare răspuns. Din ele pornim primul rucsac și ce urmează după el.'));
+      if ((answers.expeditie || '').startsWith('Da')) p.append(el('p', 'sv-intro', answers.email ? 'Și ne vedem pe creastă. Te anunț când stabilim prima tură.' : 'Și ne vedem pe creastă. Scrie-mi, ca să știu cum te anunț când stabilim prima tură.'));
       const a = el('a', 'btn', 'Vezi site-ul VYFORO'); a.href = 'index.html';
       // a phone passed to someone else: a fresh, empty questionnaire
       const again = btn('btn ghost', 'Completează din nou', () => { answers = {}; sent = false; try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } go(-1); });
@@ -251,9 +259,20 @@
       return p;
     }
     const s = STEPS[at];
-    p.append(el('p', 'eyebrow', `${at + 1} · ${s.title}`));
+    if (s.photo && root.dataset.photo) {
+      const im = el('img', 'sv-photo'); im.src = root.dataset.photo; im.width = 900; im.height = 1200;
+      im.alt = 'George pe vârful Judele, lângă steagul României, cu creste și lacuri în spate';
+      p.append(im);
+    }
+    p.append(el('p', 'eyebrow', s.eyebrow || `${at + 1} · ${s.title}`));
     p.append(el('h1', 'sv-h', s.title));
     p.append(el('p', 'sv-intro', s.intro));
+    if (s.letter) {
+      const b = el('blockquote', 'sv-letter');
+      for (const t of s.letter) b.append(el('p', '', t));
+      b.append(el('footer', '', s.sign));
+      p.append(b);
+    }
     for (const q of s.q) p.append(question(q));
     const last = at === STEPS.length - 1;
     const msg = el('p', 'sv-msg'); msg.setAttribute('role', 'status');

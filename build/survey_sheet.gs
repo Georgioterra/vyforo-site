@@ -34,8 +34,11 @@ const COLUMNS = [
   ['croiala', 'Croială'],
   ['marime', 'Mărime geacă'],
   ['prototip', 'Testează prototipuri'],
-  ['nume', 'Prenume'],
-  ['email', 'Email'],
+  ['expeditie', 'Vine în expediție'],
+  ['expeditie_unde', 'Unde ar merge'],
+  ['expeditie_iarna', 'Experiență iarna'],
+  ['nume', 'Nume'],
+  ['email', 'Email sau telefon'],
   ['altceva', 'Altceva'],
   ['limba', 'Limba paginii'],
 ];

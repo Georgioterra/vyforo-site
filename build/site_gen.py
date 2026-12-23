@@ -47,8 +47,8 @@ T = {
   # home
   motto='Only forward.', count='of 12 peaks', home_title='VYFORO · Only forward', home_desc='VYFORO is an outdoor gear brand born in the Romanian mountains. The first product, a 20-liter backpack, is in development.',
   kicker='Born in the Romanian mountains', h1_hidden='VYFORO. Only forward.', enter='Enter the shop', read_story='About us', cue='Scroll for the idea', tab_ex='Expeditions', tab_about='About us',
-  idea='The idea', idea_h='The elements are the weather. And the limits inside you.',
-  idea_p='Blizzard, wind and ice are the first elements. Doubt and the comfort zone are the second. VYFORO is for the people who go beyond both, and keep moving.',
+  idea='The idea', idea_h='The weather changes. The direction doesn’t.',
+  idea_p='Blizzards, wind and ice come and go. So does doubt. VYFORO is for the people who take the first step and keep going.',
   principles=[('Practical first', 'Gear that works on a real trail comes before any look.'), ('Tested on the ridge', 'Every prototype climbs before it reaches you.'), ('Good looking', 'Minimal, modern lines. Nothing added for show.')],
   pano_alt='Black and white view over mountain ridges and lakes under a low cloud ceiling', pano_label='Only forward',
   range='The range', range_h='One pack first. The rest follows.', tag_first='First product · In development', pack_name='The 20-liter backpack',
@@ -146,8 +146,8 @@ T = {
          ('journal-above.jpg', 'Priveliște largă peste creste și lacuri, de pe un vârf, sub nori joși', 'Deasupra văii')],
   motto='Doar înainte.', count='din 12 vârfuri', home_title='VYFORO · Doar înainte', home_desc='VYFORO este un brand de echipament outdoor născut în munții României. Primul produs, un rucsac de 20 de litri, este în dezvoltare.',
   kicker='Născut în munții României', h1_hidden='VYFORO. Doar înainte.', enter='Intră în magazin', read_story='Despre noi', cue='Derulează pentru idee', tab_ex='Expediții', tab_about='Despre noi',
-  idea='Ideea', idea_h='Elementele sunt vremea. Și limitele din tine.',
-  idea_p='Viscolul, vântul și gheața sunt primele elemente. Îndoiala și zona de confort sunt celelalte. VYFORO este pentru cei care trec dincolo de amândouă și merg mai departe.',
+  idea='Ideea', idea_h='Vremea se schimbă. Direcția, nu.',
+  idea_p='Viscolul, vântul și gheața vin și trec. La fel și îndoiala. VYFORO este pentru cei care fac primul pas și merg mai departe.',
   principles=[('Practic, înainte de toate', 'Echipament care funcționează pe un traseu adevărat, înaintea oricărui look.'), ('Testat pe creste', 'Fiecare prototip urcă înainte să ajungă la tine.'), ('Arată bine', 'Linii minimaliste și moderne. Nimic adăugat de dragul aparenței.')],
   pano_alt='Priveliște alb-negru peste creste și lacuri de munte, sub un plafon jos de nori', pano_label='Doar înainte',
   range='Gama', range_h='Întâi un rucsac. Restul urmează.', tag_first='Primul produs · În dezvoltare', pack_name='Rucsacul de 20 de litri',
@@ -713,7 +713,7 @@ class Page:
 <link rel="stylesheet" href="{a('assets/css/survey.css')}">
 </head>
 <body>
-<main class="sv" id="survey" data-endpoint="{SURVEY_ENDPOINT}">
+<main class="sv" id="survey" data-endpoint="{SURVEY_ENDPOINT}" data-photo="{a('assets/img/founder/judele.jpg')}">
 <div class="sv-top"><div class="wrap"><a href="index.html"><img src="{a('assets/img/vyforo-logo-white.svg')}" alt="VYFORO, prima pagină" width="150" height="22"></a><span class="sv-count" aria-live="polite"></span></div><div class="sv-bar" aria-hidden="true"><i></i></div></div>
 <div class="sv-stage"><noscript><p class="sv-intro">Chestionarul are nevoie de JavaScript ca să funcționeze.</p></noscript></div>
 <input class="hp" id="sv-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
