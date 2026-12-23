@@ -22,7 +22,7 @@
 .sv-note:empty { display: none; }
 
 /* the invitation, on the last page */
-.sv-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 24%; border-radius: 12px; margin-bottom: 14px; }
+.sv-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
 .sv-letter { margin: 14px 0 0; padding-left: 20px; border-left: 4px solid var(--ember); max-width: 620px; display: grid; gap: 12px; font-size: 18px; line-height: 1.65; }
 .sv-letter footer { font: 600 24px/1 var(--display); font-stretch: var(--display-w); }
 

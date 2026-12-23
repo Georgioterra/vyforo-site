@@ -260,8 +260,8 @@
     }
     const s = STEPS[at];
     if (s.photo && root.dataset.photo) {
-      const im = el('img', 'sv-photo'); im.src = root.dataset.photo; im.width = 900; im.height = 1200;
-      im.alt = 'George pe vârful Judele, lângă steagul României, cu creste și lacuri în spate';
+      const im = el('img', 'sv-photo'); im.src = root.dataset.photo; im.width = 1440; im.height = 900;
+      im.alt = 'George pe un traseu stâncos din Retezat, cu rucsacul în spate, un lac și creste în depărtare';
       p.append(im);
     }
     p.append(el('p', 'eyebrow', s.eyebrow || `${at + 1} · ${s.title}`));

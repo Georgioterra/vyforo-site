@@ -713,7 +713,7 @@ class Page:
 <link rel="stylesheet" href="{a('assets/css/survey.css')}">
 </head>
 <body>
-<main class="sv" id="survey" data-endpoint="{SURVEY_ENDPOINT}" data-photo="{a('assets/img/founder/judele.jpg')}">
+<main class="sv" id="survey" data-endpoint="{SURVEY_ENDPOINT}" data-photo="{a('assets/img/founder/invite.jpg')}">
 <div class="sv-top"><div class="wrap"><a href="index.html"><img src="{a('assets/img/vyforo-logo-white.svg')}" alt="VYFORO, prima pagină" width="150" height="22"></a><span class="sv-count" aria-live="polite"></span></div><div class="sv-bar" aria-hidden="true"><i></i></div></div>
 <div class="sv-stage"><noscript><p class="sv-intro">Chestionarul are nevoie de JavaScript ca să funcționeze.</p></noscript></div>
 <input class="hp" id="sv-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
