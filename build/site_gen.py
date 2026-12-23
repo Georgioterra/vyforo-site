@@ -24,7 +24,7 @@ T = {
   foot_fine='Born in the Romanian mountains',
   tba='To be announced', specs=('Volume', 'Weight', 'Material', 'Price'),
   planned=['Rain and wind jackets', 'Trekking pants', 'Boots: low, mid and high', 'Trekking poles', 'Balaclava', 'Thermo socks'],
-  quote=('Nothing to stop me, just nature and life itself pushing me further or breaking me down. One thing is certain: I always keep in motion.', 'Founder, VYFORO'),
+  quote=('Nothing in life is truly hard, only the first step to begin. And once you begin, you can’t stop. There is only one way, and that is forward.', 'Founder, VYFORO'),
   email_ph='Your email', email_label='Email address', notes_soon='Field notes coming soon', photo_soon='Concept · Product photo to come', photos_soon='Concept · Product photos to come',
   cards=[('journal-cairn-dusk.jpg', 'A small stack of stones on a rock in a mountain lake at dusk', 'Dusk at the lake'),
          ('journal-autumn-lake.jpg', 'Clear water over flat stones below a dark peak, with golden grass and morning sun', 'Autumn morning'),
@@ -53,7 +53,7 @@ T = {
   pano_alt='Black and white view over mountain ridges and lakes under a low cloud ceiling', pano_label='Beyond the elements',
   range='The range', range_h='One pack first. The rest follows.', tag_first='First product · In development', pack_name='The 20-liter backpack',
   pack_p='A medium-sized, practical pack with plenty of space. Materials, weight and price will be shared before launch.', see_pack='See the backpack', planned_h='Planned next',
-  story='The founder', story_h='From the ridge to the brand.', story_teaser='VYFORO started on the trails of Retezat and Moldoveanu, with George. His story, from the first idea to the first backpack.', full_story='The founder’s story',
+  story='The founder', story_h='From the ridge to the brand.', story_teaser='VYFORO started on the trails of Retezat, with George. His story, from the first idea to the first backpack.', full_story='The founder’s story',
   journal='Expeditions', journal_h='We climb to test.', open_journal='See the expeditions',
   ex_p='We have set out to climb the best-known peaks in Romania, then in Europe. Every expedition tests the gear and ends up here: the route, the weather and what worked.',
   ex_first='The first report goes up after the first expedition.', ex_photos='On the trail so far',
@@ -69,16 +69,19 @@ T = {
   bp_fine='Specifications and price will be published once the manufacturer is confirmed.', notify_h='Get notified at launch.', notify_p='One email when the backpack is ready. No newsletter spam.', notify_btn='Notify me', rest_h='The rest of the range.',
   hiker_alt='A hiker with a dark daypack among granite boulders and dwarf pines, a sunlit peak ahead', hiker_cap='A day on the ridge: the kind of day the pack is made for.',
   # story
-  st_title='The founder · VYFORO', st_desc='George, the founder of VYFORO: how the idea started on the trails of Retezat and Moldoveanu, and what "beyond the elements" means to him.',
-  st_alt='A stack of flat stones on the shore of a mountain lake in fog',
-  st_p=['VYFORO started on the trails of the Romanian mountains: Retezat, Moldoveanu and others. Hiking there gave me the idea to build a concept around the mountains, and the name came with it.',
-        'To me, VYFORO sounds like blizzards and storms. It feels strong, hard and imposing. That is the feeling the brand is built on.'],
-  founder_alt='The founder on a muddy trail in fog, in an orange jacket and face mask, with a mountain hut behind', founder_cap='On the trail, in the fog.',
-  st_h2a='Beyond the elements',
-  st_p2=['The first elements are the weather: wind, rain, snow and ice. The second are inside you: doubt, habit and the comfort zone. VYFORO is for people who go beyond both.',
-         'It is for people who live connected to technology and still need nature. People who disconnect to reconnect, and who choose the harder way up on purpose.'],
-  pano2_alt='A wide view over ridges and lakes from a summit under low clouds', st_h2b='Step by step',
-  st_p3='I never asked for anything and made everything myself. That is how VYFORO started too: one idea and a long way up. The first product is a 20-liter backpack. The rest of the range follows one piece at a time.',
+  st_title='The founder · VYFORO', st_desc='George, the founder of VYFORO: the first hike, in Retezat, in sneakers, and the idea that came out of it.',
+  st_h1='First I climbed. Then I understood the gear.', st_hero_alt='George on the Peleaga summit, beside the marker and the Romanian flag, looking out over the ridges',
+  st_p=['I’m George, from Transylvania. I set off on my first hike, in Retezat, without proper gear, in a pair of sneakers and without expecting much. In the end it gave me the most beautiful and satisfying experience.',
+        'Up there I understood two things. Gear matters far more than I thought. And you don’t need the perfect kit to set out for what you want to do.'],
+  st_portrait_alt='George smiling on a rocky slope in Retezat, with a mountain lake below', st_portrait_cap='Retezat, 14 August 2026.',
+  st_pack_h='Then came the backpack', st_pack='My backpack taught me how much its position on your back matters, and how much comfort counts. The compartments could have been different too, and more useful. From the experience I gathered, I decided to create the first backpack: compact, with compartments made for what you need in the mountains.',
+  st_work_h='Endurance in the mountains', st_work='Back when I did field work in hard-to-reach mountain areas, covering about 20 km a day, I didn’t feel what distances like that mean. I expected my first hike to be much harder, but it proved me wrong.',
+  st_trail_alt='George above a lake in Retezat, with dwarf pines and a sunlit ridge behind him', st_trail_cap='The first evening in Retezat, 13 August 2026.',
+  st_ret_h='August, in Retezat', st_ret='In August 2026 I went to Retezat with a friend. On the trail we met a group from another town and carried on together. We climbed Peleaga, Judele and Retezat.',
+  st_peaks=[('peleaga.jpg', 'George next to the Peleaga summit sign, in black and white', 'Peleaga, 2509 m · 14 August 2026'), ('judele.jpg', 'George saluting beside the Judele summit marker and the Romanian flag', 'Judele, 2398 m · 15 August 2026')],
+  st_before='After VYFORO', st_before_p=', also on foot: Piatra Craivii, Piatra Secuiului and the Mălăiești hut.',
+  st_name_h='The name', st_name='The name was born on the coldest evening I have spent in a tent in the mountains. The question is: is it worth sleeping in the cold? Warming up in the evening with tea and soup? Tasting food as if you had never tasted it before? Yes! That was when I felt how much the small things can mean. Every moment of cold was worth it, and so was stocking up on food to make it last. That is when you feel truly alive!',
+  st_next_h='What comes next', st_next='The Moldoveanu and Negoiu peaks, in winter, to capture the sunrise, which is spectacular.',
   follow='Follow the launch',
   # journal
   jr_title='Expeditions · VYFORO', jr_desc='The VYFORO peaks project: expeditions that test the gear, in Romania and then in Europe.', jr_lead='We have set out to climb the best-known peaks in Romania, then in Europe. Every expedition tests the gear and ends up here.',
@@ -121,7 +124,7 @@ T = {
   foot_fine='Născut în munții României',
   tba='În curând', specs=('Volum', 'Greutate', 'Material', 'Preț'),
   planned=['Geci de ploaie și vânt', 'Pantaloni de trekking', 'Bocanci: joși, medii și înalți', 'Bețe de trekking', 'Cagulă', 'Șosete termice'],
-  quote=('Nimic nu mă oprește, doar natura și viața însăși, care mă împing mai departe sau mă doboară. Un lucru e sigur: rămân mereu în mișcare.', 'Fondator, VYFORO'),
+  quote=('Nimic nu e cu adevărat greu în viață, doar primul pas spre a începe. Și odată ce începi, nu te mai poți opri. Nu este decât o cale, și aceea e doar înainte.', 'Fondator, VYFORO'),
   email_ph='Emailul tău', email_label='Adresa de email', notes_soon='Notițele de pe traseu vin în curând', photo_soon='Concept · Fotografia produsului vine în curând', photos_soon='Concept · Fotografiile produsului vin în curând',
   cards=[('journal-cairn-dusk.jpg', 'Un mic turn de pietre pe o stâncă într-un lac de munte, la apus', 'Apus la lac'),
          ('journal-autumn-lake.jpg', 'Apă limpede peste pietre plate, sub un vârf întunecat, cu iarbă aurie și soare de dimineață', 'Dimineață de toamnă'),
@@ -149,7 +152,7 @@ T = {
   pano_alt='Priveliște alb-negru peste creste și lacuri de munte, sub un plafon jos de nori', pano_label='Beyond the elements',
   range='Gama', range_h='Întâi un rucsac. Restul urmează.', tag_first='Primul produs · În dezvoltare', pack_name='Rucsacul de 20 de litri',
   pack_p='Un rucsac practic, de mărime medie, cu mult spațiu. Materialele, greutatea și prețul vor fi anunțate înainte de lansare.', see_pack='Vezi rucsacul', planned_h='Urmează',
-  story='Fondatorul', story_h='De pe creastă, până la brand.', story_teaser='VYFORO a pornit pe traseele din Retezat și Moldoveanu, cu George. Povestea lui, de la prima idee la primul rucsac.', full_story='Povestea fondatorului',
+  story='Fondatorul', story_h='De pe creastă, până la brand.', story_teaser='VYFORO a pornit pe traseele din Retezat, cu George. Povestea lui, de la prima idee la primul rucsac.', full_story='Povestea fondatorului',
   journal='Expediții', journal_h='Urcăm ca să testăm.', open_journal='Vezi expedițiile',
   ex_p='Ne-am propus să urcăm cele mai cunoscute vârfuri din România și din Europa. Fiecare expediție testează echipamentul și ajunge aici: traseul, vremea și ce a funcționat.',
   ex_first='Primul raport apare după prima expediție.', ex_photos='Pe trasee, până acum',
@@ -163,16 +166,19 @@ T = {
   bp_h='Făcut să meargă mai departe', bp_p='Lucrăm încă la primul rucsac VYFORO. Îl facem practic înainte de toate: destul loc pentru o zi la munte, într-o mărime medie care stă aproape de corp.',
   bp_fine='Specificațiile și prețul vor fi publicate după ce producătorul este confirmat.', notify_h='Anunță-mă la lansare.', notify_p='Un singur email, când rucsacul e gata. Fără spam.', notify_btn='Anunță-mă', rest_h='Restul gamei.',
   hiker_alt='Un drumeț cu un rucsac închis la culoare printre bolovani de granit și jnepeni, cu un vârf luminat de soare în față', hiker_cap='O zi pe creastă: genul de zi pentru care e făcut rucsacul.',
-  st_title='Fondatorul · VYFORO', st_desc='George, fondatorul VYFORO: cum a pornit ideea pe traseele din Retezat și Moldoveanu și ce înseamnă pentru el „beyond the elements”.',
-  st_alt='Un turn de pietre plate pe malul unui lac de munte, în ceață',
-  st_p=['VYFORO a pornit pe traseele din munții României: Retezat, Moldoveanu și alții. Drumețiile de acolo mi-au dat ideea unui concept construit în jurul muntelui, iar numele a venit odată cu ea.',
-        'Pentru mine, VYFORO sună a viscol și furtună. Se simte puternic, dur și impunător. Pe acest sentiment este construit brandul.'],
-  founder_alt='Fondatorul pe un traseu noroios, în ceață, cu geacă portocalie și cagulă, cu o cabană în spate', founder_cap='Pe traseu, prin ceață.',
-  st_h2a='Dincolo de elemente',
-  st_p2=['Primele elemente sunt vremea: vântul, ploaia, zăpada și gheața. Celelalte sunt în tine: îndoiala, obișnuința și zona de confort. VYFORO este pentru cei care trec dincolo de amândouă.',
-         'Este pentru oamenii care trăiesc conectați la tehnologie, dar au nevoie de natură. Oameni care se deconectează ca să se reconecteze și care aleg cu bună știință drumul mai greu.'],
-  pano2_alt='Priveliște largă peste creste și lacuri, de pe un vârf, sub nori joși', st_h2b='Pas cu pas',
-  st_p3='N-am cerut niciodată nimic și am făcut totul singur. Așa a pornit și VYFORO: o idee și un drum lung în sus. Primul produs este un rucsac de 20 de litri. Restul gamei urmează, piesă cu piesă.',
+  st_title='Fondatorul · VYFORO', st_desc='George, fondatorul VYFORO: prima drumeție, pe Retezat, în adidași, și ideea care a pornit de acolo.',
+  st_h1='Întâi am urcat. Apoi am înțeles echipamentul.', st_hero_alt='George pe vârful Peleaga, lângă stâlpul cu plăcuță și steagul României, privind peste creste',
+  st_p=['Sunt George, din Transilvania. Am pornit la prima drumeție, pe Retezat, neechipat, cu o pereche de adidași, fără prea multe așteptări, dar într-un final mi-a oferit cea mai frumoasă și satisfăcătoare experiență.',
+        'Acolo am înțeles două lucruri. Echipamentul contează mult mai mult decât credeam. Și nu trebuie să-l ai pe cel perfect ca să pornești spre ce ți-ai propus.'],
+  st_portrait_alt='George zâmbind pe o pantă stâncoasă din Retezat, cu un lac de munte mai jos', st_portrait_cap='Retezat, 14 august 2026.',
+  st_pack_h='Apoi, rucsacul', st_pack='Rucsacul m-a învățat cât de importantă e poziția lui în spate și cât contează să fie comod. De asemenea, compartimentările puteau fi diferite și mai folositoare. Din experiențele pe care le-am acumulat, am luat decizia de a crea primul rucsac: compact, compartimentat special pentru nevoile care apar pe munte.',
+  st_work_h='Anduranța pe munte', st_work='Inițial, când făceam muncă de teren în diferite zone montane cu acces greu, unde parcurgeam aproximativ 20 de km pe zi, nu simțeam ce înseamnă asemenea distanțe. Aveam așteptări ca prima drumeție să fie mult mai grea, dar mi-am înșelat așteptările.',
+  st_trail_alt='George deasupra unui lac din Retezat, cu jnepeni și o creastă luminată în spate', st_trail_cap='Prima seară în Retezat, 13 august 2026.',
+  st_ret_h='August, în Retezat', st_ret='În august 2026 am mers în Retezat cu un prieten. Pe traseu am cunoscut o gașcă din alt oraș și am continuat împreună. Am urcat Peleaga, Judele și Retezat.',
+  st_peaks=[('peleaga.jpg', 'George lângă plăcuța de pe vârful Peleaga, în alb-negru', 'Peleaga, 2509 m · 14 august 2026'), ('judele.jpg', 'George salutând lângă stâlpul de pe vârful Judele și steagul României', 'Judele, 2398 m · 15 august 2026')],
+  st_before='După VYFORO', st_before_p=', tot la pas: Piatra Craivii, Piatra Secuiului și Cabana Mălăiești.',
+  st_name_h='Numele', st_name='Numele s-a născut în cea mai friguroasă seară petrecută pe munte cu cortul. Întrebarea este: merită să dormi în frig? Să te încălzești seara la un ceai și o supă? Să simți gustul mâncării ca și cum nu l-ai mai simțit vreodată? Da! A fost momentul când am simțit că lucrurile mărunte pot fi atât de însemnate. A meritat fiecare moment de frig, de stocat provizii de mâncare ca să ajungă. Atunci simți că trăiești cu adevărat!',
+  st_next_h='Ce urmează', st_next='Vârfurile Moldoveanu și Negoiu, în perioada de iarnă, pentru a surprinde răsăritul, care este spectaculos.',
   follow='Urmărește lansarea',
   jr_title='Expediții · VYFORO', jr_desc='Proiectul vârfurilor VYFORO: expediții care testează echipamentul, în România și apoi în Europa.', jr_lead='Ne-am propus să urcăm cele mai cunoscute vârfuri din România și din Europa. Fiecare expediție testează echipamentul și ajunge aici.',
   rp_h='Ce cuprinde un raport', rp_items=[('Data și traseul', 'Unde am mers, când și cât ne-a luat.'), ('Vremea', 'Vântul, temperatura, ploaia sau zăpada pe drum.'), ('Echipamentul', 'Ce am purtat și ce am avut în rucsac.'), ('Cum a rezistat', 'Ce a funcționat, ce nu și ce schimbăm.')],
@@ -562,28 +568,49 @@ class Page:
     def founder(self):
         """The founder's own page: the one place on the site that speaks as "I"."""
         t, a = self.t, self.a
-        html = self.head('founder.html', t['st_title'], t['st_desc'], 'assets/img/story-cairn.jpg', 'hero-story') + self.header('founder.html', 'about.html', solid=False) + f'''<main>
-<section class="page-hero">
-{self.clip('hero-story', label=t['st_alt'], lazy=False)}
+        pic = lambda f, alt, cap, cls, w, h: f'<figure class="photo {cls}"><img src="{a("assets/img/founder/" + f)}" alt="{alt}" width="{w}" height="{h}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+        peaks = ''.join(pic(f, al, cap, 'peak', 900, 1200) for f, al, cap in t['st_peaks'])
+        html = self.head('founder.html', t['st_title'], t['st_desc'], 'assets/img/founder/hero-peleaga.jpg') + self.header('founder.html', 'about.html', solid=False) + f'''<main>
+<section class="page-hero founder-hero">
+<picture class="clip"><source media="(max-width: 760px)" srcset="{a('assets/img/founder/hero-peleaga-m.jpg')}"><img src="{a('assets/img/founder/hero-peleaga.jpg')}" alt="{t['st_hero_alt']}" width="1536" height="960" fetchpriority="high"></picture>
 <div class="wrap">
 <p class="eyebrow">{t['story']}</p>
-<h1>{t['story_h']}</h1>
+<h1>{t['st_h1']}</h1>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap founder-open">
+<div class="article">{''.join(f'<p>{p}</p>' for p in t['st_p'])}
+<h2>{t['st_pack_h']}</h2>
+<p>{t['st_pack']}</p></div>
+{pic('portrait.jpg', t['st_portrait_alt'], t['st_portrait_cap'], 'side', 900, 1200)}
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap founder-work">
+{pic('trail.jpg', t['st_trail_alt'], t['st_trail_cap'], 'trail', 1428, 803)}
+<div class="article"><h2>{t['st_work_h']}</h2>
+<p>{t['st_work']}</p></div>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap">
-<div class="article">
-{''.join(f'<p>{p}</p>' for p in t['st_p'])}
-<figure class="photo tall"><img src="{a('assets/img/founder-trail.jpg')}" alt="{t['founder_alt']}" width="900" height="1200" loading="lazy"><figcaption>{t['founder_cap']}</figcaption></figure>
-{self.quote()}
-<h2>{t['st_h2a']}</h2>
-{''.join(f'<p>{p}</p>' for p in t['st_p2'])}
-<figure class="photo wide"><img src="{a('assets/img/panorama.jpg')}" alt="{t['pano2_alt']}" width="1600" height="900" loading="lazy"></figure>
-<h2>{t['st_h2b']}</h2>
-<p>{t['st_p3']}</p>
-<p style="margin-top:40px"><a class="btn" href="index.html#join">{t['follow']}</a></p>
+<div class="article"><h2>{t['st_ret_h']}</h2>
+<p>{t['st_ret']}</p></div>
+<div class="peaks">{peaks}</div>
+<p class="ex-first">{t['st_before']}{t['st_before_p']}</p>
+<div class="founder-quote">{self.quote()}</div>
 </div>
+</section>
+
+<section class="band alt">
+<div class="wrap about-two">
+<div class="article"><h2>{t['st_name_h']}</h2><p>{t['st_name']}</p></div>
+<div class="article"><h2>{t['st_next_h']}</h2><p>{t['st_next']}</p>
+<p style="margin-top:32px"><a class="btn" href="index.html#join">{t['follow']}</a></p></div>
 </div>
 </section>
 </main>

@@ -655,3 +655,26 @@ dialog.viewer::backdrop { background: rgba(10, 12, 15, .7); }
   .tour.swipe .tour-pic, .tour.swipe .tour-turn { left: 66%; top: 50%; height: 88%; }
   .tour.swipe .tour-text { left: 24px; right: auto; width: 36vw; bottom: auto; top: 50%; transform: translateY(-50%); }
 }
+
+/* ---------- the founder's page ---------- */
+.founder-hero { min-height: min(86svh, 860px); }
+.founder-hero .clip img { object-position: 50% 60%; }
+.founder-hero::after { background: linear-gradient(90deg, rgba(11, 14, 18, .82) 0%, rgba(11, 14, 18, .5) 40%, rgba(11, 14, 18, 0) 62%), linear-gradient(180deg, rgba(11, 14, 18, .5) 0%, rgba(11, 14, 18, 0) 26%); }
+.founder-hero h1 { max-width: 6.4em; font-size: clamp(46px, 5.2vw, 80px); }
+.article h2:first-child { margin-top: 0; }
+.founder-open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(40px, 7vw, 96px); align-items: center; }
+.founder-work { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+.founder-open .photo, .founder-work .photo, .peaks .photo { margin: 0; }
+.founder-open .photo img, .founder-work .photo img, .peaks .photo img { width: 100%; height: auto; border-radius: 12px; }
+.founder-open figcaption, .founder-work figcaption, .peaks figcaption { margin-top: 12px; font-size: 14px; color: var(--mist); }
+.peaks { margin-top: 48px; max-width: 920px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.founder-quote { margin-top: clamp(64px, 8vw, 96px); max-width: 860px; }
+@media (max-width: 760px) {
+  .founder-hero { display: block; min-height: 0; background: var(--night); }
+  .founder-hero .clip { position: relative; inset: auto; display: block; height: 118vw; }
+  .founder-hero::after { inset: 0 0 auto; height: 118vw; background: linear-gradient(180deg, rgba(11, 14, 18, .5) 0%, rgba(11, 14, 18, 0) 26%, rgba(19, 22, 26, 0) 74%, var(--night) 100%); }
+  .founder-hero .wrap { padding-block: 8px 0; }
+  .founder-hero h1 { max-width: none; }
+  .founder-open, .founder-work { grid-template-columns: minmax(0, 1fr); }
+  .peaks { gap: 12px; }
+}
